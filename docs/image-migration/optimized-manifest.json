@@ -1,0 +1,1097 @@
+{
+  "bucket": "thersguide",
+  "originalMigration": "upload-manifest.json",
+  "rows": [
+    {
+      "originalSourceUrl": "https://media.thersguide.com/1756997352275-cone.png",
+      "previousKey": "getting-started/combat-settings/targetting/cone.webp",
+      "previousBytes": 1058930,
+      "originalBytes": 1699034,
+      "route": "/getting-started/combat-settings/targetting",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 39.7802061371745,
+        "width": 1162,
+        "height": 1086
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/combat-settings/targetting/cone-compact-3709ec2b4a.webp",
+          "url": "https://media.thersguide.com/getting-started/combat-settings/targetting/cone-compact-3709ec2b4a.webp",
+          "localFile": "artifacts/image-migration/3256f5b758dc5c8e74531f80b5a6ef86cf406d67388941aada1ed5ea57e94c15.webp",
+          "bytes": 94514,
+          "sha256": "3709ec2b4a862a78442db922d36661a3c91af277c09ecfa85ca3714b5a6cd24e",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/c49040475648b046ae5f90f56c30cac61d24c1cc49dd66da1b8244a437ec967c.source",
+          "verifiedAt": "2026-12-01T19:49:49.896Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/1756997352278-radius.png",
+      "previousKey": "getting-started/combat-settings/targetting/radius.webp",
+      "previousBytes": 1121662,
+      "originalBytes": 1785044,
+      "route": "/getting-started/combat-settings/targetting",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 39.37625445442508,
+        "width": 1162,
+        "height": 1086
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/combat-settings/targetting/radius-compact-7499d0df82.webp",
+          "url": "https://media.thersguide.com/getting-started/combat-settings/targetting/radius-compact-7499d0df82.webp",
+          "localFile": "artifacts/image-migration/b177d9d6c12edfa0523f8139d93ed65b18e42517c41358befe8d8fbf99f1567a.webp",
+          "bytes": 97708,
+          "sha256": "7499d0df823c55f70765c3d8fe395af9f9564c44c1e68d6681ca868630271249",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/b308008ccc1789bc2c357fb6dc5fe46ba70376c0aa0dfadf813b7bccca51f1c5.source",
+          "verifiedAt": "2026-12-01T19:49:53.373Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/keybinds/Basics.png",
+      "previousKey": "getting-started/keybinds/basics.webp",
+      "previousBytes": 289094,
+      "originalBytes": 452228,
+      "route": "/getting-started/keybinds",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 49.654674911353425,
+        "width": 1500,
+        "height": 750
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/keybinds/basics-compact-37ebdf3e62.webp",
+          "url": "https://media.thersguide.com/getting-started/keybinds/basics-compact-37ebdf3e62.webp",
+          "localFile": "artifacts/image-migration/97d99ed3823ed81e016d49a6f6e89a89ea8dd64bb12531a276d0287ff6bf704c.webp",
+          "bytes": 45720,
+          "sha256": "37ebdf3e622a27f3c3c136a6b94067bbd79b5f4b3af0bb075364cc5b35c3c26e",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/01b3daa4e84a24e1d7cbb7314f911049c5aa77d004a0d428dab6ea9db50b76c6.source",
+          "verifiedAt": "2026-12-01T19:49:56.776Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/keybinds/blank.png",
+      "previousKey": "getting-started/keybinds/blank.webp",
+      "previousBytes": 442018,
+      "originalBytes": 687832,
+      "route": "/getting-started/keybinds",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 48.090845034308735,
+        "width": 1500,
+        "height": 750
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/keybinds/blank-compact-5858d0fa1b.webp",
+          "url": "https://media.thersguide.com/getting-started/keybinds/blank-compact-5858d0fa1b.webp",
+          "localFile": "artifacts/image-migration/0c846e83cc416f9f301323bca616e7b79b69c1c3666dd849de73cb0998cd1c9e.webp",
+          "bytes": 101070,
+          "sha256": "5858d0fa1bcf27df2d3324a0a5d55fef43472868f7dee9d0e5c53d55daa6e3de",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/f0bdd6438ae1db0f8feefa35484bfabb301ec37b7751a20172cace8fd0950ddb.source",
+          "verifiedAt": "2026-12-01T19:50:00.318Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/keybinds/Defense.png",
+      "previousKey": "getting-started/keybinds/defense.webp",
+      "previousBytes": 291320,
+      "originalBytes": 455092,
+      "route": "/getting-started/keybinds",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 49.64190732131263,
+        "width": 1500,
+        "height": 750
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/keybinds/defense-compact-965bfc2254.webp",
+          "url": "https://media.thersguide.com/getting-started/keybinds/defense-compact-965bfc2254.webp",
+          "localFile": "artifacts/image-migration/f937b525ebf063a1a8dc24efd862b7180042e859bed404815e77e14042ea8029.webp",
+          "bytes": 46084,
+          "sha256": "965bfc2254409c79dfaed7fc90b640fd2f4c5a6d20f741f8496c2518be1d1e1b",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/6f6fe465ce49fbbf727ccb5920ecb793ff67d98327d8bc38fc0a7cb342d3b5ab.source",
+          "verifiedAt": "2026-12-01T19:50:05.235Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/keybinds/Food.png",
+      "previousKey": "getting-started/keybinds/food.webp",
+      "previousBytes": 286270,
+      "originalBytes": 448210,
+      "route": "/getting-started/keybinds",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 50.18325948074475,
+        "width": 1500,
+        "height": 750
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/keybinds/food-compact-0704e8fc6b.webp",
+          "url": "https://media.thersguide.com/getting-started/keybinds/food-compact-0704e8fc6b.webp",
+          "localFile": "artifacts/image-migration/10e114380e2f22b305b98c60cea8cad4f7ba6fda9169fb929aae536d3146ca7d.webp",
+          "bytes": 44170,
+          "sha256": "0704e8fc6b835c70df9c04e0246d9121d068b47b0e84a7ea87ba7eeddc27862e",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/68a7d228f9484f014aab56e083db3909e0cfb8236ce6b6e5abccfe9a4c7f8aa6.source",
+          "verifiedAt": "2026-12-01T19:50:08.815Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/keybinds/Mobility.png",
+      "previousKey": "getting-started/keybinds/mobility.webp",
+      "previousBytes": 287950,
+      "originalBytes": 449865,
+      "route": "/getting-started/keybinds",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 50.6581014691185,
+        "width": 1500,
+        "height": 750
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/keybinds/mobility-compact-4c216ff3fc.webp",
+          "url": "https://media.thersguide.com/getting-started/keybinds/mobility-compact-4c216ff3fc.webp",
+          "localFile": "artifacts/image-migration/871fcc73d976e4734fbd02ed10ca04a41a959b735db6a131a0eee76296fd3093.webp",
+          "bytes": 47166,
+          "sha256": "4c216ff3fc40658bdd61d85dbddc83e129dd779bbcc8ab7eaa69f1b749be8537",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/e153449b76f9ad16eadd123e961fd64ac09d1ac69990c0690a394a37cf91d64c.source",
+          "verifiedAt": "2026-12-01T19:50:13.149Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/keybinds/Overheads.png",
+      "previousKey": "getting-started/keybinds/overheads.webp",
+      "previousBytes": 289512,
+      "originalBytes": 451984,
+      "route": "/getting-started/keybinds",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 49.90504534602102,
+        "width": 1500,
+        "height": 750
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/keybinds/overheads-compact-8bb88ac769.webp",
+          "url": "https://media.thersguide.com/getting-started/keybinds/overheads-compact-8bb88ac769.webp",
+          "localFile": "artifacts/image-migration/8edf24a573431b7606b996d2ef696d1d4bc3526c7d734961ad2ffa9f273cd0bc.webp",
+          "bytes": 45966,
+          "sha256": "8bb88ac7698d3c94940f0c6a2b077f386ea7594edacad869f4790dcbaa6757d2",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/174f5e3e04efda7c3f89077b564b369314a2c32388f6db7987baf262c5f20aaf.source",
+          "verifiedAt": "2026-12-01T19:50:16.783Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/keybinds/Switches.png",
+      "previousKey": "getting-started/keybinds/switches.webp",
+      "previousBytes": 296908,
+      "originalBytes": 462077,
+      "route": "/getting-started/keybinds",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 49.00443167736963,
+        "width": 1500,
+        "height": 750
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/keybinds/switches-compact-d82406e386.webp",
+          "url": "https://media.thersguide.com/getting-started/keybinds/switches-compact-d82406e386.webp",
+          "localFile": "artifacts/image-migration/6d5c294e530ab3742ab0516b80256a63d37058451542bbe41290623b554adb3f.webp",
+          "bytes": 47440,
+          "sha256": "d82406e38696fce94a88da1988bbc7bd2b69e3ca55467352185450da098c8bc3",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/c5fdbe8c553bd15a5df9b586f3465e6679f60c46ec99912cb641ca96801de974.source",
+          "verifiedAt": "2026-12-01T19:50:20.881Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/keybinds/Threshold.png",
+      "previousKey": "getting-started/keybinds/threshold.webp",
+      "previousBytes": 287784,
+      "originalBytes": 450093,
+      "route": "/getting-started/keybinds",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 50.095101592613176,
+        "width": 1500,
+        "height": 750
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/keybinds/threshold-compact-874cdd7177.webp",
+          "url": "https://media.thersguide.com/getting-started/keybinds/threshold-compact-874cdd7177.webp",
+          "localFile": "artifacts/image-migration/d619e250ea9b0e14fa28431eb276b5f75f69c67f21ab7b60c030797fbcdb6540.webp",
+          "bytes": 44776,
+          "sha256": "874cdd7177c42662001c6d995eb228188cff13916407fbc7d629b4d10019e0b3",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/c067ad50e57bfc6eeee5174ca9cb7ac28a87666f0d632184a238578da8cf5718.source",
+          "verifiedAt": "2026-12-01T19:50:26.580Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/keybinds/Ultimate.png",
+      "previousKey": "getting-started/keybinds/ultimate.webp",
+      "previousBytes": 286096,
+      "originalBytes": 447027,
+      "route": "/getting-started/keybinds",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 49.96774823932683,
+        "width": 1500,
+        "height": 750
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "getting-started/keybinds/ultimate-compact-90e005cf0e.webp",
+          "url": "https://media.thersguide.com/getting-started/keybinds/ultimate-compact-90e005cf0e.webp",
+          "localFile": "artifacts/image-migration/349cfe285d282123cf82461e12014e92fdb5f7d49eac2bb2a59c2b5debdcb7d4.webp",
+          "bytes": 44208,
+          "sha256": "90e005cf0e9cc0ca9387d9ecc689d5d7f0f4100f521d82d316ed726668e55eb2",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/47e1560aded30688a3ba808ea6f65c0ebae3e12e3b8c237c28d8b5f8160116ec.source",
+          "verifiedAt": "2026-12-01T19:50:30.204Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/gui/buff_bar_new_UI.png",
+      "previousKey": "setup/buff-bar/buff-bar-new-ui.webp",
+      "previousBytes": 1832368,
+      "originalBytes": 2691160,
+      "route": "/setup/buff-bar",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 36.22972845659196,
+        "width": 1917,
+        "height": 1007
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/buff-bar/buff-bar-new-ui-compact-e9354afa33.webp",
+          "url": "https://media.thersguide.com/setup/buff-bar/buff-bar-new-ui-compact-e9354afa33.webp",
+          "localFile": "artifacts/image-migration/ca20084a038a4df42ba1568418b208811a7550d0799aec03dd78ef0857e3e594.webp",
+          "bytes": 486832,
+          "sha256": "e9354afa3357e4682f7f72cc50b663ddc3c55f79c00f2875ef2aea59471db42b",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/31e969f20b605ca36dfa25ad2e9ed63b67ab4dbacdf777e2e88f84956ab60423.source",
+          "verifiedAt": "2026-12-01T19:50:33.608Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/gui/editbuffdebuff.png",
+      "previousKey": "setup/buff-bar/editbuffdebuff.webp",
+      "previousBytes": 379048,
+      "originalBytes": 585091,
+      "route": "/setup/buff-bar",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 38.63294814387822,
+        "width": 741,
+        "height": 697
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/buff-bar/editbuffdebuff-compact-aa20b99d6f.webp",
+          "url": "https://media.thersguide.com/setup/buff-bar/editbuffdebuff-compact-aa20b99d6f.webp",
+          "localFile": "artifacts/image-migration/83f69d8dd9d8336bd35623087e92d2e63f915a369372194ed22d10dd22030ffc.webp",
+          "bytes": 28204,
+          "sha256": "aa20b99d6ff50dcf061c289ec6ed5f67c0e8686a329859de3cb6c23d4f708d93",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/12c883a6640fecf36f235ab50364e2fac341c26529f7e5e17655f26fe0a4cccb.source",
+          "verifiedAt": "2026-12-01T19:50:37.014Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/launcher/jagexLauncher.png",
+      "previousKey": "setup/client-setup/jagexlauncher.webp",
+      "previousBytes": 541456,
+      "originalBytes": 912609,
+      "route": "/setup/client-setup",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 37.41391151351332,
+        "width": 1277,
+        "height": 773
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/client-setup/jagexlauncher-compact-19d2528869.webp",
+          "url": "https://media.thersguide.com/setup/client-setup/jagexlauncher-compact-19d2528869.webp",
+          "localFile": "artifacts/image-migration/e93779cf46cb778aaf630384efc4f6235d17ac309945ae128d9ee0450b87b401.webp",
+          "bytes": 90028,
+          "sha256": "19d25288691767f13a23708cbf1afc99e6c8fb59bd1a2bc1308972e79a02f575",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/7a1c6126c1f37325b693049cb310619cdd6b3a136e501394c9e281edbc141661.source",
+          "verifiedAt": "2026-12-01T19:50:40.427Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/launcher/jagexLauncherOSRS.png",
+      "previousKey": "setup/client-setup/jagexlauncherosrs.webp",
+      "previousBytes": 411082,
+      "originalBytes": 647761,
+      "route": "/setup/client-setup",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 36.70583478329349,
+        "width": 1279,
+        "height": 771
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/client-setup/jagexlauncherosrs-compact-435d7f98f2.webp",
+          "url": "https://media.thersguide.com/setup/client-setup/jagexlauncherosrs-compact-435d7f98f2.webp",
+          "localFile": "artifacts/image-migration/1fa2491a17ae5cee4e8113611826959f13d60d133ba29b6771870a32eeb9208b.webp",
+          "bytes": 84348,
+          "sha256": "435d7f98f2b87c14179558bbce060dc603765056f399ac7ef18e286cc635ace0",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/f0de20376ec65fc7036165d479a3efc411d18b207c3c7b3ca9f199d6b9780229.source",
+          "verifiedAt": "2026-12-01T19:50:44.208Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/interface/1080pinterface.png",
+      "previousKey": "setup/interface-setup/1080pinterface.webp",
+      "previousBytes": 1824672,
+      "originalBytes": 2775218,
+      "route": "/setup/interface-setup",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 36.00738927693049,
+        "width": 1918,
+        "height": 1010
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/interface-setup/1080pinterface-compact-2201322407.webp",
+          "url": "https://media.thersguide.com/setup/interface-setup/1080pinterface-compact-2201322407.webp",
+          "localFile": "artifacts/image-migration/b90e5f917f570920cf52333c1b24f3d697afe336e7dd4163ffca5885ac7d1e1b.webp",
+          "bytes": 516934,
+          "sha256": "2201322407b2cb28348680e0c4e009a2a7e4958bb74595b9f96486d057535b39",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/c6a840b5568b78b369c3c58d9d4b91f6856ff56e2af09267e5f53df90290a7bb.source",
+          "verifiedAt": "2026-12-01T19:50:47.757Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/interface/2kinterface.png",
+      "previousKey": "setup/interface-setup/2kinterface.webp",
+      "previousBytes": 3124520,
+      "originalBytes": 4734555,
+      "route": "/setup/interface-setup",
+      "kind": "image",
+      "metrics": {
+        "quality": 86,
+        "psnrDb": 36.06599140894298,
+        "width": 2557,
+        "height": 1364
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/interface-setup/2kinterface-compact-a5d108a99a.webp",
+          "url": "https://media.thersguide.com/setup/interface-setup/2kinterface-compact-a5d108a99a.webp",
+          "localFile": "artifacts/image-migration/53b781350789f5a48b2f79c1c800d7d01eb7c1b368ef5731406aff1a75a27ef4.webp",
+          "bytes": 471126,
+          "sha256": "a5d108a99a9856c5cbd222c7da557ef7f9e0be2ca2e447414090f5c906a7090d",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/8b54239ae3411c92d2bd7aed23d8d3f04e8db6c77fa09ccb00a810ee117f2fd6.source",
+          "verifiedAt": "2026-12-01T19:50:51.974Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/interface/defaultNewUI.png",
+      "previousKey": "setup/interface-setup/defaultnewui.webp",
+      "previousBytes": 1833862,
+      "originalBytes": 2720233,
+      "route": "/setup/interface-setup",
+      "kind": "image",
+      "metrics": {
+        "quality": 86,
+        "psnrDb": 36.24647579674455,
+        "width": 1910,
+        "height": 1048
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/interface-setup/defaultnewui-compact-2c8859d2b8.webp",
+          "url": "https://media.thersguide.com/setup/interface-setup/defaultnewui-compact-2c8859d2b8.webp",
+          "localFile": "artifacts/image-migration/e8d09cbc77c5da6fa464315ef278791e66b9f7896d5c4c59a987065476ea912f.webp",
+          "bytes": 278376,
+          "sha256": "2c8859d2b81736132bbd28feec11e07301bd3e0a24115d7b51d435683d8fd025",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/7cbb0aea974a2ae3ea8fea16e30b2f93a4c44cf0ef0754f9e8ece57349909208.source",
+          "verifiedAt": "2026-12-01T19:50:55.870Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/lodestoneNetworkNewUI.png",
+      "previousKey": "setup/map/lodestonenetworknewui.webp",
+      "previousBytes": 284960,
+      "originalBytes": 375920,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 94,
+        "psnrDb": 36.53706502379963,
+        "width": 602,
+        "height": 392
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/lodestonenetworknewui-compact-b227bc1780.webp",
+          "url": "https://media.thersguide.com/setup/map/lodestonenetworknewui-compact-b227bc1780.webp",
+          "localFile": "artifacts/image-migration/9bc1aabf6cada5d4b8b65b2b687d040292825ac4716936d562a0fb9d5781a32f.webp",
+          "bytes": 75414,
+          "sha256": "b227bc178033e507c7a015dfaba454794bef1f785f971657381affd92aa6bf9b",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/f65788591a94f83c28114e02b8ed7c84cc2b203ccaf0a15ba39629aeb99267ee.source",
+          "verifiedAt": "2026-12-01T19:50:59.597Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/skybox_1.png",
+      "previousKey": "setup/map/skybox-1.webp",
+      "previousBytes": 3183698,
+      "originalBytes": 4781534,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 37.11973991555541,
+        "width": 2544,
+        "height": 1366
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/skybox-1-compact-6f94f1f4ba.webp",
+          "url": "https://media.thersguide.com/setup/map/skybox-1-compact-6f94f1f4ba.webp",
+          "localFile": "artifacts/image-migration/f887846de9bc32260db0a2dcc03266abc7a45364154c15864423858ca4a3012a.webp",
+          "bytes": 366490,
+          "sha256": "6f94f1f4ba53e3b744613b37a920a2e4cdd7cafbe96a148ab0646ed8596b5cb5",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/401cb2bbeaec0e100d0f2eeceb0001d29522399b9bc0d17ef53b20a6797f387c.source",
+          "verifiedAt": "2026-12-01T19:51:03.547Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/skybox_2.png",
+      "previousKey": "setup/map/skybox-2.webp",
+      "previousBytes": 2604686,
+      "originalBytes": 3984498,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 38.904353214882306,
+        "width": 2548,
+        "height": 1360
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/skybox-2-compact-bf37f66282.webp",
+          "url": "https://media.thersguide.com/setup/map/skybox-2-compact-bf37f66282.webp",
+          "localFile": "artifacts/image-migration/e42e0374358a5e05e8eda43a6409d5389d28b49e6a78ee2fe9d6f9049da501a8.webp",
+          "bytes": 235744,
+          "sha256": "bf37f66282bb815533da3932a7e02801ecef282e6a8644fe822640f36842a15c",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/0422ee699a6f64c834d980c4f36fa4dd56cfd54cb8308f0c1f3c9d6fafcefbed.source",
+          "verifiedAt": "2026-12-01T19:51:07.504Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/world_map_base_image.png",
+      "previousKey": "setup/map/world-map-base-image.webp",
+      "previousBytes": 466250,
+      "originalBytes": 639658,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 39.737797838703415,
+        "width": 1084,
+        "height": 855
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/world-map-base-image-compact-a5b427a2c0.webp",
+          "url": "https://media.thersguide.com/setup/map/world-map-base-image-compact-a5b427a2c0.webp",
+          "localFile": "artifacts/image-migration/efb9067dd857e7ff9a11aadc5efdb7476401feb90b3bf9364e802b55c72c8537.webp",
+          "bytes": 53774,
+          "sha256": "a5b427a2c09b5b900b8fddf326b0558da8677c60a6e3b0a8f88c4d14a3c177e7",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/90afde3cec0efcbfdccfa13a9c2a6bb6b9d3005955de5ef805051e8d60d42f91.source",
+          "verifiedAt": "2026-12-01T19:51:10.799Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/world_map_clanmate.png",
+      "previousKey": "setup/map/world-map-clanmate.webp",
+      "previousBytes": 282042,
+      "originalBytes": 489877,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 45.60786274837986,
+        "width": 1084,
+        "height": 855
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/world-map-clanmate-compact-7d3527126e.webp",
+          "url": "https://media.thersguide.com/setup/map/world-map-clanmate-compact-7d3527126e.webp",
+          "localFile": "artifacts/image-migration/6a38977a7d871c189e11897e3b329d9d33ba96c937719abe47f6fe15645c3397.webp",
+          "bytes": 19312,
+          "sha256": "7d3527126e63bd64f40ecd1067d5511c1c34ee7e0a11e37d1aeed809a96fa838",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/ae48a0d86151497afbcb7f08342f5fa830c109e2223b8e1c812ad32fb296a704.source",
+          "verifiedAt": "2026-12-01T19:51:14.153Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/world_map_friend.png",
+      "previousKey": "setup/map/world-map-friend.webp",
+      "previousBytes": 273044,
+      "originalBytes": 478481,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 45.90668829906655,
+        "width": 1084,
+        "height": 855
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/world-map-friend-compact-533ce5086e.webp",
+          "url": "https://media.thersguide.com/setup/map/world-map-friend-compact-533ce5086e.webp",
+          "localFile": "artifacts/image-migration/c166af0069f8eace62f79155bfb668c82ead97df7ad1f12c1754230f7504601e.webp",
+          "bytes": 18478,
+          "sha256": "533ce5086e18ee4e39b887ebcdebc18c422039126de9bbd11963a1b46a381d1b",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/2839d87bc5a03551143b7f0188fd413554e00415f9fd9c4cd969dcde5f6c8e9a.source",
+          "verifiedAt": "2026-12-01T19:51:17.437Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/world_map_item_on_ground.png",
+      "previousKey": "setup/map/world-map-item-on-ground.webp",
+      "previousBytes": 275476,
+      "originalBytes": 482240,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 45.923627491234534,
+        "width": 1084,
+        "height": 855
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/world-map-item-on-ground-compact-8cce13f57b.webp",
+          "url": "https://media.thersguide.com/setup/map/world-map-item-on-ground-compact-8cce13f57b.webp",
+          "localFile": "artifacts/image-migration/f6c88edfea1dfff19e36a704a891c37dd4ec437b7110c69fee718f4ebade4474.webp",
+          "bytes": 18160,
+          "sha256": "8cce13f57b7b76510dc301428d4ab014f851358ab4836bd06993cda51ea2919a",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/b038bfe9606b6c1c21f2980f335c1f840f974ddbf3a8b3b5f329bccb4fdace88.source",
+          "verifiedAt": "2026-12-01T19:51:20.710Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/world_map_my_location.png",
+      "previousKey": "setup/map/world-map-my-location.webp",
+      "previousBytes": 272422,
+      "originalBytes": 479745,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 45.975854005286045,
+        "width": 1084,
+        "height": 855
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/world-map-my-location-compact-6be39aa4ad.webp",
+          "url": "https://media.thersguide.com/setup/map/world-map-my-location-compact-6be39aa4ad.webp",
+          "localFile": "artifacts/image-migration/6bc816ec34309d598d7bf2c51da43bb5ce8801ff319a378e509a22e46a95f4fe.webp",
+          "bytes": 18486,
+          "sha256": "6be39aa4ad426bb4ab1d61cb4c434cbd0e921512f66339be2f8a115c4f1eec4d",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/8bb0037a25b73ac49993e70e2c13465b07e6796668ddec9373d103ffc7e552dd.source",
+          "verifiedAt": "2026-12-01T19:51:24.148Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/world_map_npc.png",
+      "previousKey": "setup/map/world-map-npc.webp",
+      "previousBytes": 274898,
+      "originalBytes": 481244,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 46.047141470026496,
+        "width": 1084,
+        "height": 855
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/world-map-npc-compact-19360f7a6c.webp",
+          "url": "https://media.thersguide.com/setup/map/world-map-npc-compact-19360f7a6c.webp",
+          "localFile": "artifacts/image-migration/81ecbe4064bd6460736cd8608f2cdfe87a26e1eb82a2b75fb24bc737487a2a90.webp",
+          "bytes": 18526,
+          "sha256": "19360f7a6cb45a102686ddbdb738a04147e41fb9bb9af463304ae05bec44d03b",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/d06548dd78ec59605e58ebb9d05a62ba65ba2f9cfe9315484be8d5f03facfcc5.source",
+          "verifiedAt": "2026-12-01T19:51:27.613Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/world_map_other_player.png",
+      "previousKey": "setup/map/world-map-other-player.webp",
+      "previousBytes": 280416,
+      "originalBytes": 489984,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 45.51740428354308,
+        "width": 1084,
+        "height": 855
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/world-map-other-player-compact-398907d62d.webp",
+          "url": "https://media.thersguide.com/setup/map/world-map-other-player-compact-398907d62d.webp",
+          "localFile": "artifacts/image-migration/6dfbca91e0d72e6a9e6a1a1939c12ef3bf4e888565395de71d67e905a6c97fcc.webp",
+          "bytes": 19422,
+          "sha256": "398907d62d2f32e841ffe6d00f5ac8134af1c99eef397c6bbe1bfdefc0023280",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/1b7edb0d70ea8c77464d1791fe1e9990f319796cda72b86eb6e06ad220055449.source",
+          "verifiedAt": "2026-12-01T19:51:30.747Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/world_map_walk_target.png",
+      "previousKey": "setup/map/world-map-walk-target.webp",
+      "previousBytes": 283240,
+      "originalBytes": 489763,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 45.467708409318675,
+        "width": 1084,
+        "height": 855
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/world-map-walk-target-compact-3912464420.webp",
+          "url": "https://media.thersguide.com/setup/map/world-map-walk-target-compact-3912464420.webp",
+          "localFile": "artifacts/image-migration/93f3906264f718e9fe04205abac9f1ac920858ccab2fb0c9504d0f5b73f83d0e.webp",
+          "bytes": 19614,
+          "sha256": "3912464420e640ec24a28be01ef4710cab2aafaeb716e7933183b46176db3a8a",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/e3d1181bba0fbc81a59e5c83d610a65fe2932543b3b2b81a440a6e12448c12f9.source",
+          "verifiedAt": "2026-12-01T19:51:33.963Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/map/worldMap.png",
+      "previousKey": "setup/map/worldmap.webp",
+      "previousBytes": 1140950,
+      "originalBytes": 1985270,
+      "route": "/setup/map",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 37.040553280203184,
+        "width": 2553,
+        "height": 1370
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/map/worldmap-compact-8e1bf260a9.webp",
+          "url": "https://media.thersguide.com/setup/map/worldmap-compact-8e1bf260a9.webp",
+          "localFile": "artifacts/image-migration/4577df53c90a9cc9a8ac1c227f720ddc9611490ceef6a8aca816d9be875e51b1.webp",
+          "bytes": 275816,
+          "sha256": "8e1bf260a980a4ca98a24e0dae19a75c04e730d7ce91c2dbd031504e8d5e2a1a",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/99bab103dd63e2896dbaefdaabc07eac639afaca399403c2a069c35af4023b90.source",
+          "verifiedAt": "2026-12-01T19:51:37.612Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/images/gui/settingsMenu.png",
+      "previousKey": "setup/recommended-settings/settingsmenu.webp",
+      "previousBytes": 346664,
+      "originalBytes": 625101,
+      "route": "/setup/recommended-settings",
+      "kind": "image",
+      "metrics": {
+        "quality": 82,
+        "psnrDb": 37.10149922701988,
+        "width": 920,
+        "height": 682
+      },
+      "files": [
+        {
+          "role": "image",
+          "key": "setup/recommended-settings/settingsmenu-compact-6e13345cbf.webp",
+          "url": "https://media.thersguide.com/setup/recommended-settings/settingsmenu-compact-6e13345cbf.webp",
+          "localFile": "artifacts/image-migration/953b21022d930a52a392ea67dd21d8604ef6400ebdab3ce6de2a59d212d9b7f3.webp",
+          "bytes": 67028,
+          "sha256": "6e13345cbf671e9294abad663a4ba4ca8a1128a21be9d3c5b963367831fe485f",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/caa70dc6e8437a9320c90e216965187212e5a06f5753b05903419a207cd59187.source",
+          "verifiedAt": "2026-12-01T19:51:41.027Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/1757404646648-actionbarswitching24p.gif",
+      "previousKey": "getting-started/combat-settings/action-bar-binding/actionbarswitching24p.webp",
+      "previousBytes": 6250044,
+      "originalBytes": 7929051,
+      "route": "/getting-started/combat-settings/action-bar-binding",
+      "kind": "video",
+      "metrics": {
+        "codec": "h264",
+        "durationSeconds": 5.333333,
+        "originalDurationSeconds": 5.33,
+        "frames": 128,
+        "width": 1600,
+        "height": 550,
+        "crf": 26
+      },
+      "files": [
+        {
+          "role": "video",
+          "key": "getting-started/combat-settings/action-bar-binding/actionbarswitching24p-compact-127907622f.mp4",
+          "url": "https://media.thersguide.com/getting-started/combat-settings/action-bar-binding/actionbarswitching24p-compact-127907622f.mp4",
+          "localFile": "artifacts/image-migration/847be176076869b9051a88642b81858b729617d867c56a0bb8fef136071e1b43.mp4",
+          "bytes": 124285,
+          "sha256": "127907622f48bdbb7489ad28ed02873936aa56a519e4ff8b62ee3f2f33ca712a",
+          "contentType": "video/mp4",
+          "derivedFrom": "artifacts/image-migration/df28d5bf29c62181e74b17c0bc9e9578717d0a45bd9275f64d7a20949d5a699b.source",
+          "verifiedAt": "2026-12-01T19:51:44.310Z"
+        },
+        {
+          "role": "poster",
+          "key": "getting-started/combat-settings/action-bar-binding/actionbarswitching24p-compact-b70bfc706d.webp",
+          "url": "https://media.thersguide.com/getting-started/combat-settings/action-bar-binding/actionbarswitching24p-compact-b70bfc706d.webp",
+          "localFile": "artifacts/image-migration/ac66cd1ec628e6b4a9866bd2fc5beef1c8d36ed79161d7985564bb057660b3d9.webp",
+          "bytes": 16614,
+          "sha256": "b70bfc706d84dec583b1314029f0573bad4c113595b6572a05e588a5d56c93c3",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/df28d5bf29c62181e74b17c0bc9e9578717d0a45bd9275f64d7a20949d5a699b.source",
+          "verifiedAt": "2026-12-01T19:51:48.110Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/1757008612517-tcfastly.gif",
+      "previousKey": "getting-started/combat-settings/targetting/tcfastly.webp",
+      "previousBytes": 5404074,
+      "originalBytes": 6774528,
+      "route": "/getting-started/combat-settings/targetting",
+      "kind": "video",
+      "metrics": {
+        "codec": "h264",
+        "durationSeconds": 6.866667,
+        "originalDurationSeconds": 6.86,
+        "frames": 206,
+        "width": 1600,
+        "height": 900,
+        "crf": 26
+      },
+      "files": [
+        {
+          "role": "video",
+          "key": "getting-started/combat-settings/targetting/tcfastly-compact-1d620677e9.mp4",
+          "url": "https://media.thersguide.com/getting-started/combat-settings/targetting/tcfastly-compact-1d620677e9.mp4",
+          "localFile": "artifacts/image-migration/4cacf4a02272eb4165e5279fab9f8dee35151fd2baf19d78543a80df80c87bc5.mp4",
+          "bytes": 874742,
+          "sha256": "1d620677e96aaa127b5f4262738c3bb11608354a717461116b370179e502737a",
+          "contentType": "video/mp4",
+          "derivedFrom": "artifacts/image-migration/26f324c8566d11bcd84b24420b4f9b40759a9b409cbeefa853b3c6503ef50a66.source",
+          "verifiedAt": "2026-12-01T19:51:51.869Z"
+        },
+        {
+          "role": "poster",
+          "key": "getting-started/combat-settings/targetting/tcfastly-compact-5db0e8cfaa.webp",
+          "url": "https://media.thersguide.com/getting-started/combat-settings/targetting/tcfastly-compact-5db0e8cfaa.webp",
+          "localFile": "artifacts/image-migration/6877d643f8215c8b05246a0a0de825c22bb0948edb5d006bc5e4f21438d778ee.webp",
+          "bytes": 43486,
+          "sha256": "5db0e8cfaa53944bc50224c70f7d5737cec632f6298c96ec0c2fb7f77215e412",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/26f324c8566d11bcd84b24420b4f9b40759a9b409cbeefa853b3c6503ef50a66.source",
+          "verifiedAt": "2026-12-01T19:51:55.604Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/videos/ticksystem.gif",
+      "previousKey": "getting-started/tick-system/ticksystem.webp",
+      "previousBytes": 4129936,
+      "originalBytes": 7464755,
+      "route": "/getting-started/tick-system",
+      "kind": "video",
+      "metrics": {
+        "codec": "h264",
+        "durationSeconds": 12.4,
+        "originalDurationSeconds": 12.4,
+        "frames": 372,
+        "width": 1600,
+        "height": 900,
+        "crf": 26
+      },
+      "files": [
+        {
+          "role": "video",
+          "key": "getting-started/tick-system/ticksystem-compact-5585fd1964.mp4",
+          "url": "https://media.thersguide.com/getting-started/tick-system/ticksystem-compact-5585fd1964.mp4",
+          "localFile": "artifacts/image-migration/3679bdc0605bf567e8cda15dd1418798eb336d762b32dccaf1248c9dea414bef.mp4",
+          "bytes": 1002230,
+          "sha256": "5585fd1964da0b6271b26c73435585d7cc1268d27ec3990e45447bfc7e3b4dbb",
+          "contentType": "video/mp4",
+          "derivedFrom": "artifacts/image-migration/c63d8da187bc0e34ddef860d2a0ac57f473bbe5eea0cb1f33eee04c0cece9d66.source",
+          "verifiedAt": "2026-12-01T19:51:59.391Z"
+        },
+        {
+          "role": "poster",
+          "key": "getting-started/tick-system/ticksystem-compact-61e4da0946.webp",
+          "url": "https://media.thersguide.com/getting-started/tick-system/ticksystem-compact-61e4da0946.webp",
+          "localFile": "artifacts/image-migration/a3aa9a97e6515b3c026fb97ee8479341b729bebe47fde78333d1cb83b9257e4f.webp",
+          "bytes": 16684,
+          "sha256": "61e4da0946cb25e0dcae9286851fff3e0c44d5268e73bcbe8cb32d7ecad13a0e",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/c63d8da187bc0e34ddef860d2a0ac57f473bbe5eea0cb1f33eee04c0cece9d66.source",
+          "verifiedAt": "2026-12-01T19:52:03.287Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/1757404270852-channelbar24p.gif",
+      "previousKey": "setup/buff-bar/channelbar24p.webp",
+      "previousBytes": 133522,
+      "originalBytes": 164685,
+      "route": "/setup/buff-bar",
+      "kind": "video",
+      "metrics": {
+        "codec": "h264",
+        "durationSeconds": 4.166667,
+        "originalDurationSeconds": 4.17,
+        "frames": 100,
+        "width": 492,
+        "height": 82,
+        "crf": 26
+      },
+      "files": [
+        {
+          "role": "video",
+          "key": "setup/buff-bar/channelbar24p-compact-ef7c83c2fb.mp4",
+          "url": "https://media.thersguide.com/setup/buff-bar/channelbar24p-compact-ef7c83c2fb.mp4",
+          "localFile": "artifacts/image-migration/2d481e5eff852a0b606bb8e010c5861b08e3123f68820f4dad8efe236f55b48a.mp4",
+          "bytes": 33621,
+          "sha256": "ef7c83c2fb0e8254804a3ae931b2d6b3fff3baf05a88044f6f87a547d1fb326a",
+          "contentType": "video/mp4",
+          "derivedFrom": "artifacts/image-migration/885884ce036bdd5313f62b87809799273a9677c9dbf8910e5a97c275bf2d1764.source",
+          "verifiedAt": "2026-12-01T19:52:06.693Z"
+        },
+        {
+          "role": "poster",
+          "key": "setup/buff-bar/channelbar24p-compact-f12cb2b44d.webp",
+          "url": "https://media.thersguide.com/setup/buff-bar/channelbar24p-compact-f12cb2b44d.webp",
+          "localFile": "artifacts/image-migration/b9781ae433f65f7dd6f1dcdcfdda42e95f930f5a29ee92b5a136b6bf441f5f0d.webp",
+          "bytes": 10600,
+          "sha256": "f12cb2b44d560ef214ce466e9dddc66642776f0c86d2ddd743f468a993b13082",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/885884ce036bdd5313f62b87809799273a9677c9dbf8910e5a97c275bf2d1764.source",
+          "verifiedAt": "2026-12-01T19:52:10.274Z"
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "originalSourceUrl": "https://media.thersguide.com/1757014591540-lodestonemp4.gif",
+      "previousKey": "setup/map/lodestonemp4.webp",
+      "previousBytes": 35431392,
+      "originalBytes": 43635421,
+      "route": "/setup/map",
+      "kind": "video",
+      "metrics": {
+        "codec": "h264",
+        "durationSeconds": 6.32,
+        "originalDurationSeconds": 6.32,
+        "frames": 379,
+        "width": 1600,
+        "height": 900,
+        "crf": 26
+      },
+      "files": [
+        {
+          "role": "video",
+          "key": "setup/map/lodestonemp4-compact-417a3b2829.mp4",
+          "url": "https://media.thersguide.com/setup/map/lodestonemp4-compact-417a3b2829.mp4",
+          "localFile": "artifacts/image-migration/914b4ee207540b36c089df8a087526ca103b780e380e8cfcbd2b730f93dee4fb.mp4",
+          "bytes": 1394816,
+          "sha256": "417a3b2829e39a55676b7f12d0a836385ddd7f3d8caa551ba3065433ef3b0235",
+          "contentType": "video/mp4",
+          "derivedFrom": "artifacts/image-migration/6e8e14ab4d5bfb92707fe33ff818a32a584007c0faaa8aabf1f15c3d3ebad988.source",
+          "verifiedAt": "2026-12-01T19:52:14.105Z"
+        },
+        {
+          "role": "poster",
+          "key": "setup/map/lodestonemp4-compact-48d9220512.webp",
+          "url": "https://media.thersguide.com/setup/map/lodestonemp4-compact-48d9220512.webp",
+          "localFile": "artifacts/image-migration/2c5e24eac6e62069765172853a18629eadaaaface74b4931ea85cd0d4ac7c57d.webp",
+          "bytes": 35658,
+          "sha256": "48d922051217891ac0d358dc7738da78ac2e17780de4721550e855e4dfe145fa",
+          "contentType": "image/webp",
+          "derivedFrom": "artifacts/image-migration/6e8e14ab4d5bfb92707fe33ff818a32a584007c0faaa8aabf1f15c3d3ebad988.source",
+          "verifiedAt": "2026-12-01T19:52:17.666Z"
+        }
+      ],
+      "status": "verified"
+    }
+  ],
+  "summary": {
+    "optimized": 36,
+    "files": 41,
+    "previousBytes": 76202266,
+    "optimizedBytes": 7373670,
+    "verified": 36
+  },
+  "skipped": [
+    {
+      "key": "setup/runescape-wiki/runescape-wiki-header.webp",
+      "reason": "Lossy candidates failed the 36 dB fidelity threshold; retain the verified lossless copy."
+    }
+  ]
+}

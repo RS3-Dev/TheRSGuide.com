@@ -1,0 +1,35 @@
+{
+  "bucket": "thersguide",
+  "auditedAt": "2026-12-01T19:53:15.067Z",
+  "originalObjectsUnchanged": 343,
+  "previousWebpCopiesUnchanged": 155,
+  "newObjectsVerified": 41,
+  "totalObjects": 539,
+  "rangeChecks": [
+    {
+      "key": "getting-started/combat-settings/action-bar-binding/actionbarswitching24p-compact-127907622f.mp4",
+      "status": 206,
+      "fastStart": true
+    },
+    {
+      "key": "getting-started/combat-settings/targetting/tcfastly-compact-1d620677e9.mp4",
+      "status": 206,
+      "fastStart": true
+    },
+    {
+      "key": "getting-started/tick-system/ticksystem-compact-5585fd1964.mp4",
+      "status": 206,
+      "fastStart": true
+    },
+    {
+      "key": "setup/buff-bar/channelbar24p-compact-ef7c83c2fb.mp4",
+      "status": 206,
+      "fastStart": true
+    },
+    {
+      "key": "setup/map/lodestonemp4-compact-417a3b2829.mp4",
+      "status": 206,
+      "fastStart": true
+    }
+  ]
+}
