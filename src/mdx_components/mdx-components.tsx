@@ -5,6 +5,7 @@ import { SplitContent, SplitItem, Center } from '@/components/mdx/split-content'
 import { Steps, Step } from '@/components/mdx/steps'
 import { UnderConstruction } from '@/components/mdx/under-construction'
 import { YouTubeEmbed } from '@/components/mdx/youtube-embed'
+import { GuideAnimation } from '@/components/mdx/guide-animation'
 
 const InteractiveLegend = lazy(() => import('@/components/mdx/interactive-legend').then((module) => ({ default: module.InteractiveLegend })))
 const PlayerSearch = lazy(() => import('@/components/mdx/player-search').then((module) => ({ default: module.PlayerSearch })))
@@ -35,6 +36,7 @@ export const mdxComponents = {
   SplitItem,
   Center,
   YouTubeEmbed,
+  GuideAnimation,
   Steps,
   Step,
   UnderConstruction,
