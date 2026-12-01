@@ -52,7 +52,6 @@
           "ironman": true,
           "note": "Level 70 req"
         },
-        { "name": "Vanquish", "tier": 75, "ironman": true },
         { "name": "Sunspear", "tier": 78, "ironman": true },
         {
           "name": "Bane Longswords +4",
@@ -168,7 +167,6 @@
         { "name": "Red Salamander", "tier": 60, "ironman": true },
         { "name": "Black Salamander", "tier": 70, "ironman": true },
         { "name": "Crystal Bow", "tier": 70, "ironman": true },
-        { "name": "Vanquish", "tier": 75, "ironman": true },
         { "name": "Sunspear", "tier": 78, "ironman": true },
         { "name": "Royal Crossbow", "tier": 80, "ironman": true },
         { "name": "Attuned Crystal Bow", "tier": 80, "ironman": true },
@@ -211,7 +209,6 @@
         { "name": "Batwing Wand + Batwing Book", "tier": 30, "ironman": true },
         { "name": "Mystic Wand + Mystic Orb", "tier": 50, "ironman": true },
         { "name": "Guthix Staff", "tier": 60, "ironman": true },
-        { "name": "Vanquish", "tier": 75, "ironman": true },
         { "name": "Abyssal Wand + Abyssal Orb", "tier": 75, "ironman": false },
         { "name": "Sunspear", "tier": 78, "ironman": true },
         { "name": "Chaotic Staff", "tier": 80, "ironman": true },
@@ -268,7 +265,6 @@
         { "name": "Batwing Wand + Batwing Book", "tier": 30, "ironman": true },
         { "name": "Mystic Wand + Mystic Orb", "tier": 50, "ironman": true },
         { "name": "Guthix Staff", "tier": 60, "ironman": true },
-        { "name": "Vanquish", "tier": 75, "ironman": true },
         { "name": "Abyssal Wand + Abyssal Orb", "tier": 75, "ironman": false },
         { "name": "Sunspear", "tier": 78, "ironman": true },
         { "name": "Chaotic Staff", "tier": 80, "ironman": true },

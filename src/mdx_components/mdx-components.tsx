@@ -16,7 +16,6 @@ const CombatStyleAnalysis = lazy(() => import('@/components/mdx/combat-style-ana
 const GearProgression = lazy(() => import('@/components/mdx/gear-progression').then((module) => ({ default: module.GearProgression })))
 const GearRecommendations = lazy(() => import('@/components/mdx/gear-recommendations').then((module) => ({ default: module.GearRecommendations })))
 const RecurringActivitiesTool = lazy(() => import('@/components/mdx/recurring-activities-tool').then((module) => ({ default: module.RecurringActivitiesTool })))
-const EfficiencyGuideTool = lazy(() => import('@/components/mdx/efficiency-guide-tool').then((module) => ({ default: module.EfficiencyGuideTool })))
 const LeaguesRegionMap = lazy(() => import('@/components/mdx/leagues-region-map'))
 const RelicDisplay = lazy(() => import('@/components/mdx/relic-display').then((module) => ({ default: module.RelicDisplay })))
 const SkillingSolver = lazy(() => import('@/components/mdx/skilling-solver').then((module) => ({ default: module.SkillingSolver })))
@@ -50,7 +49,6 @@ export const mdxComponents = {
   GearProgression,
   GearRecommendations,
   RecurringActivitiesTool,
-  EfficiencyGuideTool,
   LeaguesRegionMap,
   RelicDisplay,
   SkillingSolver,
