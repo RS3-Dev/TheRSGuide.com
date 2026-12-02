@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- MDX rendering policy intentionally shares one deep module. */
-import { type ComponentProps, type ReactNode } from "react"
+import { Children, cloneElement, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react"
 import { Link } from "react-router"
 import { ExternalLink } from "lucide-react"
 import Zoom from "react-medium-image-zoom"
@@ -139,7 +139,7 @@ function ProseTable({ className, ...props }: ComponentProps<"table">) {
   return (
     <table
       className={cn(
-        "w-full border-collapse text-[.9rem]",
+        "w-full min-w-0 max-w-full border-collapse text-[.9rem]",
         className
       )}
       {...props}
@@ -151,7 +151,7 @@ function ProseTableHeader({ className, ...props }: ComponentProps<"th">) {
   return (
     <th
       className={cn(
-        "border bg-muted px-[.8rem] py-[.7rem] text-left font-display",
+        "border bg-muted px-[.8rem] py-[.7rem] text-left font-display whitespace-normal",
         className
       )}
       {...props}
@@ -163,7 +163,7 @@ function ProseTableCell({ className, ...props }: ComponentProps<"td">) {
   return (
     <td
       className={cn(
-        "border px-[.8rem] py-[.7rem] text-left",
+        "border px-[.8rem] py-[.7rem] text-left whitespace-normal [overflow-wrap:break-word]",
         className
       )}
       {...props}
@@ -171,16 +171,49 @@ function ProseTableCell({ className, ...props }: ComponentProps<"td">) {
   )
 }
 
-function TableScroll({ className, ...props }: ComponentProps<"div">) {
+type TableNodeProps = {
+  children?: ReactNode
+  colSpan?: number
+  "data-nowrap"?: boolean
+}
+
+function applyColumnWrapping(children: ReactNode, nowrapColumns: ReadonlySet<number>): ReactNode {
+  return Children.map(children, (child) => {
+    if (!isValidElement(child)) return child
+    const element = child as ReactElement<TableNodeProps>
+    if (element.type === "tr") {
+      let column = 1
+      return cloneElement(element, {}, Children.map(element.props.children, (cell) => {
+        if (!isValidElement(cell)) return cell
+        const tableCell = cell as ReactElement<TableNodeProps>
+        const span = tableCell.props.colSpan ?? 1
+        const nowrap = Array.from({ length: span }, (_, offset) => column + offset)
+          .every((index) => nowrapColumns.has(index))
+        column += span
+        return cloneElement(tableCell, { "data-nowrap": nowrap || undefined })
+      }))
+    }
+    return cloneElement(element, {}, applyColumnWrapping(element.props.children, nowrapColumns))
+  })
+}
+
+type TableScrollProps = ComponentProps<"div"> & {
+  /** One-based column numbers whose headers and cells should stay on one line. */
+  nowrapColumns?: readonly number[]
+}
+
+function TableScroll({ className, children, nowrapColumns = [], ...props }: TableScrollProps) {
   return (
     <div
       data-slot="table-scroll"
       className={cn(
-        "my-[1.15rem] max-w-full overflow-x-auto border [&_table]:m-0 [&_table]:w-full [&_table]:min-w-max [&_table]:border-collapse [&_table]:text-[.9rem] [&_td]:border [&_td]:px-[.8rem] [&_td]:py-[.7rem] [&_td]:text-left [&_th]:border [&_th]:bg-muted [&_th]:px-[.8rem] [&_th]:py-[.7rem] [&_th]:text-left [&_th]:font-display",
+        "my-[1.15rem] w-full min-w-0 max-w-full overflow-x-auto border [&_table]:m-0 [&_table]:w-full [&_table]:min-w-0 [&_table]:max-w-full [&_table]:border-collapse [&_table]:text-[.9rem] [&_td]:border [&_td]:px-[.8rem] [&_td]:py-[.7rem] [&_td]:text-left [&_td]:whitespace-normal [&_td]:[overflow-wrap:break-word] [&_th]:border [&_th]:bg-muted [&_th]:px-[.8rem] [&_th]:py-[.7rem] [&_th]:text-left [&_th]:font-display [&_th]:whitespace-normal [&_td[data-nowrap=true]]:whitespace-nowrap [&_th[data-nowrap=true]]:whitespace-nowrap",
         className
       )}
       {...props}
-    />
+    >
+      {nowrapColumns.length ? applyColumnWrapping(children, new Set(nowrapColumns)) : children}
+    </div>
   )
 }
 

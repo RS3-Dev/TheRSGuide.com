@@ -86,4 +86,31 @@ describe("MDX prose adapters", () => {
     expect(markup).toContain("Early Game Progression")
     expect(markup).toContain('aria-hidden="true"')
   })
+
+  it("keeps selected columns on one line in headers and cells while descriptions wrap", () => {
+    const Header = proseComponents.th
+    const Cell = proseComponents.td
+    const markup = renderToStaticMarkup(
+      <TableScroll nowrapColumns={[1, 2]}>
+        <table>
+          <thead><tr><Header>Icon</Header><Header>Prayer</Header><Header>Effect</Header></tr></thead>
+          <tbody><tr><Cell>Icon</Cell><Cell>Eclipsed Soul</Cell><Cell>A long healing description</Cell></tr></tbody>
+        </table>
+      </TableScroll>,
+    )
+    const cells = [...markup.matchAll(/<(?:th|td)\b([^>]*)>/g)].map((match) => match[1])
+    expect(cells.map((attributes) => attributes.includes('data-nowrap="true"')))
+      .toEqual([true, true, false, true, true, false])
+    expect(markup).not.toContain("nowrapColumns=")
+  })
+
+  it("accounts for merged cells when applying column wrapping", () => {
+    const markup = renderToStaticMarkup(
+      <TableScroll nowrapColumns={[3]}>
+        <table><tbody><tr><td colSpan={2}>Two columns</td><td>Keep together</td></tr></tbody></table>
+      </TableScroll>,
+    )
+    expect(markup).toContain('<td colSpan="2">Two columns</td>')
+    expect(markup).toContain('<td data-nowrap="true">Keep together</td>')
+  })
 })
