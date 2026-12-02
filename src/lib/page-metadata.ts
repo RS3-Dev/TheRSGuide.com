@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 
+import { socialTitle } from '../../shared/social-title.js'
+
 const DEFAULT_OG_IMAGE = '/og/home.png'
 const OPEN_GRAPH_IMAGE_WIDTH = '1200'
 const OPEN_GRAPH_IMAGE_HEIGHT = '630'
@@ -91,7 +93,7 @@ export function applyPageMetadata({
   setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'The RS Guide')
   setMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_US')
   setMeta('meta[property="og:type"]', 'property', 'og:type', type)
-  setMeta('meta[property="og:title"]', 'property', 'og:title', title)
+  setMeta('meta[property="og:title"]', 'property', 'og:title', socialTitle(title))
   setMeta('meta[property="og:description"]', 'property', 'og:description', description)
   setMeta('meta[property="og:url"]', 'property', 'og:url', canonical)
   setMeta('meta[property="og:image"]', 'property', 'og:image', absoluteImage)
@@ -114,7 +116,7 @@ export function applyPageMetadata({
   setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image')
   setMeta('meta[name="twitter:domain"]', 'name', 'twitter:domain', 'thersguide.com')
   setMeta('meta[name="twitter:url"]', 'name', 'twitter:url', canonical)
-  setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title)
+  setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', socialTitle(title))
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description)
   setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', absoluteImage)
   setMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', imageAlt)

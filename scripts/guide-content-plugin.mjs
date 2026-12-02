@@ -1,8 +1,10 @@
+import { createHash } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { VFile } from 'vfile'
 import { matter } from 'vfile-matter'
 import { createHeadingId } from '../shared/heading-id.js'
+import { socialTitle } from '../shared/social-title.js'
 import {
   generateOpenGraphImage,
   OPEN_GRAPH_IMAGE_HEIGHT,
@@ -34,6 +36,25 @@ const socialSection = (parts) => {
   if (parts[0] === 'extras') return 'Extras'
   if (parts[0] === 'guides' && parts[1]) return titleFromSlug(parts[1])
   return 'RuneScape Guides'
+}
+
+// Skill icons in public/skills that can stand in as a page's social preview emblem.
+const SKILL_ICONS = new Set([
+  'agility', 'archaeology', 'attack', 'constitution', 'construction', 'cooking',
+  'crafting', 'defence', 'divination', 'dungeoneering', 'farming', 'firemaking',
+  'fishing', 'fletching', 'herblore', 'hunter', 'invention', 'magic', 'mining',
+  'necromancy', 'prayer', 'ranged', 'runecrafting', 'slayer', 'smithing',
+  'strength', 'summoning', 'thieving', 'woodcutting',
+])
+const SOCIAL_ICON_ALIASES = { melee: 'attack', range: 'ranged' }
+
+export const socialIcon = (parts, override) => {
+  if (typeof override === 'string' && SKILL_ICONS.has(override.trim())) return override.trim()
+  for (const part of [...parts].reverse()) {
+    const icon = SOCIAL_ICON_ALIASES[part] ?? part
+    if (SKILL_ICONS.has(icon)) return icon
+  }
+  return null
 }
 
 const normalizeRoute = (route) => {
@@ -148,9 +169,7 @@ export async function buildGuideContent(root) {
         : `${title} guide preview`,
       generatedOgImage: !customOgImage,
       socialSection: socialSection(parts),
-      socialDetail: toc.length
-        ? `RuneScape guide · ${toc.length} section${toc.length === 1 ? '' : 's'}`
-        : 'RuneScape guide · Practical account progression',
+      socialIcon: socialIcon(parts, parsed.data.ogIcon),
       searchText: searchableText(parsed.content),
     }
   }))
@@ -229,7 +248,7 @@ export async function buildGuideContent(root) {
 const browserGuideContent = ({ documents, metadata }) => ({
   guideManifest: documents.map((document) => {
     const browserDocument = Object.fromEntries(Object.entries(document).filter(([key]) =>
-      !['generatedOgImage', 'ogImageAlt', 'searchText', 'socialDetail', 'socialSection'].includes(key)
+      !['generatedOgImage', 'ogImageAlt', 'searchText', 'socialIcon', 'socialSection'].includes(key)
     ))
     browserDocument.ogImage = document.generatedOgImage ? '' : document.ogImage
     return browserDocument
@@ -268,6 +287,7 @@ const absoluteUrl = (value, siteUrl) => new URL(value, `${siteUrl}/`).href
 
 export const metadataHtml = (metadata, siteUrl) => {
   const title = escapeHtml(metadata.title)
+  const shareTitle = escapeHtml(socialTitle(metadata.title))
   const description = escapeHtml(metadata.description)
   const canonical = escapeHtml(absoluteUrl(metadata.path, siteUrl))
   const image = escapeHtml(absoluteUrl(metadata.ogImage || DEFAULT_OG_IMAGE, siteUrl))
@@ -295,7 +315,7 @@ export const metadataHtml = (metadata, siteUrl) => {
     <meta property="og:site_name" content="The RS Guide" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="${escapeHtml(type)}" />
-    <meta property="og:title" content="${title}" />
+    <meta property="og:title" content="${shareTitle}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:image" content="${image}" />
@@ -305,12 +325,17 @@ export const metadataHtml = (metadata, siteUrl) => {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:domain" content="thersguide.com" />
     <meta name="twitter:url" content="${canonical}" />
-    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:title" content="${shareTitle}" />
     <meta name="twitter:description" content="${description}" />
     <meta name="twitter:image" content="${image}" />
     <meta name="twitter:image:alt" content="${imageAlt}" />
     <!-- page-metadata:end -->`
 }
+
+// Discord and other apps cache link previews by image URL, so a content hash
+// makes them fetch the new image whenever it changes.
+export const versionedImagePath = (imagePath, contents) =>
+  `${imagePath}?v=${createHash('sha256').update(contents).digest('hex').slice(0, 10)}`
 
 const replaceMetadata = (html, metadata, siteUrl) => {
   const replacement = metadataHtml(metadata, siteUrl)
@@ -330,7 +355,7 @@ export const documentPageMetadata = (document) => {
     ogImageAlt: document.ogImageAlt,
     generatedOgImage: document.generatedOgImage,
     section: document.socialSection,
-    detail: document.socialDetail,
+    icon: document.socialIcon,
     type: 'article',
     tags: ['RuneScape', document.socialSection, 'Guide'],
   }
@@ -402,13 +427,12 @@ export const guideMetadata = ${JSON.stringify(browserContent.guideMetadata)}`
           {
             path: '/',
             title: 'The RS Guide | Practical RuneScape Guides',
-            cardTitle: 'The RS Guide',
+            cardTitle: 'Practical RuneScape Guides',
             description: 'Practical RuneScape guides for combat, progression, setup, and account planning.',
             ogImage: openGraphImagePath('/'),
             ogImageAlt: 'The RS Guide homepage preview',
             generatedOgImage: true,
             section: 'The RS Guide',
-            detail: 'Combat · Progression · Setup · Account planning',
             type: 'website',
             tags: ['RuneScape', 'RuneScape 3', 'Guides'],
           },
@@ -422,7 +446,6 @@ export const guideMetadata = ${JSON.stringify(browserContent.guideMetadata)}`
             ogImageAlt: 'RuneScape player progression preview',
             generatedOgImage: true,
             section: 'Player Tools',
-            detail: 'Personalized early · mid · late game recommendations',
             type: 'website',
             tags: ['RuneScape', 'Player Progression'],
           },
@@ -430,17 +453,17 @@ export const guideMetadata = ${JSON.stringify(browserContent.guideMetadata)}`
 
         await Promise.all(pages.map(async (page) => {
           if (page.generatedOgImage) {
+            const imageFile = path.join(outputDirectory, page.ogImage.replace(/^\/+/, ''))
             await generateOpenGraphImage({
               root,
-              outputDirectory: path.join(
-                outputDirectory,
-                page.ogImage.replace(/^\/+/, ''),
-              ),
+              outputDirectory: imageFile,
               title: page.cardTitle,
-              description: page.description,
-              section: page.section,
-              detail: page.detail,
+              icon: page.icon,
             })
+            page = {
+              ...page,
+              ogImage: versionedImagePath(page.ogImage, await fs.readFile(imageFile)),
+            }
           }
           const routeDirectory = path.join(outputDirectory, ...page.path.split('/').filter(Boolean))
           await fs.mkdir(routeDirectory, { recursive: true })

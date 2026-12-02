@@ -45,6 +45,14 @@ The section at the top between the `---` lines is called **frontmatter**. It con
 - **title**: The page title that appears in the navigation and page header
 - **description**: An optional brief description used for SEO and page previews
 
+- **ogIcon**: An optional skill icon for the link preview image shown in Discord
+  and other apps (for example `thieving`, matching a file in `public/skills`)
+
 The title is required for every page. The description is optional; when it is
 omitted, the site creates a generic page-preview description from the title.
+
+Each page's link preview image is generated at build time from its title. Pages
+under a skill or combat style route (such as `/guides/necromancy` or
+`/guides/melee`) show that icon automatically; other pages show an "RS"
+monogram unless `ogIcon` is set.
 

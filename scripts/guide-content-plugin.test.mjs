@@ -7,6 +7,7 @@ import {
   documentPageMetadata,
   guideContentForMode,
   metadataHtml,
+  versionedImagePath,
 } from './guide-content-plugin.mjs'
 
 const temporaryDirectories = []
@@ -95,11 +96,21 @@ describe('guide content build manifest', () => {
       tags: ['RuneScape', 'Mid Game', 'Guide'],
     }, 'https://thersguide.com')
 
+    expect(html).toContain('<title>Invention | The RS Guide</title>')
+    expect(html).toContain('property="og:title" content="The RS Guide | Invention"')
+    expect(html).toContain('name="twitter:title" content="The RS Guide | Invention"')
     expect(html).toContain('property="og:image:width" content="1200"')
     expect(html).toContain('property="og:image:alt" content="Invention guide preview"')
     expect(html).toContain('property="article:section" content="Mid Game"')
     expect(html).toContain('property="article:tag" content="RuneScape"')
     expect(html).toContain('name="twitter:card" content="summary_large_image"')
+  })
+
+  it('versions generated preview images by content so link caches refresh', () => {
+    const first = versionedImagePath('/og/home.png', Buffer.from('first'))
+    expect(first).toMatch(/^\/og\/home\.png\?v=[0-9a-f]{10}$/)
+    expect(versionedImagePath('/og/home.png', Buffer.from('first'))).toBe(first)
+    expect(versionedImagePath('/og/home.png', Buffer.from('second'))).not.toBe(first)
   })
 
   it('creates fallback preview metadata when a description is omitted', () => {
@@ -110,7 +121,7 @@ describe('guide content build manifest', () => {
       ogImageAlt: 'Fixture preview',
       generatedOgImage: true,
       socialSection: 'Fixtures',
-      socialDetail: 'Fixture detail',
+      socialIcon: 'thieving',
     })).toMatchObject({
       path: '/fixture',
       title: 'Fixture | The RS Guide',
@@ -118,6 +129,7 @@ describe('guide content build manifest', () => {
       description: 'Read Fixture on The RS Guide.',
       type: 'article',
       section: 'Fixtures',
+      icon: 'thieving',
     })
   })
 
