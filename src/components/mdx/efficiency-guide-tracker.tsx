@@ -1,9 +1,13 @@
 "use client";
 
-import { Check, ChevronDown, Eraser, ExternalLink, RotateCcw } from "lucide-react";
+import { ChevronDown, Eraser, ExternalLink, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { PlayerSearch } from "@/components/mdx/player-search";
 import { usePlayerData } from "@/components/player/player-data-context";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { TableFrame } from "@/components/ui/table";
 import { efficiencyRowComplete } from "@/lib/efficiency-guide";
 import { functionalStorageAllowed } from "@/lib/privacy-preferences";
 
@@ -138,27 +142,18 @@ export function EfficiencyGuideTracker({ guide }: EfficiencyGuideTrackerProps) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="border border-border bg-card p-4">
+      <Card className="p-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <PlayerSearch />
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={reloadPlayer}
-              disabled={loading}
-              className="inline-flex items-center justify-center gap-2 border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border disabled:hover:text-foreground"
-            >
-              <RotateCcw className={`size-4 ${loading ? "animate-spin" : ""}`} />
+            <Button type="button" variant="outline" onClick={reloadPlayer} disabled={loading}>
+              <RotateCcw data-icon="inline-start" className={loading ? "animate-spin" : undefined} />
               Reload player
-            </button>
-            <button
-              type="button"
-              onClick={clearAllTasks}
-              className="inline-flex items-center justify-center gap-2 border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-            >
-              <Eraser className="size-4" />
+            </Button>
+            <Button type="button" variant="outline" onClick={clearAllTasks}>
+              <Eraser data-icon="inline-start" />
               Clear all tasks
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -189,39 +184,45 @@ export function EfficiencyGuideTracker({ guide }: EfficiencyGuideTrackerProps) {
             <ExternalLink className="size-4" />
           </a>
         </div>
-      </div>
+      </Card>
 
       {guide.sections.map((section) => {
         const sectionCompleted = section.rows.filter(isComplete).length;
         const isOpen = openSections[section.id] === true;
 
         return (
-          <section key={section.id} className="overflow-hidden border border-border bg-card">
-            <button
-              type="button"
-              aria-expanded={isOpen}
-              onClick={() => toggleSection(section.id)}
-              className="flex w-full flex-col gap-2 border-b border-border bg-muted/40 px-4 py-3 text-left transition-colors hover:bg-muted/60 md:flex-row md:items-center md:justify-between"
-            >
-              <span className="flex items-center gap-2">
-                <ChevronDown
-                  className={`size-4 text-muted-foreground transition-transform ${isOpen ? "rotate-0" : "-rotate-90"}`}
-                />
-                <span className="text-base font-semibold text-foreground">{section.title}</span>
-              </span>
-              <span className="text-sm text-muted-foreground">
-                {sectionCompleted} of {section.rows.length} complete
-              </span>
-            </button>
+          <Card asChild key={section.id}>
+            <section>
+              <CardHeader asChild>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => toggleSection(section.id)}
+                  className="flex-col items-start gap-2 transition-colors hover:bg-muted md:flex-row md:items-center"
+                >
+                  <span className="flex items-center gap-2">
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`size-4 text-muted-foreground transition-transform ${isOpen ? "rotate-0" : "-rotate-90"}`}
+                    />
+                    <CardTitle asChild>
+                      <span>{section.title}</span>
+                    </CardTitle>
+                  </span>
+                  <span className="text-sm text-muted-foreground">
+                    {sectionCompleted} of {section.rows.length} complete
+                  </span>
+                </button>
+              </CardHeader>
 
             {isOpen ? (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[680px] border-collapse text-sm">
-                  <thead className="bg-muted/40 text-left text-xs uppercase text-muted-foreground">
+              <TableFrame variant="flush">
+                <table className="min-w-[680px]">
+                  <thead>
                     <tr>
-                      <th className="w-12 px-3 py-3">Done</th>
-                      <th className="px-3 py-3">Task</th>
-                      <th className="px-3 py-3">Notes</th>
+                      <th className="w-14">Done</th>
+                      <th>Task</th>
+                      <th>Notes</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -229,22 +230,16 @@ export function EfficiencyGuideTracker({ guide }: EfficiencyGuideTrackerProps) {
                       const checked = isComplete(row);
 
                       return (
-                        <tr key={row.id} className="border-t border-border align-top">
-                          <td className="px-3 py-3">
-                            <button
-                              type="button"
-                              aria-label={`Mark ${row.title} ${manualChecked[row.id] ? "incomplete" : "complete"}`}
-                              onClick={() => toggleRow(row)}
-                              className={`flex size-6 items-center justify-center border transition-colors ${
-                                checked
-                                  ? "border-primary bg-primary text-primary-foreground"
-                                  : "border-border text-transparent hover:border-primary"
-                              }`}
-                            >
-                              <Check className="size-4" />
-                            </button>
+                        <tr key={row.id} className="[&>td]:align-top">
+                          <td>
+                            <Checkbox
+                              className="mt-0.5 size-5"
+                              checked={checked}
+                              onCheckedChange={() => toggleRow(row)}
+                              aria-label={`${row.title} complete`}
+                            />
                           </td>
-                          <td className="px-3 py-3 font-medium text-foreground">
+                          <td className="font-semibold">
                             {row.type === "quest" && row.questName ? (
                               <a
                                 href={questUrl(row.questName)}
@@ -259,15 +254,16 @@ export function EfficiencyGuideTracker({ guide }: EfficiencyGuideTrackerProps) {
                               row.title
                             )}
                           </td>
-                          <td className="max-w-xl px-3 py-3 text-muted-foreground">{row.notes || ""}</td>
+                          <td className="max-w-xl text-muted-foreground">{row.notes || ""}</td>
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
-              </div>
+              </TableFrame>
             ) : null}
-          </section>
+            </section>
+          </Card>
         );
       })}
     </div>

@@ -1,7 +1,11 @@
 "use client";
 
-import { Check, ExternalLink, RotateCcw } from "lucide-react";
+import { ExternalLink, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { TableFrame } from "@/components/ui/table";
 import { functionalStorageAllowed } from "@/lib/privacy-preferences";
 
 export type ActivityFrequency = "daily" | "weekly" | "monthly";
@@ -177,16 +181,16 @@ export function RecurringActivitiesTracker({ activities }: RecurringActivitiesTr
     <div className="space-y-5">
       <div className="grid gap-3 md:grid-cols-3">
         {(["daily", "weekly", "monthly"] as ActivityFrequency[]).map((frequency) => (
-          <div key={frequency} className="border border-border bg-card p-4">
-            <div className="text-xs uppercase text-muted-foreground">{frequencyLabels[frequency]} resets in</div>
-            <div className="mt-1 text-sm font-semibold text-foreground">
+          <Card key={frequency} className="p-4">
+            <div className="text-sm text-muted-foreground">{frequencyLabels[frequency]} resets in</div>
+            <div className="mt-1 text-[.9375rem] font-bold text-foreground">
               {formatCountdown(getNextReset(frequency, now), now)}
             </div>
-          </div>
+          </Card>
         ))}
       </div>
 
-      <div className="flex flex-col gap-3 border border-border bg-card p-4 md:flex-row md:items-center md:justify-between">
+      <Card className="flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
         <div>
           <div className="text-sm font-semibold text-foreground">
             {completedCount} of {sortedActivities.length} current activities completed
@@ -195,25 +199,21 @@ export function RecurringActivitiesTracker({ activities }: RecurringActivitiesTr
             Checked items reset automatically at 00:00 game time for their daily, weekly, or monthly cycle.
           </div>
         </div>
-        <button
-          type="button"
-          onClick={clearCurrentCycles}
-          className="inline-flex items-center justify-center gap-2 border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-        >
-          <RotateCcw className="size-4" />
+        <Button type="button" variant="outline" onClick={clearCurrentCycles}>
+          <RotateCcw data-icon="inline-start" />
           Clear current
-        </button>
-      </div>
+        </Button>
+      </Card>
 
-      <div className="overflow-x-auto border border-border">
-        <table className="w-full min-w-[900px] border-collapse text-sm">
-          <thead className="bg-muted/60 text-left text-muted-foreground">
+      <TableFrame>
+        <table className="min-w-[900px]">
+          <thead>
             <tr>
-              <th className="w-12 px-3 py-3">Done</th>
-              <th className="px-3 py-3">Activity</th>
-              <th className="px-3 py-3">Time Left</th>
-              <th className="px-3 py-3">Priority</th>
-              <th className="px-3 py-3">Notes</th>
+              <th className="w-14">Done</th>
+              <th>Activity</th>
+              <th className="whitespace-nowrap">Time Left</th>
+              <th className="text-center">Priority</th>
+              <th>Notes</th>
             </tr>
           </thead>
           <tbody>
@@ -221,22 +221,16 @@ export function RecurringActivitiesTracker({ activities }: RecurringActivitiesTr
               const isChecked = checked[activity.id] === cycleKeys[activity.frequency];
 
               return (
-                <tr key={activity.id} className="border-t border-border align-top">
-                  <td className="px-3 py-3">
-                    <button
-                      type="button"
-                      aria-label={`Mark ${activity.activity} ${isChecked ? "incomplete" : "complete"}`}
-                      onClick={() => toggleActivity(activity)}
-                      className={`flex size-6 items-center justify-center border transition-colors ${
-                        isChecked
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border text-transparent hover:border-primary"
-                      }`}
-                    >
-                      <Check className="size-4" />
-                    </button>
+                <tr key={activity.id} className="[&>td]:align-top">
+                  <td>
+                    <Checkbox
+                      className="mt-0.5 size-5"
+                      checked={isChecked}
+                      onCheckedChange={() => toggleActivity(activity)}
+                      aria-label={`${activity.activity} complete`}
+                    />
                   </td>
-                  <td className="px-3 py-3 font-medium text-foreground">
+                  <td className="font-semibold">
                     {activity.href ? (
                       <a
                         href={activity.href}
@@ -251,15 +245,15 @@ export function RecurringActivitiesTracker({ activities }: RecurringActivitiesTr
                       activity.activity
                     )}
                   </td>
-                  <td className="px-3 py-3 text-muted-foreground">
+                  <td className="whitespace-nowrap text-muted-foreground">
                     {formatCountdown(getNextReset(activity.frequency, now), now)}
                   </td>
-                  <td className="px-3 py-3 text-center">
-                    <span className="inline-flex min-w-8 justify-center bg-muted px-2 py-1 text-xs font-semibold text-foreground">
+                  <td className="text-center">
+                    <span className="inline-flex min-w-8 justify-center rounded-md bg-muted px-2 py-1 text-xs font-bold text-foreground">
                       {activity.priority}
                     </span>
                   </td>
-                  <td className="max-w-md px-3 py-3 text-muted-foreground">
+                  <td className="max-w-md text-muted-foreground">
                     <div className="font-medium text-foreground">Stopping point: {activity.stoppingPoint}</div>
                     <div>{activity.notes}</div>
                     {activity.details ? <div className="mt-1 text-xs opacity-80">{activity.details}</div> : null}
@@ -269,7 +263,7 @@ export function RecurringActivitiesTracker({ activities }: RecurringActivitiesTr
             })}
           </tbody>
         </table>
-      </div>
+      </TableFrame>
     </div>
   );
 }

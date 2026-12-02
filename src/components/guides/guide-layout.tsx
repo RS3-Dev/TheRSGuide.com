@@ -35,7 +35,7 @@ function GuideLayout({ doc }: { doc: Doc }) {
       className="min-h-[calc(100svh-4rem)]"
     >
       <GuideSidebar />
-      <SidebarInset>
+      <SidebarInset id="main-content" tabIndex={-1} className="outline-none">
         <GuideSidebarExpandTrigger />
         <div
           className={cn(
@@ -48,7 +48,7 @@ function GuideLayout({ doc }: { doc: Doc }) {
             doc.hasTableOfContents ? "true" : "false"
           }
         >
-          <main
+          <div
             className={cn(
               "mx-auto w-full min-w-0 max-w-[50rem] pt-8 pb-16 max-[768px]:pt-5",
               !doc.hasTableOfContents && "max-w-none"
@@ -58,7 +58,7 @@ function GuideLayout({ doc }: { doc: Doc }) {
             <GuideArticle doc={doc} contentRef={contentRef} />
             <Separator />
             <GuidePagination doc={doc} />
-          </main>
+          </div>
           <GuideTableOfContents doc={doc} contentRef={contentRef} />
         </div>
       </SidebarInset>

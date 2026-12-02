@@ -77,8 +77,8 @@ export const PlayerSearch: React.FC = () => {
           <div
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${
               status.kind === "error"
-                ? "bg-[#a07878]/15 text-[#8b4d4d] dark:text-[#c4a2a2]"
-                : "bg-[#7d9a78]/15 text-[#3d6b35] dark:text-[#a8c4a2]"
+                ? "bg-destructive/12 text-destructive"
+                : "bg-success/12 text-success"
             }`}
           >
             {status.kind === "error" ? (

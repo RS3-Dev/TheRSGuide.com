@@ -111,7 +111,7 @@ function MobileNavigationSection({
       <CollapsibleTrigger asChild>
         <Button
           variant="ghost"
-          className="w-full justify-between bg-transparent font-display text-[.78rem] font-bold tracking-[.08em] text-sidebar-foreground shadow-none uppercase hover:text-sidebar-foreground"
+          className="w-full justify-between bg-transparent text-xs font-extrabold tracking-[.08em] text-sidebar-foreground shadow-none uppercase hover:text-sidebar-foreground"
           aria-label={`${open ? "Collapse" : "Expand"} ${section.label}`}
         >
           <span>{section.label}</span>

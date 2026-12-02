@@ -37,6 +37,57 @@ Here's a real example from the repository:
 </Cards>
 ```
 
+## Callout Component
+
+Use `Callout` for hints, notes and warnings instead of bold "Note:" or "Hint:"
+prefixes. `type` is `note` (default), `tip` or `warning`; `title` overrides the
+label.
+
+```mdx
+<Callout type="tip">
+Drag ability books onto your action bars from the top left of the screen.
+</Callout>
+
+<Callout type="warning" title="Before you start">
+This boss can't be safe-spotted.
+</Callout>
+```
+
+Plain markdown blockquotes (`> text`) render with the same note styling, without
+a label.
+
+## WrapContent Component
+
+Use `WrapContent` when an image should sit in a corner with text flowing around
+it. The text runs beside the image, then fills the full width once it passes
+it. `WrapMedia` takes `side` (`right`, the default, or `left`) and `width` (a
+percentage of the content width, 15–70, default 40). Put it first in
+`WrapContent` so it pins to the top corner. On small screens the image stacks
+above the text.
+
+```mdx
+<WrapContent>
+  <WrapMedia side="right" width={40}>
+    ![Wild Magic Target Information](https://media.thersguide.com/compressed/abilities/wm4.jpg)
+  </WrapMedia>
+
+Below the cooldown timer is another type of classification...
+
+**Self-target:** Self-target abilities are cast on your player...
+
+</WrapContent>
+```
+
+Use `SplitContent` instead when two columns should stay side by side, such as
+two images or a table beside a diagram.
+
+## Tables
+
+Markdown tables, `<TableScroll>` tables and data tables all share one style,
+defined once in `src/index.css` (`[data-slot="table-frame"]`). Don't add
+per-table border, padding or header styles. Use `nowrapColumns` on
+`<TableScroll>` to keep short columns (icons, names) on one line.
+
 ## UnderConstruction Component
 
 Wrap unfinished MDX in `UnderConstruction` to show a compact construction notice

@@ -56,7 +56,7 @@ const GearList: React.FC<{ title: string; items: GearItem[] }> = ({ title, items
 
   return (
     <div className="my-4">
-      <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
+      <h3 className="mb-3 font-sans text-xs font-extrabold tracking-[.08em] text-muted-foreground uppercase">
         {title}
       </h3>
       <div className="border border-border rounded-lg overflow-hidden">
@@ -80,7 +80,7 @@ const GearList: React.FC<{ title: string; items: GearItem[] }> = ({ title, items
                     <span className="font-medium">{item.name}</span>
                     {item.ironman && (
                       <span
-                        className="text-xs px-1.5 py-0.5 rounded bg-[#4a5d4a]/20 text-[#6b8b6b]"
+                        className="text-xs px-1.5 py-0.5 rounded bg-success/15 text-success"
                         title="Ironman friendly"
                       >
                         IM

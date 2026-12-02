@@ -15,7 +15,11 @@ function NotFoundContent() {
       <Empty className="gap-4 border-0">
         <EmptyHeader>
           <EmptyDescription>Lost in Gielinor</EmptyDescription>
-          <EmptyTitle className="font-display text-[2.5rem]">
+          <EmptyTitle
+            role="heading"
+            aria-level={1}
+            className="font-display text-[2.5rem]"
+          >
             That guide hasn't been written.
           </EmptyTitle>
         </EmptyHeader>

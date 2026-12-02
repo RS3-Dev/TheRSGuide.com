@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { MemoryRouter } from "react-router"
 import { describe, expect, it } from "vitest"
 
-import { DocCard, TableScroll, proseComponents } from "@/components/mdx/prose"
+import { Callout, DocCard, TableScroll, proseComponents } from "@/components/mdx/prose"
 import { mdxComponents } from "@/mdx_components/mdx-components"
 
 describe("MDX prose adapters", () => {
@@ -16,8 +16,6 @@ describe("MDX prose adapters", () => {
     const List = proseComponents.ul
     const ListItem = proseComponents.li
     const Table = proseComponents.table
-    const Header = proseComponents.th
-    const Cell = proseComponents.td
 
     const markup = renderToStaticMarkup(
       <>
@@ -35,12 +33,12 @@ describe("MDX prose adapters", () => {
         <Table>
           <thead>
             <tr>
-              <Header>Requirement</Header>
+              <th>Requirement</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <Cell>Level 50</Cell>
+              <td>Level 50</td>
             </tr>
           </tbody>
         </Table>
@@ -54,6 +52,7 @@ describe("MDX prose adapters", () => {
     expect(markup).toContain('rel="noreferrer"')
     expect(markup).toContain("<blockquote")
     expect(markup).toContain("<table")
+    expect(markup).toContain('data-slot="table-frame"')
     expect(markup).toContain("<li")
   })
 
@@ -70,7 +69,7 @@ describe("MDX prose adapters", () => {
       </TableScroll>
     )
 
-    expect(markup).toContain('data-slot="table-scroll"')
+    expect(markup).toContain('data-slot="table-frame"')
     expect(markup).toContain("Requirement")
     expect(mdxComponents.TableScroll).toBe(TableScroll)
   })
@@ -88,13 +87,11 @@ describe("MDX prose adapters", () => {
   })
 
   it("keeps selected columns on one line in headers and cells while descriptions wrap", () => {
-    const Header = proseComponents.th
-    const Cell = proseComponents.td
     const markup = renderToStaticMarkup(
       <TableScroll nowrapColumns={[1, 2]}>
         <table>
-          <thead><tr><Header>Icon</Header><Header>Prayer</Header><Header>Effect</Header></tr></thead>
-          <tbody><tr><Cell>Icon</Cell><Cell>Eclipsed Soul</Cell><Cell>A long healing description</Cell></tr></tbody>
+          <thead><tr><th>Icon</th><th>Prayer</th><th>Effect</th></tr></thead>
+          <tbody><tr><td>Icon</td><td>Eclipsed Soul</td><td>A long healing description</td></tr></tbody>
         </table>
       </TableScroll>,
     )
@@ -112,5 +109,19 @@ describe("MDX prose adapters", () => {
     )
     expect(markup).toContain('<td colSpan="2">Two columns</td>')
     expect(markup).toContain('<td data-nowrap="true">Keep together</td>')
+  })
+
+  it("renders callouts with a default label and registers them for MDX", () => {
+    const markup = renderToStaticMarkup(
+      <>
+        <Callout type="tip">Drag abilities onto your bars.</Callout>
+        <Callout type="warning" title="Careful">Not safe-spottable.</Callout>
+      </>
+    )
+
+    expect(markup).toContain('data-type="tip"')
+    expect(markup).toContain(">Tip</div>")
+    expect(markup).toContain(">Careful</div>")
+    expect(mdxComponents.Callout).toBe(Callout)
   })
 })

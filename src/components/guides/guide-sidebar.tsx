@@ -18,7 +18,7 @@ function GuideSidebar() {
       className="top-16 bottom-auto h-[calc(100svh-4rem)] [&_[data-sidebar=group-action]]:border-0 [&_[data-sidebar=group-action]]:shadow-none [&_[data-sidebar=trigger]]:border-0 [&_[data-sidebar=trigger]]:shadow-none"
     >
       <SidebarHeader>
-        <div className="flex items-center justify-end py-[.3rem] pr-1 pl-[33.333%]">
+        <div className="flex items-center justify-end px-1 py-[.3rem]">
           <SidebarTrigger
             aria-label="Collapse guide sidebar"
             title="Collapse sidebar"
@@ -34,7 +34,7 @@ function GuideSidebar() {
           <DesktopGuideNavigation />
         </ScrollArea>
       </SidebarContent>
-      <SidebarFooter className="items-end py-2 pr-3 pb-4 pl-[33.333%]">
+      <SidebarFooter className="items-end px-3 py-2 pb-4">
         <SiteSettingsButton
           className="text-sidebar-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"
           label="Open site settings"

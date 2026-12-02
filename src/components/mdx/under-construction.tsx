@@ -13,7 +13,7 @@ export function UnderConstruction({ children }: UnderConstructionProps) {
 
   return (
     <section>
-      <div className="flex min-h-32 items-center justify-center gap-3 border border-border bg-card/50 px-6 py-6 text-center">
+      <div className="flex min-h-32 items-center justify-center gap-3 rounded-lg border bg-card px-6 py-6 text-center">
         <Construction aria-hidden="true" className="size-7 shrink-0 text-primary" strokeWidth={1.5} />
         <p className="m-0 font-display text-xl font-semibold text-foreground sm:text-2xl">
           {hasContent ? 'This page is currently under construction.' : 'Pages under construction'}

@@ -53,12 +53,12 @@ export const SkillContent: React.FC<SkillContentProps> = ({
               <p className="text-sm text-muted-foreground">
                 Current Level: {playerLevel}
                 {requiredLevel && playerLevel < requiredLevel && (
-                  <span className="ml-2 text-[#8b4d4d] dark:text-[#c4a2a2]">
+                  <span className="ml-2 text-destructive">
                     (Need {requiredLevel})
                   </span>
                 )}
                 {requiredLevel && playerLevel >= requiredLevel && (
-                  <span className="ml-2 text-[#3d6b35] dark:text-[#a8c4a2]">
+                  <span className="ml-2 text-success">
                     (Requirement met!)
                   </span>
                 )}
@@ -91,7 +91,7 @@ export const SkillContent: React.FC<SkillContentProps> = ({
               key={idx}
               className={`p-3 rounded-lg border ${
                 isCompleted
-                  ? "border-[#7d9a78]/50 bg-[#7d9a78]/10"
+                  ? "border-success/40 bg-success/10"
                   : isCurrent
                   ? "border-primary/50 bg-primary/10"
                   : isTarget
@@ -109,7 +109,7 @@ export const SkillContent: React.FC<SkillContentProps> = ({
                     <span className="font-semibold text-sm">{levelDisplay}</span>
                   )}
                   {isCompleted && (
-                    <span className="text-xs px-1.5 py-0.5 rounded bg-[#7d9a78]/20 text-[#3d6b35] dark:text-[#a8c4a2]">
+                    <span className="text-xs px-1.5 py-0.5 rounded bg-success/15 text-success">
                       Completed
                     </span>
                   )}

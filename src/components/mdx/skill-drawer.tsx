@@ -44,12 +44,12 @@ function SkillLevelSubtitle({
       <div className="text-sm text-muted-foreground">
         Current Level: {playerLevel}
         {requiredLevel && meetsRequirement === false && (
-          <span className="ml-2 text-[#8b4d4d] dark:text-[#c4a2a2]">
+          <span className="ml-2 text-destructive">
             (Need {requiredLevel})
           </span>
         )}
         {requiredLevel && meetsRequirement === true && (
-          <span className="ml-2 text-[#3d6b35] dark:text-[#a8c4a2]">
+          <span className="ml-2 text-success">
             (Requirement met!)
           </span>
         )}

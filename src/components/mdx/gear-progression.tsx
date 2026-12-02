@@ -15,7 +15,7 @@ interface GearProgressionProps {
 export const GearProgression: React.FC<GearProgressionProps> = ({ title, items }) => {
   return (
     <div className="my-4">
-      <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
+      <h3 className="mb-3 font-sans text-xs font-extrabold tracking-[.08em] text-muted-foreground uppercase">
         {title}
       </h3>
       <div className="border border-border rounded-lg overflow-hidden">

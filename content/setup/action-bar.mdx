@@ -15,71 +15,50 @@ The action bar is an essental part of your interface in RuneScape. It holds your
 
 The left side of the action bar displays four important status indicators.
 
-### Lifepoints
-
-<SplitContent>
-  <SplitItem width={15}>
-    <Center>
-      <img
-        src="https://media.thersguide.com/images/gui/health.png"
-        alt="Lifepoints"
-        className="w-8 h-8"
-      />
-    </Center>
-  </SplitItem>
-  <SplitItem width={85}>
-    Shows your current and maximum health. If this reaches zero, your character
-    will die. Food and certain abilities can restore lifepoints during combat.
-  </SplitItem>
-</SplitContent>
-
-### Adrenaline
-
-<SplitContent>
-  <SplitItem width={15}>
-    <Center>
-      <img src="https://media.thersguide.com/images/gui/adrenalinev2.png" alt="Adrenaline" className="w-8 h-8" />
-    </Center>
-  </SplitItem>
-  <SplitItem width={85}>
-    Adrenaline is the resource you build and spend in combat. Basic abilities generate adrenaline, stronger abilities consume it.
-
-    **Tip:** Clicking this icon toggles **Auto-Retaliate**, which makes your character automatically fight back when attacked.
-
-  </SplitItem>
-</SplitContent>
-
-### Prayer Points
-
-<SplitContent>
-  <SplitItem width={15}>
-    <Center>
-      <img src="https://media.thersguide.com/images/gui/prayer-points.png" alt="Prayer Points" className="w-8 h-8" />
-    </Center>
-  </SplitItem>
-  <SplitItem width={85}>
-    Displays your current and maximum prayer points. Prayers drain these points while active, providing powerful combat bonuses.
-
-    **Tip:** Right-click to set up **Quick Prayers**, then left-click or use a keybind to toggle them all at once.
-
-  </SplitItem>
-</SplitContent>
-
-### Summoning Points
-
-<SplitContent>
-  <SplitItem width={15}>
-    <Center>
-      <img src="https://media.thersguide.com/images/gui/summoning-points.png" alt="Summoning Points" className="w-8 h-8" />
-    </Center>
-  </SplitItem>
-  <SplitItem width={85}>
-    Shows your current and maximum summoning points, used by your familiar's special abilities.
-
-    **Tip:** Right-click for quick access to special move scrolls, familiar inventory, and the "Call Familiar" option.
-
-  </SplitItem>
-</SplitContent>
+<TableScroll nowrapColumns={[1, 2]}>
+  <table>
+    <thead>
+      <tr>
+        <th>Icon</th>
+        <th>Status</th>
+        <th>What it shows</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><img src="https://media.thersguide.com/images/gui/health.png" alt="Lifepoints" className="h-7 w-7" /></td>
+        <td>Lifepoints</td>
+        <td>
+          <div>Your current and maximum health. If this reaches zero, your character will die. Food and certain abilities can restore lifepoints during combat.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><img src="https://media.thersguide.com/images/gui/adrenalinev2.png" alt="Adrenaline" className="h-7 w-7" /></td>
+        <td>Adrenaline</td>
+        <td>
+          <div>The resource you build and spend in combat. Basic abilities generate adrenaline; stronger abilities consume it.</div>
+          <div className="mt-2 text-muted-foreground"><strong className="text-foreground">Tip:</strong> Click the icon to toggle <strong className="text-foreground">Auto-Retaliate</strong>, which makes your character fight back automatically when attacked.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><img src="https://media.thersguide.com/images/gui/prayer-points.png" alt="Prayer Points" className="h-7 w-7" /></td>
+        <td>Prayer Points</td>
+        <td>
+          <div>Your current and maximum prayer points. Active prayers drain these points in exchange for powerful combat bonuses.</div>
+          <div className="mt-2 text-muted-foreground"><strong className="text-foreground">Tip:</strong> Right-click to set up <strong className="text-foreground">Quick Prayers</strong>, then left-click or use a keybind to toggle them all at once.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><img src="https://media.thersguide.com/images/gui/summoning-points.png" alt="Summoning Points" className="h-7 w-7" /></td>
+        <td>Summoning Points</td>
+        <td>
+          <div>Your current and maximum summoning points, used by your familiar's special abilities.</div>
+          <div className="mt-2 text-muted-foreground"><strong className="text-foreground">Tip:</strong> Right-click for quick access to special move scrolls, the familiar's inventory, and the "Call Familiar" option.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</TableScroll>
 
 ---
 

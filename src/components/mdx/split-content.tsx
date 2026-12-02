@@ -47,3 +47,53 @@ export const Center = ({ children }: { children: ReactNode }) => {
     </div>
   );
 };
+
+type WrapSide = "left" | "right";
+
+const clampWrapWidth = (width: number) => Math.min(Math.max(width, 15), 70);
+
+/**
+ * Container for text that flows around a <WrapMedia>. It contains the float
+ * (flow-root), so headings after it never wrap beside the media.
+ */
+export const WrapContent = ({ children }: { children: ReactNode }) => {
+  return (
+    <div data-slot="wrap-content" className="flow-root [&_p]:max-w-none">
+      {children}
+    </div>
+  );
+};
+
+/**
+ * Media pinned to the top-left or top-right corner of a <WrapContent>. Text
+ * beside it fills the remaining width, then uses the full width once it clears
+ * the media. On small screens the media stacks above the text instead.
+ */
+export const WrapMedia = ({
+  children,
+  side = "right",
+  width = 40,
+}: {
+  children: ReactNode;
+  side?: WrapSide;
+  /** Percentage of the content width the media takes on desktop (15–70). */
+  width?: number;
+}) => {
+  const style = {
+    "--wrap-width": `${clampWrapWidth(width)}%`,
+  } as React.CSSProperties;
+
+  return (
+    <div
+      data-slot="wrap-media"
+      data-side={side}
+      style={style}
+      className={
+        "mx-auto mb-4 w-full max-w-sm md:mx-0 md:mt-1.5 md:mb-3 md:w-[var(--wrap-width)] md:max-w-none [&_img]:w-full [&>p]:m-0 " +
+        (side === "left" ? "md:float-left md:mr-6" : "md:float-right md:ml-6")
+      }
+    >
+      {children}
+    </div>
+  );
+};
