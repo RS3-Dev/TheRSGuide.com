@@ -25,7 +25,11 @@ import type {
 import { cn } from "@/lib/utils"
 
 const menuButtonClassName =
-  "rounded-none bg-transparent text-sidebar-foreground shadow-none hover:bg-sidebar-accent hover:text-sidebar-foreground data-active:bg-transparent! data-active:font-bold! data-active:text-sidebar-primary!"
+  "h-auto min-h-7 rounded-none bg-transparent py-1.5 leading-snug text-sidebar-foreground shadow-none hover:bg-sidebar-accent hover:text-sidebar-foreground data-active:bg-transparent! data-active:font-bold! data-active:text-sidebar-primary!"
+
+// Nested lists: keep the guide line but trim the default shadcn indent so long
+// titles fit in the narrower sidebar.
+const subMenuClassName = "mr-0 ml-3 pr-0 pl-2"
 
 function DesktopNavigationSubNode({
   node,
@@ -70,7 +74,7 @@ function DesktopNavigationSubNode({
           </SidebarMenuButton>
         </CollapsibleTrigger>
         <CollapsibleContent>
-          <SidebarMenuSub>
+          <SidebarMenuSub className={subMenuClassName}>
             <SidebarMenuSubItem>
               <SidebarMenuSubButton
                 className={menuButtonClassName}
@@ -137,7 +141,7 @@ function DesktopNavigationNode({
           </SidebarMenuButton>
         </CollapsibleTrigger>
         <CollapsibleContent>
-          <SidebarMenuSub>
+          <SidebarMenuSub className={subMenuClassName}>
             <SidebarMenuSubItem>
               <SidebarMenuSubButton
                 className={menuButtonClassName}
@@ -180,7 +184,7 @@ function DesktopNavigationSection({
       <SidebarGroup>
         <SidebarGroupLabel asChild>
           <CollapsibleTrigger
-            className="w-full justify-between border-0 bg-transparent font-display font-bold tracking-[.08em] text-sidebar-foreground/70 uppercase hover:bg-sidebar-accent hover:text-sidebar-foreground"
+            className="w-full justify-between border-0 bg-transparent text-xs font-extrabold tracking-[.08em] text-sidebar-foreground/75 uppercase hover:bg-sidebar-accent hover:text-sidebar-foreground"
             aria-label={`${open ? "Collapse" : "Expand"} ${section.label}`}
           >
             <span>{section.label}</span>
@@ -220,7 +224,7 @@ function DesktopGuideNavigation() {
   const navigation = useGuideNavigation()
 
   return (
-    <nav className="py-4 pr-0 pb-8 pl-[20%]" aria-label="Guide navigation">
+    <nav className="px-3 pt-2 pb-8" aria-label="Guide navigation">
       {navigation.sections.map((section) =>
         section.flattened ? (
           <SidebarGroup key={section.key}>

@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 import 'react-medium-image-zoom/dist/styles.css'
-import { Cards, DocCard, TableScroll, proseComponents } from '@/components/mdx/prose'
-import { SplitContent, SplitItem, Center } from '@/components/mdx/split-content'
+import { Callout, Cards, DocCard, TableScroll, proseComponents } from '@/components/mdx/prose'
+import { SplitContent, SplitItem, Center, WrapContent, WrapMedia } from '@/components/mdx/split-content'
 import { Steps, Step } from '@/components/mdx/steps'
 import { UnderConstruction } from '@/components/mdx/under-construction'
 import { YouTubeEmbed } from '@/components/mdx/youtube-embed'
@@ -29,10 +29,13 @@ const DataTable = lazy(() => import('@/components/data-table/data-table').then((
 
 export const mdxComponents = {
   ...proseComponents,
+  Callout,
   Card: DocCard,
   Cards,
   SplitContent,
   SplitItem,
+  WrapContent,
+  WrapMedia,
   Center,
   YouTubeEmbed,
   GuideAnimation,

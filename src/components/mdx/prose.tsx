@@ -1,9 +1,10 @@
 /* eslint-disable react-refresh/only-export-components -- MDX rendering policy intentionally shares one deep module. */
 import { Children, cloneElement, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react"
 import { Link } from "react-router"
-import { ExternalLink } from "lucide-react"
+import { ArrowRight, ExternalLink, Info, Lightbulb, TriangleAlert } from "lucide-react"
 import Zoom from "react-medium-image-zoom"
 
+import { TableFrame } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 
 function SmartLink({
@@ -114,7 +115,7 @@ function ProseCode({ className, ...props }: ComponentProps<"code">) {
 function ProsePre({ className, ...props }: ComponentProps<"pre">) {
   return (
     <pre
-      className={cn("overflow-x-auto border bg-card p-4", className)}
+      className={cn("overflow-x-auto rounded-lg border bg-card p-4", className)}
       {...props}
     />
   )
@@ -127,7 +128,7 @@ function ProseBlockquote({
   return (
     <blockquote
       className={cn(
-        "ml-0 border-l-[3px] border-primary bg-[color-mix(in_oklch,var(--primary)_7%,transparent)] px-[1.2rem] py-[.8rem] text-muted-foreground",
+        "ml-0 rounded-r-lg border-l-4 border-primary bg-primary/[.07] px-5 py-3 text-foreground [&>:first-child]:mt-0 [&>:last-child]:mb-0",
         className
       )}
       {...props}
@@ -135,39 +136,12 @@ function ProseBlockquote({
   )
 }
 
-function ProseTable({ className, ...props }: ComponentProps<"table">) {
+/** Markdown tables share the TableScroll frame (styled in src/index.css). */
+function ProseTable(props: ComponentProps<"table">) {
   return (
-    <table
-      className={cn(
-        "w-full min-w-0 max-w-full border-collapse text-[.9rem]",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-function ProseTableHeader({ className, ...props }: ComponentProps<"th">) {
-  return (
-    <th
-      className={cn(
-        "border bg-muted px-[.8rem] py-[.7rem] text-left font-display whitespace-normal",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-function ProseTableCell({ className, ...props }: ComponentProps<"td">) {
-  return (
-    <td
-      className={cn(
-        "border px-[.8rem] py-[.7rem] text-left whitespace-normal [overflow-wrap:break-word]",
-        className
-      )}
-      {...props}
-    />
+    <TableFrame>
+      <table {...props} />
+    </TableFrame>
   )
 }
 
@@ -202,18 +176,73 @@ type TableScrollProps = ComponentProps<"div"> & {
   nowrapColumns?: readonly number[]
 }
 
-function TableScroll({ className, children, nowrapColumns = [], ...props }: TableScrollProps) {
+function TableScroll({ children, nowrapColumns = [], ...props }: TableScrollProps) {
   return (
-    <div
-      data-slot="table-scroll"
-      className={cn(
-        "my-[1.15rem] w-full min-w-0 max-w-full overflow-x-auto border [&_table]:m-0 [&_table]:w-full [&_table]:min-w-0 [&_table]:max-w-full [&_table]:border-collapse [&_table]:text-[.9rem] [&_td]:border [&_td]:px-[.8rem] [&_td]:py-[.7rem] [&_td]:text-left [&_td]:whitespace-normal [&_td]:[overflow-wrap:break-word] [&_th]:border [&_th]:bg-muted [&_th]:px-[.8rem] [&_th]:py-[.7rem] [&_th]:text-left [&_th]:font-display [&_th]:whitespace-normal [&_td[data-nowrap=true]]:whitespace-nowrap [&_th[data-nowrap=true]]:whitespace-nowrap",
-        className
-      )}
-      {...props}
-    >
+    <TableFrame {...props}>
       {nowrapColumns.length ? applyColumnWrapping(children, new Set(nowrapColumns)) : children}
-    </div>
+    </TableFrame>
+  )
+}
+
+type CalloutType = "note" | "tip" | "warning"
+
+const calloutVariants: Record<
+  CalloutType,
+  { label: string; icon: typeof Info; frame: string; accent: string }
+> = {
+  note: {
+    label: "Note",
+    icon: Info,
+    frame: "border-primary/30 border-l-primary bg-primary/[.07]",
+    accent: "text-primary",
+  },
+  tip: {
+    label: "Tip",
+    icon: Lightbulb,
+    frame: "border-success/30 border-l-success bg-success/[.08]",
+    accent: "text-success",
+  },
+  warning: {
+    label: "Warning",
+    icon: TriangleAlert,
+    frame: "border-warning/30 border-l-warning bg-warning/[.08]",
+    accent: "text-warning",
+  },
+}
+
+/** Highlighted aside for hints, notes and warnings inside guides. */
+function Callout({
+  type = "note",
+  title,
+  children,
+}: {
+  type?: CalloutType
+  title?: string
+  children?: ReactNode
+}) {
+  const variant = calloutVariants[type] ?? calloutVariants.note
+  const Icon = variant.icon
+
+  return (
+    <aside
+      data-slot="callout"
+      data-type={type}
+      className={cn(
+        "flex gap-3 rounded-lg border border-l-4 px-4 py-3",
+        variant.frame
+      )}
+    >
+      <Icon
+        className={cn("mt-[.3rem] size-4 shrink-0", variant.accent)}
+        aria-hidden="true"
+      />
+      <div className="min-w-0 flex-1 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
+        <div className={cn("mb-1 font-bold", variant.accent)}>
+          {title ?? variant.label}
+        </div>
+        {children}
+      </div>
+    </aside>
   )
 }
 
@@ -244,14 +273,20 @@ function DocCard({
 }) {
   const content = (
     <>
-      <div className="font-display font-bold">{title ?? children}</div>
-      {href && (
-        <ExternalLink className="size-4 text-primary" aria-hidden="true" />
-      )}
+      <div className="font-bold">{title ?? children}</div>
+      {href &&
+        (href.startsWith("http") ? (
+          <ExternalLink className="size-4 shrink-0 text-primary" aria-hidden="true" />
+        ) : (
+          <ArrowRight
+            className="size-4 shrink-0 text-primary transition-transform duration-150 group-hover/doc-card:translate-x-0.5"
+            aria-hidden="true"
+          />
+        ))}
     </>
   )
   const className =
-    "flex min-h-20 items-center justify-between gap-4 border bg-card/60 p-4 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-primary"
+    "group/doc-card flex min-h-20 items-center justify-between gap-4 rounded-lg border bg-card p-4 text-foreground no-underline transition-colors duration-150 hover:border-primary hover:bg-muted/50"
 
   return href ? (
     <SmartLink href={href} className={className}>
@@ -281,17 +316,23 @@ const proseComponents = {
   pre: ProsePre,
   blockquote: ProseBlockquote,
   table: ProseTable,
-  th: ProseTableHeader,
-  td: ProseTableCell,
   ul: ProseUnorderedList,
   ol: ProseOrderedList,
   li: ProseListItem,
 }
 
+// Reading rhythm for long-form guide text:
+// - 17px body with a 1.75 line height for comfortable long passages.
+// - Direct children get block spacing; sibling text blocks nested in layout
+//   wrappers (SplitContent columns, etc.) get the same gap so paragraphs never
+//   collapse into one wall of text.
+// - Running text is capped near 70 characters per line, even when the column
+//   is wider (collapsed sidebar, pages without a table of contents).
 const proseFlowClassName =
-  "text-base leading-7 [&>:not([data-prose-header]):not([data-slot=table-scroll])]:my-[1.15rem]"
+  "text-[1.0625rem] leading-[1.75] [&>:not([data-prose-header])]:my-[1.15rem] [&_:is(p,ul,ol,blockquote)+:is(p,ul,ol,blockquote)]:mt-[1.15rem] [&_:is(p,ul,ol,blockquote)]:max-w-[70ch]"
 
 export {
+  Callout,
   Cards,
   DocCard,
   ProseBlockquote,
@@ -305,8 +346,6 @@ export {
   ProseOrderedList,
   ProsePre,
   ProseTable,
-  ProseTableCell,
-  ProseTableHeader,
   ProseUnorderedList,
   SmartLink,
   TableScroll,

@@ -11,7 +11,7 @@ export function CombatStyleAnalysis({ metrics }: CombatStyleAnalysisProps) {
   return (
     <dl
       aria-label="Combat style analysis"
-      className="not-prose my-4 grid gap-2 rounded-md border border-border bg-card/50 p-3 text-sm leading-5"
+      className="not-prose my-4 grid gap-2 rounded-lg border bg-card p-4 text-sm leading-5"
     >
       {metrics.map((metric) => (
         <div

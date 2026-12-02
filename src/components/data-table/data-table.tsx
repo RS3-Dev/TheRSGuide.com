@@ -419,7 +419,7 @@ function DataTableContent({
   const controls = (searchConfig || filterableColumns.length) ? (
     <div
       data-slot="data-table-controls"
-      className="flex min-w-0 items-center gap-2 border-b p-3"
+      className="flex min-w-0 items-center gap-2 border-b px-4 py-3"
     >
       {searchConfig ? (
         <Field className="min-w-0 max-w-xs flex-1 sm:w-64 sm:flex-none">
@@ -500,14 +500,13 @@ function DataTableContent({
   ) : null
 
   const renderedTable = (
-    <Table aria-labelledby={headingId}>
+    <Table variant="flush" aria-labelledby={headingId}>
       {caption ? <TableCaption>{caption}</TableCaption> : null}
       <TableHeader>
         {table.getHeaderGroups().map((headerGroup) => (
           <TableRow
             key={headerGroup.id}
             className={cn(
-              "bg-muted/60",
               allColumnHeadersHidden && "h-0 border-0 bg-transparent"
             )}
           >
@@ -568,7 +567,7 @@ function DataTableContent({
                       )}
                     </Button>
                   ) : (
-                    <span className="font-display font-medium text-foreground">
+                    <span>
                       {flexRender(
                         header.column.columnDef.header,
                         header.getContext()
@@ -626,7 +625,7 @@ function DataTableContent({
       >
         <div
           data-slot="data-table"
-          className={cn("overflow-hidden border bg-card", className)}
+          className={cn("overflow-hidden rounded-lg border bg-card", className)}
         >
           <Heading
             id={headingId}
@@ -634,7 +633,7 @@ function DataTableContent({
             className="scroll-mt-[5.5rem]"
           >
             <CollapsibleTrigger
-              className="group flex w-full items-center justify-between gap-3 p-3 text-left font-display text-base font-semibold outline-none transition-colors hover:bg-muted/60 focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset"
+              className="group flex w-full items-center justify-between gap-3 bg-muted/50 px-4 py-3 text-left font-sans text-[.9375rem] font-bold outline-none transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset"
               aria-controls={`${id}-body`}
               aria-label={isCollapsed ? `Expand ${title}` : `Collapse ${title}`}
             >
@@ -663,12 +662,12 @@ function DataTableContent({
   return (
     <div
       data-slot="data-table"
-      className={cn("overflow-hidden border bg-card", className)}
+      className={cn("overflow-hidden rounded-lg border bg-card", className)}
     >
-      <div data-slot="data-table-title-row" className="border-b p-3">
+      <div data-slot="data-table-title-row" className="border-b bg-muted/50 px-4 py-3">
         <Heading
           id={headingId}
-          className="scroll-mt-[5.5rem] font-display text-base font-semibold"
+          className="scroll-mt-[5.5rem] font-sans text-[.9375rem] font-bold"
         >
           {title}
         </Heading>
@@ -688,7 +687,7 @@ function DataTable({ config, className }: DataTableProps) {
         role="alert"
         data-slot="data-table-error"
         className={cn(
-          "border border-destructive/40 bg-destructive/5 p-4 text-sm text-muted-foreground",
+          "rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm text-muted-foreground",
           className
         )}
       >

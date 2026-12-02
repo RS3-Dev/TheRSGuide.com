@@ -3,6 +3,7 @@
 import React, { useEffect, useId, useMemo, useState } from "react";
 import { usePlayerData } from "@/components/player/player-data-context";
 import { usePlayerLookup } from "@/components/player/use-player-lookup";
+import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { functionalStorageAllowed } from "@/lib/privacy-preferences";
@@ -61,8 +62,8 @@ const SkillRequirementItem: React.FC<SkillRequirementItemProps> = ({ skill, leve
         !showStatus
           ? "border-border bg-muted/30 hover:bg-muted/50"
           : hasRequirement
-          ? "border-[#7d9a78]/50 bg-[#7d9a78]/10 text-[#3d6b35] dark:text-[#a8c4a2] hover:bg-[#7d9a78]/20"
-          : "border-[#a07878]/50 bg-[#a07878]/10 text-[#8b4d4d] dark:text-[#c4a2a2] hover:bg-[#a07878]/20"
+          ? "border-success/40 bg-success/10 text-success hover:bg-success/15"
+          : "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/15"
       }`}
     >
       <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 16 16" fill="none">
@@ -71,7 +72,7 @@ const SkillRequirementItem: React.FC<SkillRequirementItemProps> = ({ skill, leve
       <span className="flex-1">{level} {capitalizedSkill}</span>
       {showStatus && (
         hasRequirement ? (
-          <svg className="w-4 h-4 text-[#7d9a78] dark:text-[#a8c4a2] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 text-success flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         ) : (
@@ -104,13 +105,13 @@ const QuestRequirementItem: React.FC<{ quest: string }> = ({ quest }) => {
         !showStatus
           ? "border-border bg-muted/30 hover:bg-muted/50"
           : completed
-          ? "border-[#7d9a78]/50 bg-[#7d9a78]/10 text-[#3d6b35] dark:text-[#a8c4a2] hover:bg-[#7d9a78]/20"
-          : "border-[#a07878]/50 bg-[#a07878]/10 text-[#8b4d4d] dark:text-[#c4a2a2] hover:bg-[#a07878]/20"
+          ? "border-success/40 bg-success/10 text-success hover:bg-success/15"
+          : "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/15"
       }`}
     >
       <span className="flex-1">{quest}</span>
       {showStatus && completed && (
-        <svg className="w-4 h-4 text-[#7d9a78] dark:text-[#a8c4a2] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-4 h-4 text-success flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
         </svg>
       )}
@@ -287,26 +288,26 @@ export const QuestRequirements: React.FC<QuestRequirementsProps> = ({
     !hasOther
   ) {
     return (
-      <div className="my-4 p-4 border border-border rounded-lg bg-muted/20">
+      <Card className="my-4 p-4">
         <p className="text-muted-foreground">No requirements for this content.</p>
-      </div>
+      </Card>
     );
   }
 
   return (
     <>
-      <div className="my-4 border border-border rounded-lg bg-card overflow-hidden">
+      <Card className="my-4">
         {/* Wiki Link Header */}
         {effectiveRequirements.name && (
           <a
             href={`https://runescape.wiki/w/${effectiveRequirements.name.replace(/ /g, "_")}/Quick_guide`}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between w-full px-4 bg-primary/10 border-b border-border hover:bg-primary/20 transition-colors"
+            className="group flex w-full items-center justify-between gap-3 border-b bg-muted/50 px-4 py-3 text-left no-underline transition-colors hover:bg-muted"
           >
             <div className="flex items-center gap-3">
               <img src="/images/favicon/wiki-favicon.ico" alt="" className="w-5 h-5" />
-              <span className="font-medium text-foreground">{effectiveRequirements.name} quest guide</span>
+              <span className="text-[.9375rem] font-bold text-foreground">{effectiveRequirements.name} quest guide</span>
             </div>
             <svg className="w-4 h-4 text-muted-foreground group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -359,8 +360,8 @@ export const QuestRequirements: React.FC<QuestRequirementsProps> = ({
               <div
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${
                   status.kind === "error"
-                    ? "bg-[#a07878]/15 text-[#8b4d4d] dark:text-[#c4a2a2]"
-                    : "bg-[#7d9a78]/15 text-[#3d6b35] dark:text-[#a8c4a2]"
+                    ? "bg-destructive/12 text-destructive"
+                    : "bg-success/12 text-success"
                 }`}
               >
                 {status.kind === "error" ? (
@@ -474,7 +475,7 @@ export const QuestRequirements: React.FC<QuestRequirementsProps> = ({
           )}
 
         </div>
-      </div>
+      </Card>
 
       {/* Skill Training Drawer */}
       <SkillDrawer
