@@ -76,6 +76,8 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/guides/early-game/succession" element={<Navigate replace to="/guides/early-game/dive" />} />
+      <Route path="/guides/efficiency-guide" element={<Navigate replace to="/guides" />} />
       <Route
         path="/extras/player"
         element={

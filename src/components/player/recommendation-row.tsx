@@ -31,7 +31,7 @@ function RecommendationRow({
   recommendation: EvaluatedRecommendation
   onManualCompletionChange: (path: string, completed: boolean) => void
 }) {
-  const isManuallyTrackable = !recommendation.completionQuest
+  const isManuallyTrackable = !recommendation.completionQuest && !recommendation.completionSkill
   const detail =
     recommendation.status === "completed"
       ? isManuallyTrackable

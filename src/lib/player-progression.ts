@@ -26,6 +26,7 @@ export interface ProgressionRecommendation {
   description: string
   path: string
   completionQuest?: string
+  completionSkill?: SkillRequirement
   requirements?: RecommendationRequirements
 }
 
@@ -38,7 +39,7 @@ export interface EvaluatedRecommendation extends ProgressionRecommendation {
 
 const early: ProgressionRecommendation[] = [
   { stage: 'early', title: 'Desert Treasure', description: 'Unlock the Ancient Magicks spellbook.', path: '/guides/early-game/desert-treasure', completionQuest: 'Desert Treasure' },
-  { stage: 'early', title: 'Devotion Ability', description: 'Unlock Devotion, Sacrifice, and Transfigure.', path: '/guides/early-game/devotion-ability', requirements: { quests: ['One Piercing Note'], manual: ['Unlock the abilities through Anima Islands or God Wars Dungeon drops'] } },
+  { stage: 'early', title: 'Devotion Ability', description: 'Complete One Piercing Note for Devotion, Sacrifice, and Transfigure.', path: '/guides/early-game/devotion-ability', completionQuest: 'One Piercing Note' },
   { stage: 'early', title: 'The Dig Site', description: 'Unlock the Tendrils abilities.', path: '/guides/early-game/dig-site', completionQuest: 'The Dig Site' },
   { stage: 'early', title: "Evil Dave's Big Day Out", description: 'Earn early XP and unlock spicy stew skill boosts.', path: '/guides/early-game/evil-daves-big-day-out', completionQuest: "Evil Dave's Big Day Out" },
   { stage: 'early', title: 'Giant Oyster', description: 'Unlock monthly Fishing, Farming, and clue rewards.', path: '/guides/early-game/giant-oyster', completionQuest: 'Beneath Cursed Tides' },
@@ -46,7 +47,7 @@ const early: ProgressionRecommendation[] = [
   { stage: 'early', title: 'Lunar Diplomacy', description: 'Unlock the Lunar spellbook.', path: '/guides/early-game/lunar-diplomacy', completionQuest: 'Lunar Diplomacy' },
   { stage: 'early', title: 'Penguin Quest Series', description: 'Unlock the weekly Penguin Hide and Seek rewards.', path: '/guides/early-game/penguin-quest-series', completionQuest: 'Back to the Freezer' },
   { stage: 'early', title: 'Royal Trouble', description: 'Improve passive resource gathering in Miscellania.', path: '/guides/early-game/royal-trouble', completionQuest: 'Royal Trouble' },
-  { stage: 'early', title: 'Succession', description: 'Unlock the Dive ability.', path: '/guides/early-game/succession', completionQuest: 'Succession' },
+  { stage: 'early', title: 'Dive', description: 'Unlock Dive automatically at 30 Agility.', path: '/guides/early-game/dive', completionSkill: { skill: 'Agility', level: 30 }, requirements: { skills: [{ skill: 'Agility', level: 30 }] } },
   { stage: 'early', title: 'The World Wakes', description: "Unlock Sunshine and Death's Swiftness.", path: '/guides/early-game/the-world-wakes', completionQuest: 'The World Wakes' },
 ]
 
@@ -121,7 +122,9 @@ export function evaluateRecommendation(
     : [`One of ${requirements.anySkills.map(({ skill, level }) => `${level} ${skill}`).join(', ')}`]
   const completed = recommendation.completionQuest
     ? playerQuestCompleted(player, recommendation.completionQuest) === true
-    : manuallyCompleted.has(recommendation.path)
+    : recommendation.completionSkill
+      ? (playerSkillLevel(player, recommendation.completionSkill.skill) ?? 0) >= recommendation.completionSkill.level
+      : manuallyCompleted.has(recommendation.path)
   const missing = [...missingSkills, ...missingQuests, ...missingAnySkill]
 
   return {
