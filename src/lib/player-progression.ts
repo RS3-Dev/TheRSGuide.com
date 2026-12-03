@@ -39,7 +39,7 @@ export interface EvaluatedRecommendation extends ProgressionRecommendation {
 
 const early: ProgressionRecommendation[] = [
   { stage: 'early', title: 'Desert Treasure', description: 'Unlock the Ancient Magicks spellbook.', path: '/guides/early-game/desert-treasure', completionQuest: 'Desert Treasure' },
-  { stage: 'early', title: 'Devotion Ability', description: 'Complete One Piercing Note for Devotion, Sacrifice, and Transfigure.', path: '/guides/early-game/devotion-ability', completionQuest: 'One Piercing Note' },
+  { stage: 'early', title: 'Devotion Ability', description: 'Complete One Piercing Note for Devotion and Sacrifice.', path: '/guides/early-game/devotion-ability', completionQuest: 'One Piercing Note' },
   { stage: 'early', title: 'The Dig Site', description: 'Unlock the Tendrils abilities.', path: '/guides/early-game/dig-site', completionQuest: 'The Dig Site' },
   { stage: 'early', title: "Evil Dave's Big Day Out", description: 'Earn early XP and unlock spicy stew skill boosts.', path: '/guides/early-game/evil-daves-big-day-out', completionQuest: "Evil Dave's Big Day Out" },
   { stage: 'early', title: 'Giant Oyster', description: 'Unlock monthly Fishing, Farming, and clue rewards.', path: '/guides/early-game/giant-oyster', completionQuest: 'Beneath Cursed Tides' },
