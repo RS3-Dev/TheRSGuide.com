@@ -73,9 +73,15 @@ const SKILL_NAME_MAP: Record<string, string> = {
   invention: 'Invention',
   archaeology: 'Archaeology',
   necromancy: 'Necromancy',
+  // The RS3 Hiscores still report these two skills under their old names.
+  hitpoints: 'Constitution',
+  runecraft: 'Runecrafting',
 }
 
-export const RUNESCAPE_SKILLS = Object.freeze(Object.values(SKILL_NAME_MAP))
+export const RUNESCAPE_SKILLS = Object.freeze([...new Set(Object.values(SKILL_NAME_MAP))])
+
+export const canonicalSkillName = (name: string): string | null =>
+  SKILL_NAME_MAP[name.trim().toLowerCase()] ?? null
 
 const QUEST_TITLE_MAP: Record<string, string> = {
   'once upon a time in gielinor: finale': 'Finale',
