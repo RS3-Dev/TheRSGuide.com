@@ -584,7 +584,7 @@
     {
       "start": 60,
       "end": 110,
-      "desc": "Craft at the Gate of Elidinis, start the encounter, build the barrier and then AFK on the moonstone shards. This is a safe death.",
+      "desc": "Complete the Gate of Elidinis encounter in full. The old AFK method of building the barrier and crafting moonstone shards has been removed, and completing the whole encounter gives more experience.",
       "link": "https://runescape.wiki/w/The_Gate_of_Elidinis"
     },
     {
@@ -1655,8 +1655,8 @@
     {
       "start": 29,
       "end": 99,
-      "desc": "Infuse pouches at the Shrine of the Spirit Wolf until you have the full Shaman's outfit. Optional: Grey chinchompas can be used as a stackable secondary to make this faster and more relaxed.",
-      "link": "https://runescape.wiki/w/Shrine_of_the_Spirit_Wolf"
+      "desc": "Infuse pouches at the Shrine of the Spirit Wolves until you have the full Shaman's outfit. Optional: Grey chinchompas can be used as a stackable secondary to make this faster and more relaxed.",
+      "link": "https://runescape.wiki/w/Shrine_of_the_Spirit_Wolves"
     },
     {
       "start": 46,

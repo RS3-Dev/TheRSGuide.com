@@ -32,6 +32,18 @@ describe('Platform API player profiles', () => {
     expect(playerQuestCompleted(profile, 'Missing Quest')).toBeNull()
   })
 
+  it('maps the Hiscores names Hitpoints and Runecraft to Constitution and Runecrafting', () => {
+    const profile = normalizePlatformProfile({ skills: [
+      { id: 4, name: 'Hitpoints', rank: 66450, level: 99, xp: 98029630 },
+      { id: 21, name: 'Runecraft', rank: 46336, level: 110, xp: 41726002 },
+    ], quests: null }, 'GIMJoshJ')
+    expect(profile.skills.map((skill) => skill.name)).toEqual(['Constitution', 'Runecrafting'])
+    expect(playerSkillLevel(profile, 'Runecrafting')).toBe(110)
+    expect(playerSkillLevel(profile, 'Runecraft')).toBe(110)
+    expect(playerSkillLevel(profile, 'Constitution')).toBe(99)
+    expect(playerSkillLevel(profile, 'Hitpoints')).toBe(99)
+  })
+
   it('matches quests reported under a shorter title', () => {
     const profile = normalizePlatformProfile({ skills, quests: {
       '1': { title: 'Fortunes', status: 'COMPLETED' },

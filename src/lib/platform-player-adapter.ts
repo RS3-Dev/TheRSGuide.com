@@ -1,7 +1,7 @@
 import {
   PlayerProfileError,
+  canonicalSkillName,
   normalizeUsername,
-  RUNESCAPE_SKILLS,
   type PlayerProfile,
   type PlayerProfileAdapter,
   type PlayerQuest,
@@ -35,8 +35,7 @@ const numberValue = (value: unknown, fallback = 0) => {
 
 const mapSkill = (value: unknown): PlayerSkill | null => {
   if (!isObject(value) || typeof value.name !== 'string') return null
-  const skillName = value.name.toLowerCase()
-  const name = RUNESCAPE_SKILLS.find((name) => name.toLowerCase() === skillName)
+  const name = canonicalSkillName(value.name)
   // Hiscores uses -1 for unavailable levels. Leave these requirements unknown.
   if (!name || typeof value.level !== 'number' || !Number.isFinite(value.level) || value.level < 0) return null
   return {
