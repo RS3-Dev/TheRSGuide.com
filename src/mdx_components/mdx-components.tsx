@@ -11,6 +11,7 @@ const InteractiveLegend = lazy(() => import('@/components/mdx/interactive-legend
 const PlayerSearch = lazy(() => import('@/components/mdx/player-search').then((module) => ({ default: module.PlayerSearch })))
 const QuestRequirements = lazy(() => import('@/components/mdx/quest-requirements').then((module) => ({ default: module.QuestRequirements })))
 const SkillTrainingLookup = lazy(() => import('@/components/mdx/skill-training-lookup').then((module) => ({ default: module.SkillTrainingLookup })))
+const SkillRequirement = lazy(() => import('@/components/mdx/skill-requirement').then((module) => ({ default: module.SkillRequirement })))
 const InteractiveMapMarker = lazy(() => import('@/components/mdx/interactive-map-marker').then((module) => ({ default: module.InteractiveMapMarker })))
 const CombatStyleAnalysis = lazy(() => import('@/components/mdx/combat-style-analysis').then((module) => ({ default: module.CombatStyleAnalysis })))
 const GearProgression = lazy(() => import('@/components/mdx/gear-progression').then((module) => ({ default: module.GearProgression })))
@@ -47,6 +48,7 @@ export const mdxComponents = {
   PlayerSearch,
   QuestRequirements,
   SkillTrainingLookup,
+  SkillRequirement,
   InteractiveMapMarker,
   CombatStyleAnalysis,
   GearProgression,

@@ -18,7 +18,7 @@ afterEach(async () => {
   ))
 })
 
-async function fixtureContent() {
+async function fixtureContent(playerComponent = '<PlayerSearch />') {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'rs-guide-content-'))
   temporaryDirectories.push(root)
   const guidesDirectory = path.join(root, 'content', 'guides')
@@ -37,7 +37,7 @@ unlisted: true
 
 Searchable fixture prose.
 
-<PlayerSearch />
+${playerComponent}
 
 ### Second heading
 `),
@@ -58,8 +58,9 @@ League content.
 }
 
 describe('guide content build manifest', () => {
-  it('precomputes route behavior from frontmatter and MDX', async () => {
-    const { documents, metadata } = await fixtureContent()
+  it.each(['<PlayerSearch />', 'Requires <SkillRequirement skill="Crafting" level={10} />.'])(
+    'precomputes route behavior and enables player data for %s', async (playerComponent) => {
+    const { documents, metadata } = await fixtureContent(playerComponent)
 
     expect(documents.find((document) => document.path === '/guides')).toMatchObject({
       title: 'Fixture Guide',
