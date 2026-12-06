@@ -3,12 +3,14 @@
 import React from "react";
 import { usePlayerData } from "@/components/player/player-data-context";
 import skillsData from "@/utils/skills.json";
+import { SkillRequirement } from "./skill-requirement";
 
 export interface LevelRange {
   start: number;
   end: number;
   desc: string;
   link?: string;
+  requirements?: { skill: string; level: number }[];
 }
 
 interface SkillContentProps {
@@ -76,6 +78,7 @@ export const SkillContent: React.FC<SkillContentProps> = ({
       {/* Level Brackets */}
       <div className="space-y-3">
         {skillInfo.map((range, idx) => {
+          const paragraphs = range.desc.split(/\r?\n|\\n/);
           const isCompleted = playerLevel !== null && playerLevel > range.end;
           const isCurrent = playerLevel !== null && playerLevel >= range.start && playerLevel <= range.end;
           const isTarget = requiredLevel !== undefined && range.start <= requiredLevel && range.end >= requiredLevel;
@@ -139,9 +142,21 @@ export const SkillContent: React.FC<SkillContentProps> = ({
                 )}
               </div>
               <div className="space-y-2">
-                {range.desc.split(/\r?\n|\\n/).map((paragraph, paragraphIndex) => (
+                {paragraphs.map((paragraph, paragraphIndex) => (
                   <p key={paragraphIndex} className="text-sm text-muted-foreground">
                     {paragraph}
+                    {paragraphIndex === paragraphs.length - 1 && !!range.requirements?.length && (
+                      <>
+                        {" (also requires "}
+                        {range.requirements.map((requirement, index, requirements) => (
+                          <React.Fragment key={`${requirement.skill}-${requirement.level}`}>
+                            {index > 0 && (index === requirements.length - 1 ? " and " : ", ")}
+                            <SkillRequirement skill={requirement.skill} level={requirement.level} />
+                          </React.Fragment>
+                        ))}
+                        {")"}
+                      </>
+                    )}
                   </p>
                 ))}
               </div>

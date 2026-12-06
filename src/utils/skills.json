@@ -1015,32 +1015,36 @@
     {
       "start": 1,
       "end": 9,
-      "desc": "Catch Crimson Swifts in Burthorpe, or complete the Natural history quiz in Varrock.",
-      "link": "https://runescape.wiki/w/Crimson_swift"
+      "desc": "Complete the Natural History quiz in Varrock.",
+      "link": "https://runescape.wiki/w/Natural_history_quiz"
     },
     {
-      "start": 9,
+      "start": 5,
       "end": 11,
-      "desc": "Catch Copper Longtails at Eagle's Peak - You can teleport there with Memory Strands",
-      "link": "https://runescape.wiki/w/Copper_longtail"
+      "desc": "Regular birdhouse runs on Havenhythe.",
+      "requirements": [{ "skill": "Crafting", "level": 5 }, { "skill": "Fletching", "level": 10 }],
+      "link": "https://runescape.wiki/w/Birdhouses#Birdhouses"
     },
     {
       "start": 11,
-      "end": 19,
-      "desc": "Catch Cerulean Twitches in the Fremennik Hunter Area",
-      "link": "https://runescape.wiki/w/Cerulean_twitch"
+      "end": 21,
+      "desc": "Oak birdhouse runs on Havenhythe.",
+      "requirements": [{ "skill": "Crafting", "level": 10 }, { "skill": "Fletching", "level": 10 }],
+      "link": "https://runescape.wiki/w/Birdhouses#Birdhouses"
     },
     {
-      "start": 19,
-      "end": 27,
-      "desc": "Catch Tropical Wagtails in the Feldip Hills",
-      "link": "https://runescape.wiki/w/Tropical_wagtail"
+      "start": 21,
+      "end": 31,
+      "desc": "Willow birdhouse runs on Havenhythe.",
+      "requirements": [{ "skill": "Crafting", "level": 20 }, { "skill": "Fletching", "level": 10 }],
+      "link": "https://runescape.wiki/w/Birdhouses#Birdhouses"
     },
     {
-      "start": 27,
+      "start": 31,
       "end": 32,
-      "desc": "Trap Cobalt Skillchompas north of the Grand Tree.",
-      "link": "https://runescape.wiki/w/Cobalt_skillchompa"
+      "desc": "Teak birdhouse runs on Havenhythe.",
+      "requirements": [{ "skill": "Crafting", "level": 30 }, { "skill": "Fletching", "level": 10 }],
+      "link": "https://runescape.wiki/w/Birdhouses#Birdhouses"
     },
     {
       "start": 32,
@@ -1051,13 +1055,15 @@
     {
       "start": 51,
       "end": 61,
-      "desc": "Acadia Birdhouse Runs. These do not provide the best experience, but once you have unlocked the T3 Woodcutters' Grove (Fort Forinthry) they are the fastest way to receive Imcando Hatchet Fragments.",
+      "desc": "Acadia birdhouse runs on Havenhythe.",
+      "requirements": [{ "skill": "Crafting", "level": 50 }, { "skill": "Fletching", "level": 10 }],
       "link": "https://runescape.wiki/w/Birdhouses"
     },
     {
       "start": 61,
       "end": 67,
-      "desc": "Mahogany Birdhouse Runs. These do not provide the best experience, but once you have unlocked the T3 Woodcutters' Grove (Fort Forinthry) they are the fastest way to receive Imcando Hatchet Fragments.",
+      "desc": "Mahogany birdhouse runs on Havenhythe.",
+      "requirements": [{ "skill": "Crafting", "level": 60 }, { "skill": "Fletching", "level": 10 }],
       "link": "https://runescape.wiki/w/Birdhouses"
     },
     {

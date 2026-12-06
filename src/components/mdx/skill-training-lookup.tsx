@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { useSearchParams } from "react-router";
 import { usePlayerData } from "@/components/player/player-data-context";
-import { RUNESCAPE_SKILLS } from "@/lib/player-profile";
+import { canonicalSkillName, RUNESCAPE_SKILLS } from "@/lib/player-profile";
 import { SkillContent } from "./skill-content";
 
 const allSkills = RUNESCAPE_SKILLS.map((skill) => skill.toLowerCase());
@@ -22,6 +23,8 @@ const SkillButton: React.FC<{
 
   return (
     <button
+      type="button"
+      aria-pressed={isSelected}
       onClick={onClick}
       title={`${capitalizedSkill}${playerLevel ? ` (${playerLevel})` : ""}`}
       className={`size-9 flex items-center justify-center rounded border transition-all ${
@@ -40,7 +43,17 @@ const SkillButton: React.FC<{
 };
 
 export const SkillTrainingLookup: React.FC = () => {
-  const [selectedSkill, setSelectedSkill] = useState<string | null>("attack");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedSkill = canonicalSkillName(searchParams.get("skill") ?? "")?.toLowerCase() ?? "attack";
+
+  const selectSkill = (skill: string) => {
+    if (skill === selectedSkill) return;
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous);
+      next.set("skill", skill);
+      return next;
+    });
+  };
 
   return (
     <div className="space-y-4">
@@ -53,7 +66,7 @@ export const SkillTrainingLookup: React.FC = () => {
                 key={skill}
                 skill={skill}
                 isSelected={selectedSkill === skill}
-                onClick={() => setSelectedSkill(selectedSkill === skill ? null : skill)}
+                onClick={() => selectSkill(skill)}
               />
             )
             : <span key={`empty-skill-${index}`} className="size-9" aria-hidden="true" />
@@ -61,17 +74,9 @@ export const SkillTrainingLookup: React.FC = () => {
       </div>
 
       {/* Selected Skill Content */}
-      {selectedSkill && (
-        <div className="p-4 border border-border rounded-lg bg-card">
-          <SkillContent skill={selectedSkill} linkRanges />
-        </div>
-      )}
-
-      {!selectedSkill && (
-        <p className="text-center text-sm text-muted-foreground py-4">
-          Select a skill above to view training recommendations.
-        </p>
-      )}
+      <div className="p-4 border border-border rounded-lg bg-card">
+        <SkillContent skill={selectedSkill} linkRanges />
+      </div>
     </div>
   );
 };
