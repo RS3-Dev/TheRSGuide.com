@@ -46,7 +46,7 @@ async function fetchPlayer(username) {
 export async function handlePlayerApi(req, res) {
   let username
   try {
-    username = decodeURIComponent((req.url?.split('/api/player/')[1] ?? '').split('?')[0]).trim()
+    username = decodeURIComponent((req.url?.split('/api/player/')[1] ?? '').split('?')[0]).replaceAll('-', ' ').trim()
   } catch {
     return send(res, 400, { error: 'Invalid username' })
   }

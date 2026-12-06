@@ -72,11 +72,11 @@ describe('Platform API player profiles', () => {
     expect(() => normalizePlatformProfile(payload, 'Player')).toThrowError(expect.objectContaining({ code: 'invalid-response' }))
   })
 
-  it('loads through the local API with an encoded name and abort signal', async () => {
+  it.each([' The RS Guy ', ' The-RS-Guy '])('loads %s through the local API with spaces and an abort signal', async (name) => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json({ name: 'The RS Guy', skills, quests: {} }))
     vi.stubGlobal('fetch', fetchMock)
     const signal = new AbortController().signal
-    const profile = await platformPlayerAdapter.load(' The RS Guy ', signal)
+    const profile = await platformPlayerAdapter.load(name, signal)
     expect(fetchMock).toHaveBeenCalledWith('/api/player/The%20RS%20Guy', { signal })
     expect(profile.username).toBe('The RS Guy')
   })
