@@ -87,21 +87,22 @@ const SkillRequirementItem: React.FC<SkillRequirementItemProps> = ({ skill, leve
   );
 };
 
-const QuestRequirementItem: React.FC<{ quest: string }> = ({ quest }) => {
+interface QuestRequirementItemProps {
+  quest: string;
+  expanded?: boolean;
+  onToggle?: () => void;
+  childrenId?: string;
+}
+
+const QuestRequirementItem: React.FC<QuestRequirementItemProps> = ({ quest, expanded, onToggle, childrenId }) => {
   const { playerData, isQuestComplete } = usePlayerData();
 
   const completed = isQuestComplete(quest);
   const showStatus = playerData !== null && completed !== null;
 
-  const handleClick = () => {
-    const formattedName = quest.replace(/ /g, "_");
-    window.open(`https://runescape.wiki/w/${formattedName}/Quick_guide`, "_blank", "noopener,noreferrer");
-  };
-
   return (
-    <button
-      onClick={handleClick}
-      className={`flex items-center gap-2 px-3 py-2 rounded-md border text-left text-sm transition-colors w-full ${
+    <div
+      className={`flex items-center rounded-md border text-sm transition-colors ${
         !showStatus
           ? "border-border bg-muted/30 hover:bg-muted/50"
           : completed
@@ -109,16 +110,38 @@ const QuestRequirementItem: React.FC<{ quest: string }> = ({ quest }) => {
           : "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/15"
       }`}
     >
-      <span className="flex-1">{quest}</span>
-      {showStatus && completed && (
-        <svg className="w-4 h-4 text-success flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-        </svg>
+      {onToggle && (
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={expanded}
+          aria-controls={childrenId}
+          aria-label={`${expanded ? "Hide" : "Show"} ${quest} requirements`}
+          title={`${expanded ? "Hide" : "Show"} requirements`}
+          className="ml-1 flex size-8 shrink-0 items-center justify-center rounded-sm text-current hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+        >
+          <svg aria-hidden="true" className={`size-3.5 transition-transform motion-reduce:transition-none ${expanded ? "rotate-90" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       )}
-      <svg className="w-3 h-3 opacity-50 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-      </svg>
-    </button>
+      <a
+        href={`https://runescape.wiki/w/${quest.replace(/ /g, "_")}/Quick_guide`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`flex min-w-0 flex-1 items-center gap-2 rounded-sm py-2 pr-3 text-left text-inherit no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${onToggle ? "pl-1" : "pl-3"}`}
+      >
+        <span className="flex-1">{quest}</span>
+        {showStatus && completed && (
+          <svg className="w-4 h-4 text-success flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+          </svg>
+        )}
+        <svg className="w-3 h-3 opacity-50 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>
+    </div>
   );
 };
 
@@ -139,36 +162,21 @@ const QuestTreeItem: React.FC<{ node: QuestTreeNode; depth?: number; expandAll?:
 }) => {
   const collapsible = node.children.length > 0 && depth >= DEFAULT_VISIBLE_DEPTH - 1;
   const [expanded, setExpanded] = useState(!collapsible || expandAll);
+  const childrenId = useId();
 
   return (
     <div>
       <div style={{ marginLeft: `${depth * 20}px` }}>
-        <QuestRequirementItem quest={node.name} />
+        <QuestRequirementItem
+          quest={node.name}
+          expanded={collapsible ? expanded : undefined}
+          onToggle={collapsible ? () => setExpanded((previous) => !previous) : undefined}
+          childrenId={collapsible ? childrenId : undefined}
+        />
       </div>
-      {collapsible && (
-        <button
-          type="button"
-          onClick={() => setExpanded((previous) => !previous)}
-          aria-expanded={expanded}
-          style={{ marginLeft: `${(depth + 1) * 20}px` }}
-          className="mt-1 flex items-center gap-1.5 px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-        >
-          <svg
-            className={`w-3 h-3 transition-transform ${expanded ? "rotate-90" : ""}`}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-          {expanded
-            ? `Hide ${node.name} requirements`
-            : `Show ${countQuests(node.children)} more for ${node.name}`}
-        </button>
-      )}
-      {expanded && node.children.length > 0 && (
-        <div className="mt-1 space-y-1">
-          {node.children.map((child, idx) => (
+      {node.children.length > 0 && (
+        <div id={childrenId} hidden={!expanded} className="mt-1 space-y-1">
+          {expanded && node.children.map((child, idx) => (
             <QuestTreeItem
               key={`${child.name}-${idx}`}
               node={child}
@@ -304,27 +312,30 @@ export const QuestRequirements: React.FC<QuestRequirementsProps> = ({
         {effectiveRequirements.name && (
           <a
             href={`https://runescape.wiki/w/${effectiveRequirements.name.replace(/ /g, "_")}/Quick_guide`}
+            aria-label={`${effectiveRequirements.name} quest guide${questCompleted ? ", Completed" : ""}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex w-full items-center justify-between gap-3 border-b bg-muted/50 px-4 py-3 text-left no-underline transition-colors hover:bg-muted"
+            className={`group flex w-full items-center justify-between gap-3 border-b px-4 py-3 text-left no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              questCompleted
+                ? "border-success/40 bg-success/10 text-success hover:bg-success/15"
+                : "bg-muted/50 text-foreground hover:bg-muted"
+            }`}
           >
             <div className="flex items-center gap-3">
               <img src="/images/favicon/wiki-favicon.ico" alt="" className="w-5 h-5" />
-              <span className="text-[.9375rem] font-bold text-foreground">{effectiveRequirements.name} quest guide</span>
+              <span className="text-[.9375rem] font-bold">{effectiveRequirements.name} quest guide</span>
+              {questCompleted && (
+                <>
+                  <svg aria-hidden="true" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                </>
+              )}
             </div>
             <svg className="w-4 h-4 text-muted-foreground group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
           </a>
-        )}
-
-        {questCompleted && (
-          <div role="status" className="flex items-center gap-2 border-b border-success/40 bg-success/10 px-4 py-3 text-sm font-semibold text-success">
-            <svg aria-hidden="true" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-            </svg>
-            {effectiveRequirements.name}: Completed
-          </div>
         )}
 
         <div className="p-4">

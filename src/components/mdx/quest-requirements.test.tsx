@@ -22,16 +22,18 @@ function panel(completed: boolean | null, loaded = true) {
 describe('quest guide completion', () => {
   it('shows completion of the guide quest and updates when the profile changes', () => {
     const { rerender } = render(panel(true))
-    expect(screen.getByRole('status')).toHaveTextContent('Desert Treasure: Completed')
+    expect(screen.getByRole('link', { name: 'Desert Treasure quest guide, Completed' }))
+      .toHaveAttribute('href', 'https://runescape.wiki/w/Desert_Treasure/Quick_guide')
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
     rerender(panel(false))
-    expect(screen.queryByText('Desert Treasure: Completed')).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /quest guide, Completed/ })).not.toBeInTheDocument()
   })
 
   it.each([[false, true], [null, true], [true, false]] as const)(
     'does not infer completion from prerequisites (completed=%s, loaded=%s)',
     (completed, loaded) => {
       render(panel(completed, loaded))
-      expect(screen.queryByText('Desert Treasure: Completed')).not.toBeInTheDocument()
+      expect(screen.queryByRole('link', { name: /quest guide, Completed/ })).not.toBeInTheDocument()
     },
   )
 })
