@@ -87,7 +87,6 @@ describe('Open Graph image generation', () => {
   it('fits every guide title inside the text column with available glyphs', async () => {
     const { title: font } = await loadOpenGraphFonts()
     const titles = await contentTitles()
-    expect(titles.length).toBeGreaterThan(50)
 
     for (const title of [...titles, 'The RS Guide', 'Player Progression']) {
       const { size, lines } = layoutTitle(font, title)

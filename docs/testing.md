@@ -15,6 +15,18 @@ the current number of test files or test cases because those totals will change.
 4. Keep detailed edge cases around domain rules and external boundaries.
 5. Let production validation reject malformed published content.
 
+TypeScript owns import/export availability and typed call signatures. Do not add
+tests that only prove a typed function or component exists or accepts its props.
+Types do not validate API responses, saved browser data, asynchronous ordering,
+DOM accessibility, or domain calculations; keep tests for those behaviors.
+
+Avoid assertions that merely repeat a module's exported configuration, pin
+current copy or utility classes, or require a particular production content
+count. Use small fixtures for calculation rules instead of copying today's
+relic or region grades into assertions. Keep a production-data check when it
+detects a real authoring error, such as unresolved quest dependencies or missing
+font glyphs.
+
 For example, a table test may verify that search hides a nonmatching fixture
 row and keeps a matching row visible. It should not assert that a production
 table has a particular number of rows.
@@ -23,8 +35,11 @@ table has a particular number of rows.
 
 ### Content and build contracts
 
-Shared contract tests discover all MDX files. They verify that every guide can
-compile and load and that custom components used by authored MDX are registered.
+Shared contract tests discover all MDX sources and verify that custom components
+used by authored MDX are registered. This runtime MDX boundary is not checked by
+TypeScript. Individual components do not need additional registration tests.
+Production builds compile guides; run both normal and Leagues builds to include
+content excluded from the default mode.
 The guide-content build also validates required titles, route uniqueness,
 navigation metadata, and mode-specific publication rules. Descriptions are
 optional and receive a title-based fallback for page previews.
@@ -48,7 +63,7 @@ rules, including:
 - present and unique configured row IDs; and
 - valid link-field references.
 
-The production data is checked as one collection. Validator tests use small
+The production build checks the data as one collection. Validator tests use small
 invalid fixtures to prove that useful failures are reported. Tests should not
 copy production data or record its current row totals.
 
@@ -181,6 +196,14 @@ Before merging a code or configuration change, also run:
 ```bash
 npm run lint
 npm run build
+```
+
+For changes to shared content/build infrastructure, also build Leagues mode:
+
+```powershell
+$env:VITE_HOMEPAGE_MODE = 'leagues'
+npm run build
+Remove-Item Env:VITE_HOMEPAGE_MODE
 ```
 
 The build is part of the strategy: it validates published guide metadata and

@@ -2,13 +2,6 @@ import { describe, expect, it } from 'vitest'
 
 import { mdxComponents } from '@/mdx_components/mdx-components'
 
-type MdxModule = {
-  default: unknown
-}
-
-const modules = import.meta.glob<MdxModule>('../content/**/*.mdx', {
-  eager: true,
-})
 const sources = import.meta.glob<string>('../content/**/*.mdx', {
   eager: true,
   import: 'default',
@@ -23,12 +16,6 @@ const authoredComponentNames = (source: string) => Array.from(
 )
 
 describe('authored MDX contract', () => {
-  it('compiles and loads every guide module', () => {
-    for (const sourcePath of Object.keys(sources)) {
-      expect(modules[sourcePath]?.default, sourcePath).toBeTypeOf('function')
-    }
-  })
-
   it('registers every custom component used by guide content', () => {
     const missingComponents = Object.entries(sources).flatMap(
       ([sourcePath, source]) => authoredComponentNames(source)

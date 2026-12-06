@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 
 import { BlessingDisplay } from '@/components/mdx/blessing-display'
 import { RelicDisplay } from '@/components/mdx/relic-display'
-import { mdxComponents } from '@/mdx_components/mdx-components'
 import blessingData from '@/data/leagues-ii/blessings.json'
 import relicData from '@/data/leagues-ii/relics.json'
 
@@ -52,12 +51,5 @@ describe('Leagues MDX displays', () => {
 
     expect(markup).toContain('Blessings have not been confirmed')
     expect(markup).not.toContain('undefined')
-  })
-
-  it('registers the Leagues displays through the MDX registry', () => {
-    expect(mdxComponents.RelicDisplay).toBeDefined()
-    expect(mdxComponents.BlessingDisplay).toBeDefined()
-    expect(mdxComponents.StaticRelicPicks).toBeDefined()
-    expect(mdxComponents.StaticBlessingPicks).toBeDefined()
   })
 })

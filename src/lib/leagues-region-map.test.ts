@@ -49,19 +49,12 @@ describe('Leagues region map', () => {
     }])
   })
 
-  it('maps every displayed map region directly to a Regions guide', () => {
-    for (const [regionId, path] of Object.entries(leaguesRegionGuidePaths)) {
-      expect(regionGuidePath(regionId)).toBe(path)
-      expect(path).toMatch(/^\/leagues\/regions\/[a-z0-9-]+$/)
-    }
-    expect(regionGuidePath('unknown')).toBe('/leagues/regions')
-  })
-
   it('renders production regions as guide links', () => {
     const linkedRegion = displayRegions(regionMapData).find(
       ({ id }) => leaguesRegionGuidePaths[id],
     )
     expect(linkedRegion).toBeDefined()
+    expect(regionGuidePath('unknown')).toBe('/leagues/regions')
 
     const markup = renderToStaticMarkup(
       createElement(MemoryRouter, null, createElement(LeaguesRegionMap)),
