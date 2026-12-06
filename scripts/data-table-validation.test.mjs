@@ -34,16 +34,6 @@ async function validationFixture(config) {
 }
 
 describe('data table validation', () => {
-  it('accepts every production table through one shared contract', async () => {
-    const tables = await validateDataTables(process.cwd())
-
-    expect(tables).toContain(
-      'src/data/leagues-ii/rs-for-os-players/misaligned-weapon-tiers.json',
-    )
-    expect(tables).toContain(
-      'src/data/leagues-ii/regions/wilderness/wilderness-pvm-upgrades.json',
-    )
-  })
 
   it('reports schema failures with their source file', async () => {
     const root = await validationFixture({

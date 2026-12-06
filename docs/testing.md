@@ -23,8 +23,6 @@ table has a particular number of rows.
 
 ### Content and build contracts
 
-Shared contract tests discover all MDX files. They verify that every guide can
-compile and load and that custom components used by authored MDX are registered.
 The guide-content build also validates required titles, route uniqueness,
 navigation metadata, and mode-specific publication rules. Descriptions are
 optional and receive a title-based fallback for page previews.
@@ -48,7 +46,7 @@ rules, including:
 - present and unique configured row IDs; and
 - valid link-field references.
 
-The production data is checked as one collection. Validator tests use small
+The production build checks the data as one collection. Validator tests use small
 invalid fixtures to prove that useful failures are reported. Tests should not
 copy production data or record its current row totals.
 
@@ -181,6 +179,14 @@ Before merging a code or configuration change, also run:
 ```bash
 npm run lint
 npm run build
+```
+
+For changes to shared content/build infrastructure, also build Leagues mode:
+
+```powershell
+$env:VITE_HOMEPAGE_MODE = 'leagues'
+npm run build
+Remove-Item Env:VITE_HOMEPAGE_MODE
 ```
 
 The build is part of the strategy: it validates published guide metadata and
