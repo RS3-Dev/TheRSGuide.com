@@ -248,6 +248,9 @@ export const QuestRequirements: React.FC<QuestRequirementsProps> = ({
     };
   }, [manualRequirements, questFromJson, questName, skills, quests, other]);
 
+  const questCompleted = playerData !== null && !!effectiveRequirements.name
+    && isQuestComplete(effectiveRequirements.name) === true;
+
   // Recursively resolve all requirements
   const resolved = useMemo(() => {
     return resolveAllRequirements(
@@ -313,6 +316,15 @@ export const QuestRequirements: React.FC<QuestRequirementsProps> = ({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
           </a>
+        )}
+
+        {questCompleted && (
+          <div role="status" className="flex items-center gap-2 border-b border-success/40 bg-success/10 px-4 py-3 text-sm font-semibold text-success">
+            <svg aria-hidden="true" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
+            {effectiveRequirements.name}: Completed
+          </div>
         )}
 
         <div className="p-4">

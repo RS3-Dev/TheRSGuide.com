@@ -41,7 +41,18 @@ describe('Platform API player endpoint', () => {
     expect(fetchMock.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal)
   })
 
-  it.each(['', '%ZZ', 'TooLongPlayerName', 'Name%2Fpath'])('rejects invalid names: %s', async (name) => {
+  it.each(['The-Player', 'The%2DPlayer'])('normalizes hyphens before upstream lookup and caching: %s', async (name) => {
+    responses()
+    expect((await lookup(name)).status).toBe(200)
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      'https://secure.runescape.com/m=hiscore/index_lite.json?player=The%20Player',
+      'https://secure.runescape.com/m=adventurers-log/api/v1/playerQuests/The%20Player',
+    ])
+    expect((await lookup('the%20player')).status).toBe(200)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it.each(['', '---', '%ZZ', 'TooLongPlayerName', 'Name%2Fpath'])('rejects invalid names: %s', async (name) => {
     expect((await lookup(name)).status).toBe(400)
     expect(fetchMock).not.toHaveBeenCalled()
   })

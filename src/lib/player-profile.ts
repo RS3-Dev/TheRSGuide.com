@@ -95,7 +95,7 @@ const QUEST_TITLE_MAP: Record<string, string> = {
   'helping laniakea (miniquest)': 'Helping Laniakea',
 }
 
-export const normalizeUsername = (username: string) => username.trim()
+export const normalizeUsername = (username: string) => username.replaceAll('-', ' ').trim()
 
 export const playerSkillLevel = (profile: PlayerProfile | null, skillName: string): number | null => {
   if (!profile) return null
