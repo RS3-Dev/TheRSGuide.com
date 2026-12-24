@@ -1,26 +1,24 @@
 /* global process, console, fetch, URL, AbortSignal */
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { setTimeout as sleep } from 'node:timers/promises'
 
 const discordLimit = 2000
 const shaPattern = /^[a-f0-9]{40}$/i
 
+const escape = text => text.replace(/[\\`*_~|[\]<>]/g, '\\$&')
+
 export function buildMessages(event, commits) {
   const repoUrl = event.repository.html_url
-  const initialPush = /^0+$/.test(event.before)
-  const changesUrl = initialPush
-    ? `${repoUrl}/commits/${event.after}`
-    : `${repoUrl}/compare/${event.before}...${event.after}`
-  const heading = '**The RS Guide updated** — changes merged or pushed to `main`'
+  const changesUrl = `${repoUrl}/compare/${event.before}...${event.after}`
+  // Tags are repository text too, so escape them like commit titles.
+  const heading = `**The RS Guide updated** — release ${escape(event.tag)}`
   const footer = `\n[Full changelog](<${changesUrl}>) · [Website](<https://thersguide.com>)`
   const messages = []
   let message = heading
   for (const commit of commits) {
     // Commit messages are untrusted text: keep titles short and escape Discord Markdown.
-    const subject = commit.subject.split(/\r?\n/)[0].slice(0, 120)
-      .replace(/[\\`*_~|[\]<>]/g, '\\$&')
+    const subject = escape(commit.subject.split(/\r?\n/)[0].slice(0, 120))
     const line = `\n- [${commit.sha.slice(0, 7)}](<${repoUrl}/commit/${commit.sha}>) ${subject}`
     if (message.length + line.length + footer.length > discordLimit) {
       messages.push(message + footer)
@@ -33,12 +31,11 @@ export function buildMessages(event, commits) {
 }
 
 export async function notify({ event, webhookUrl, git = execFileSync, send = fetch, wait = sleep }) {
-  if (event.deleted || event.ref !== 'refs/heads/main') return 0
   if (!webhookUrl) throw new Error('Configure the DISCORD_WEBHOOK_URL repository Actions secret.')
   if (!shaPattern.test(event.before) || !shaPattern.test(event.after)) {
-    throw new Error('The push event contains invalid commit hashes.')
+    throw new Error('The release contains invalid commit hashes.')
   }
-  const range = /^0+$/.test(event.before) ? event.after : `${event.before}..${event.after}`
+  const range = `${event.before}..${event.after}`
   const log = git('git', ['log', '--reverse', '--format=%H%x00%s', '-z', range, '--'], {
     encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
   })
@@ -47,6 +44,8 @@ export async function notify({ event, webhookUrl, git = execFileSync, send = fet
   for (let index = 0; index + 1 < records.length; index += 2) {
     commits.push({ sha: records[index], subject: records[index + 1] })
   }
+  // A rollback, or releasing what is already live, adds nothing to announce.
+  if (!commits.length) return 0
   const payloads = buildMessages(event, commits)
   // wait=true asks Discord to confirm the message was saved before reporting success.
   let endpoint
@@ -82,7 +81,11 @@ export async function notify({ event, webhookUrl, git = execFileSync, send = fet
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'))
+    const { BEFORE, AFTER, TAG, GITHUB_REPOSITORY } = process.env
+    const event = {
+      before: BEFORE, after: AFTER, tag: TAG,
+      repository: { html_url: `https://github.com/${GITHUB_REPOSITORY}` },
+    }
     const count = await notify({ event, webhookUrl: process.env.DISCORD_WEBHOOK_URL })
     console.log(`Sent ${count} Discord changelog message(s).`)
   } catch (error) {

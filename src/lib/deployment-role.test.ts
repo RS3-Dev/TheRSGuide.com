@@ -13,5 +13,7 @@ describe('deployment role', () => {
     expect(resolveDeploymentRole('failover')).toBe('failover')
     expect(resolveDeploymentRole('  FAILOVER  ')).toBe('failover')
     expect(isFailoverDeployment('failover')).toBe(true)
+    expect(resolveDeploymentRole(' Staging ')).toBe('staging')
+    expect(isFailoverDeployment('staging')).toBe(false)
   })
 })

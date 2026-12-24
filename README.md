@@ -101,9 +101,9 @@ Maintainers can read the more detailed [testing strategy](docs/testing.md).
 
 ## Discord update notifications
 
-The repository includes a workflow that posts a commit changelog to Discord on
-every push to `main`. See [setup and troubleshooting](docs/discord-notifications.md)
-to configure the `DISCORD_WEBHOOK_URL` Actions secret.
+Publishing a release posts its commit changelog to Discord. See
+[Staging and production](docs/releases.md) to configure the
+`DISCORD_WEBHOOK_URL` Actions secret.
 
 ## How guide content works
 
@@ -138,6 +138,9 @@ in the site navigation. The detailed content references are collected in
 
 ## Maintainer and deployment notes
 
+`main` deploys to staging and published releases deploy to production. See
+[Staging and production](docs/releases.md).
+
 The production site is built with Vite:
 
 ```bash
@@ -166,7 +169,9 @@ The following environment variables are used by production deployments:
   If it is not present, the site uses `COOLIFY_URL` and then the incoming request
   origin.
 - `VITE_DEPLOYMENT_ROLE=failover` shows a dismissible traffic notice at the top
-  of every page. Use `primary` (or leave it unset) on the primary deployment.
+  of every page. `staging` shows a permanent notice linking to the live page and
+  tells search engines not to index the site, so never set it in production. Use
+  `primary` (or leave it unset) on the primary deployment.
   Changing this value requires rebuilding the application.
 - `VITE_HOMEPAGE_MODE=leagues` enables the Leagues content, adds it to the
   homepage, navbar, sidebar, routes, and search, and shows the countdown on the

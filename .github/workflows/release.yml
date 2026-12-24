@@ -1,0 +1,92 @@
+name: Release to production
+
+# Production deploys the `production` branch. Only this workflow moves it.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to put live, for example to roll back
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    # Prereleases stay on staging.
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: commit
+        name: Find the tagged commit and require it to be on main
+        env:
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: |
+          sha=$(git rev-parse --verify --end-of-options "refs/tags/$TAG^{commit}")
+          git merge-base --is-ancestor "$sha" origin/main || {
+            echo "::error::$TAG is not on main, so it was never on staging."
+            exit 1
+          }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  checks:
+    needs: resolve
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.resolve.outputs.sha }}
+
+  promote:
+    needs: [resolve, checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: production
+      url: https://thersguide.com
+    permissions:
+      contents: write
+    outputs:
+      before: ${{ steps.push.outputs.before }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - id: push
+        name: Move the production branch to the release
+        env:
+          SHA: ${{ needs.resolve.outputs.sha }}
+        run: |
+          before=$(git rev-parse --verify origin/production)
+          echo "before=$before" >> "$GITHUB_OUTPUT"
+          # A rollback moves the branch backwards. The lease stops a stale run.
+          git push --force-with-lease="production:$before" origin "$SHA:refs/heads/production"
+
+  announce:
+    needs: [resolve, promote]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Send the changelog to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          BEFORE: ${{ needs.promote.outputs.before }}
+          AFTER: ${{ needs.resolve.outputs.sha }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: node .github/scripts/notify-discord.mjs
