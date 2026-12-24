@@ -1,6 +1,7 @@
 # Staging and production
 
-- **Staging** follows `main`. Every merge deploys there.
+- **Staging** (staging.thersguide.com) follows `main`. Every merge deploys
+  there. It is public, carries a notice and is hidden from search engines.
 - **Production** follows the `production` branch. Publishing a GitHub release
   moves that branch to the release's tag. Never push to it by hand.
 

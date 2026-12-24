@@ -7,6 +7,7 @@ import { handleSharesApi } from './server/shares-api.mjs'
 import { handlePickStatsApi } from './server/pick-stats-api.mjs'
 import { handleMediaProxy } from './server/media-proxy.mjs'
 import { handleHealth, isHealthRequest } from './server/health.mjs'
+import { preventIndexing } from './server/staging.mjs'
 import {
   requestOrigin,
   rewritePageMetadataOrigin,
@@ -32,6 +33,7 @@ const cacheControl = (file) => {
 }
 
 createServer((req, res) => {
+  preventIndexing(res)
   if (isHealthRequest(req)) return void handleHealth(req, res)
   if (req.url?.startsWith('/api/player/')) return void handlePlayerApi(req, res)
   if (req.url?.startsWith('/api/feedback')) return void handleFeedbackApi(req, res)

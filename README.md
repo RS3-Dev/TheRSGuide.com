@@ -169,7 +169,9 @@ The following environment variables are used by production deployments:
   If it is not present, the site uses `COOLIFY_URL` and then the incoming request
   origin.
 - `VITE_DEPLOYMENT_ROLE=failover` shows a dismissible traffic notice at the top
-  of every page. Use `primary` (or leave it unset) on the primary deployment.
+  of every page. `staging` shows a permanent notice linking to the live page and
+  tells search engines not to index the site, so never set it in production. Use
+  `primary` (or leave it unset) on the primary deployment.
   Changing this value requires rebuilding the application.
 - `VITE_HOMEPAGE_MODE=leagues` enables the Leagues content, adds it to the
   homepage, navbar, sidebar, routes, and search, and shows the countdown on the

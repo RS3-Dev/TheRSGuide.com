@@ -3,6 +3,7 @@ import { useLocation } from "react-router"
 
 import { FailoverNotice } from "@/components/site/failover-notice"
 import { SiteHeader } from "@/components/site/site-header"
+import { StagingNotice } from "@/components/site/staging-notice"
 import { useLinkPrefetch } from "@/hooks/use-link-prefetch"
 import { guideCatalog } from "@/lib/content"
 
@@ -37,6 +38,7 @@ function SiteShell({ children }: PropsWithChildren) {
         Skip to content
       </a>
       <FailoverNotice />
+      <StagingNotice />
       {!isLandingPage && <SiteHeader showSettings={!hasGuideSidebar} />}
       {children}
     </>
