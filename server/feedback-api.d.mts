@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
 export type FeedbackPayload =
-  | { message: string; page: string }
+  | { message: string; page: string; reason?: string; quote?: string }
   | { error: string }
 
 export function validateFeedbackPayload(payload: unknown): FeedbackPayload

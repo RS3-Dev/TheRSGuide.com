@@ -165,6 +165,11 @@ The following environment variables are used by production deployments:
 
 - `DISCORD_FEEDBACK_WEBHOOK_URL` enables the settings dialog's feedback form.
   The value remains on the server and is not included in the browser bundle.
+- `GUIDE_REPORTS_URL` and `GUIDE_REPORTS_KEY` also send **Report an issue**
+  submissions to the contributor tools, for example
+  `https://tools.thersguide.com/reports`. The key matches the Worker's
+  `REPORT_KEY` secret and stays on the server. Without them, reports go to
+  Discord only.
 - `SITE_URL` sets the base URL used for absolute page and social metadata URLs.
   If it is not present, the site uses `COOLIFY_URL` and then the incoming request
   origin.

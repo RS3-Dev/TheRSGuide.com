@@ -14,8 +14,7 @@ import {
 } from "@/components/ui/field"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
-
-const MAX_FEEDBACK_LENGTH = 1500
+import { MAX_FEEDBACK_LENGTH, postFeedback } from "@/lib/feedback"
 
 function FeedbackSettings({ onBack }: { onBack: () => void }) {
   const [message, setMessage] = useState("")
@@ -33,22 +32,7 @@ function FeedbackSettings({ onBack }: { onBack: () => void }) {
     setSending(true)
     setStatus(null)
     try {
-      const response = await fetch("/api/feedback", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          message: trimmedMessage,
-          page: window.location.pathname,
-        }),
-      })
-      const payload = (await response
-        .json()
-        .catch(() => null)) as { error?: string } | null
-      if (!response.ok) {
-        throw new Error(
-          payload?.error || "Unable to send this message right now"
-        )
-      }
+      await postFeedback({ message: trimmedMessage })
 
       setMessage("")
       setStatus({
@@ -76,7 +60,9 @@ function FeedbackSettings({ onBack }: { onBack: () => void }) {
         onSubmit={sendFeedback}
       >
         <DialogDescription>
-          Found an error or have an idea? Send it directly to the guide team.
+          Have an idea or a question? Send it directly to the guide team. To
+          report a mistake in a guide, use Report an issue at the end of that
+          page.
         </DialogDescription>
         <FieldGroup>
           <Field data-invalid={status?.type === "error"}>
