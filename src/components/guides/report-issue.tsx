@@ -16,6 +16,13 @@ import {
   FieldError,
   FieldLabel,
 } from "@/components/ui/field"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import type { Doc } from "@/lib/content"
@@ -166,29 +173,25 @@ function ReportForm({
           </Button>
         </div>
       )}
-      <fieldset
-        className="m-0 flex min-w-0 flex-wrap gap-2 border-0 p-0"
-        disabled={sending}
-      >
-        <legend className="mb-2 p-0 text-sm font-medium">Reason</legend>
-        {Object.entries(reportReasons).map(([value, label]) => (
-          <label
-            key={value}
-            className="cursor-pointer rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
-          >
-            <input
-              className="sr-only"
-              type="radio"
-              name="report-reason"
-              required
-              value={value}
-              checked={reason === value}
-              onChange={() => setReason(value as ReportReason)}
-            />
-            {label}
-          </label>
-        ))}
-      </fieldset>
+      <Field>
+        <FieldLabel htmlFor="report-reason">Reason</FieldLabel>
+        <Select
+          value={reason ?? ""}
+          onValueChange={(value) => setReason(value as ReportReason)}
+          disabled={sending}
+        >
+          <SelectTrigger id="report-reason">
+            <SelectValue placeholder="Choose a reason" />
+          </SelectTrigger>
+          <SelectContent>
+            {Object.entries(reportReasons).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
       <Field data-invalid={!!error}>
         <FieldLabel htmlFor="report-message">What should change?</FieldLabel>
         <Textarea
