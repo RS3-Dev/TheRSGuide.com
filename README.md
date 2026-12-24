@@ -101,9 +101,9 @@ Maintainers can read the more detailed [testing strategy](docs/testing.md).
 
 ## Discord update notifications
 
-The repository includes a workflow that posts a commit changelog to Discord on
-every push to `main`. See [setup and troubleshooting](docs/discord-notifications.md)
-to configure the `DISCORD_WEBHOOK_URL` Actions secret.
+Publishing a release posts its commit changelog to Discord. See
+[Staging and production](docs/releases.md) to configure the
+`DISCORD_WEBHOOK_URL` Actions secret.
 
 ## How guide content works
 
@@ -137,6 +137,9 @@ in the site navigation. The detailed content references are collected in
 - `server/` — server-side endpoints
 
 ## Maintainer and deployment notes
+
+`main` deploys to staging and published releases deploy to production. See
+[Staging and production](docs/releases.md).
 
 The production site is built with Vite:
 

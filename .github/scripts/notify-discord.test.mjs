@@ -6,7 +6,7 @@ import { buildMessages, notify } from './notify-discord.mjs'
 const before = 'a'.repeat(40)
 const after = 'b'.repeat(40)
 const event = {
-  ref: 'refs/heads/main', before, after,
+  before, after, tag: 'v5.0.0',
   repository: { html_url: 'https://github.com/RS3-Dev/TheRSGuide.com' },
 }
 const webhookUrl = 'https://discord.com/api/webhooks/123/test-token'
@@ -39,6 +39,7 @@ test('includes all merged commits, their titles, and the exact comparison', asyn
     },
   })
   assert.equal(count, 1)
+  assert.match(requests[0].content, /release v5\.0\.0/)
   assert.match(requests[0].content, /Fix a guide/)
   assert.match(requests[0].content, /Merge pull request #123/)
   assert.ok(requests[0].content.includes(`/commit/${after}`))
@@ -61,10 +62,9 @@ test('large changelogs retain every commit while fitting Discord messages', () =
   }
 })
 
-test('does not send for other branches or deleted main', async () => {
+test('a rollback adds no commits and sends nothing', async () => {
   const send = () => assert.fail('unexpected Discord request')
-  assert.equal(await notify({ event: { ...event, ref: 'refs/heads/feature' }, send }), 0)
-  assert.equal(await notify({ event: { ...event, deleted: true }, send }), 0)
+  assert.equal(await notify({ event, webhookUrl, git: () => '', send }), 0)
 })
 
 test('fails clearly for missing secrets and does not expose webhook failures', async () => {
@@ -89,8 +89,3 @@ test('waits and retries when Discord rate limits a changelog message', async () 
   assert.equal(attempts, 2)
 })
 
-test('handles creation of main without comparing against an all-zero SHA', () => {
-  const [message] = buildMessages({ ...event, before: '0'.repeat(40) }, [{ sha: after, subject: 'Initial' }])
-  assert.ok(message.content.includes(`/commits/${after}`))
-  assert.ok(!message.content.includes('/compare/'))
-})
