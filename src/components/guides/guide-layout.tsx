@@ -7,6 +7,7 @@ import {
   GuideSidebarExpandTrigger,
 } from "@/components/guides/guide-sidebar"
 import { GuidePagination } from "@/components/guides/guide-pagination"
+import { ReportIssue } from "@/components/guides/report-issue"
 import { GuideTableOfContents } from "@/components/guides/guide-table-of-contents"
 import { Separator } from "@/components/ui/separator"
 import {
@@ -56,6 +57,7 @@ function GuideLayout({ doc }: { doc: Doc }) {
           >
             <GuideBreadcrumbs doc={doc} />
             <GuideArticle doc={doc} contentRef={contentRef} />
+            <ReportIssue key={doc.path} doc={doc} contentRef={contentRef} />
             <Separator />
             <GuidePagination doc={doc} />
           </div>

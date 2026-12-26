@@ -7,7 +7,7 @@ function PrivacyNotice() {
     <main className="mx-auto min-h-[calc(100svh-4rem)] w-full max-w-[52rem] px-5 py-12 sm:px-8 sm:py-16">
       <article className="text-[.92rem] leading-7 text-muted-foreground [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:text-foreground [&_li]:mb-2 [&_strong]:text-foreground [&_ul]:pl-5">
         <p className="mb-2 text-xs font-bold tracking-[.12em] text-primary uppercase">
-          Updated August 3, 2026
+          Updated December 24, 2026
         </p>
         <h1 className="mt-0 mb-4 text-4xl text-foreground">Privacy notice</h1>
         <p>
@@ -49,6 +49,17 @@ function PrivacyNotice() {
           that contains no unique browser ID. We also treat an enabled Global
           Privacy Control or Do Not Track browser signal as an opt-out and do
           not send analytics pageviews while that signal is active.
+        </p>
+
+        <h2>Messages and reports</h2>
+        <p>
+          When you send us a message or report an issue with a guide, we
+          receive the text you write, the page you were on, the reason you
+          chose and any text you had selected. We do not attach your name or IP
+          address. The site holds your IP address in memory to limit repeated
+          messages and does not save it. Messages and reports are delivered to our
+          team on Discord. Reports are also kept in our guide editing tools and
+          are deleted from there about 90 days after we close them.
         </p>
 
         <h2>Why we process traffic information</h2>
