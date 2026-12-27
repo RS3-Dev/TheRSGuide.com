@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { DataTable } from '@/components/data-table/data-table'
 import { BlessingDisplay } from '@/components/mdx/blessing-display'
 import { CombatStyleAnalysis } from '@/components/mdx/combat-style-analysis'
+import { GearRecommendations } from '@/components/mdx/gear-recommendations'
 import { InteractiveLegend } from '@/components/mdx/interactive-legend'
 import LeaguesRegionMap from '@/components/mdx/leagues-region-map'
 import { PlayerSearch } from '@/components/mdx/player-search'
@@ -95,6 +96,7 @@ export const samples: readonly Sample[] = [
   },
   { name: 'QuestRequirements', usesPlayer: true, render: () => <QuestRequirements questName="Plague's End" /> },
   { name: 'SkillTrainingLookup', usesPlayer: true, render: () => <SkillTrainingLookup /> },
+  { name: 'GearRecommendations', usesPlayer: true, render: () => <GearRecommendations /> },
   {
     name: 'CombatStyleAnalysis',
     render: () => (
