@@ -1,3 +1,6 @@
+import { Card } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
+
 interface Metric {
   label: string
   rating: number
@@ -9,33 +12,33 @@ interface CombatStyleAnalysisProps {
 
 export function CombatStyleAnalysis({ metrics }: CombatStyleAnalysisProps) {
   return (
-    <dl
-      aria-label="Combat style analysis"
-      className="not-prose my-4 grid gap-2 rounded-lg border bg-card p-4 text-sm leading-5"
-    >
-      {metrics.map((metric) => (
-        <div
-          key={metric.label}
-          className="grid grid-cols-[minmax(7.5rem,1fr)_minmax(0,2fr)] items-center gap-3"
-        >
-          <dt className="text-muted-foreground">{metric.label}</dt>
-          <dd className="m-0 flex items-center gap-3">
-            <div aria-hidden="true" className="flex min-w-0 flex-1 gap-0.5">
-              {Array.from({ length: 10 }, (_, index) => (
-                <span
-                  key={index}
-                  className={`h-1.5 min-w-0 flex-1 rounded-[1px] ${
-                    index < metric.rating ? 'bg-primary' : 'bg-muted'
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="w-10 shrink-0 text-right font-medium tabular-nums">
-              {metric.rating}<span className="font-normal text-muted-foreground">/10</span>
-            </span>
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <Card asChild>
+      <dl aria-label="Combat style analysis" className="grid gap-2 px-4 py-3.5 text-ui">
+        {metrics.map((metric) => (
+          <div
+            key={metric.label}
+            className="grid grid-cols-[minmax(8.5rem,1fr)_minmax(0,2fr)_2.5rem] items-center gap-3"
+          >
+            <dt>{metric.label}</dt>
+            <dd className="contents">
+              <span aria-hidden="true" className="flex gap-0.5">
+                {Array.from({ length: 10 }, (_, index) => (
+                  <span
+                    key={index}
+                    className={cn(
+                      'h-1.5 flex-1',
+                      index < metric.rating ? 'bg-primary' : 'bg-foreground/10',
+                    )}
+                  />
+                ))}
+              </span>
+              <span className="text-right font-semibold tabular-nums">
+                {metric.rating}<span className="font-normal text-muted-foreground">/10</span>
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
   )
 }

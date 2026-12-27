@@ -1,11 +1,10 @@
-import { DesktopGuideNavigation } from "@/components/guides/desktop-guide-navigation"
+import { GuideNavigation } from "@/components/guides/guide-navigation"
 import { SiteSettingsButton } from "@/components/settings/site-settings-provider"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarHeader,
   SidebarRail,
   SidebarTrigger,
   useSidebar,
@@ -15,26 +14,23 @@ function GuideSidebar() {
   return (
     <Sidebar
       collapsible="offcanvas"
-      className="top-16 bottom-auto h-[calc(100svh-4rem)] [&_[data-sidebar=group-action]]:border-0 [&_[data-sidebar=group-action]]:shadow-none [&_[data-sidebar=trigger]]:border-0 [&_[data-sidebar=trigger]]:shadow-none"
+      className="top-16 bottom-auto h-[calc(100svh-4rem)]"
     >
-      <SidebarHeader>
-        <div className="flex items-center justify-end px-1 py-[.3rem]">
-          <SidebarTrigger
-            aria-label="Collapse guide sidebar"
-            title="Collapse sidebar"
-          />
-        </div>
-      </SidebarHeader>
       <SidebarContent className="overflow-hidden">
         <ScrollArea
-          type="always"
           className="h-full min-h-0"
           thumbClassName="bg-[color-mix(in_oklch,var(--sidebar-muted-foreground)_55%,transparent)]"
         >
-          <DesktopGuideNavigation />
+          <GuideNavigation className="px-3 pt-5 pb-8" />
         </ScrollArea>
       </SidebarContent>
-      <SidebarFooter className="items-end px-3 py-2 pb-4">
+      <SidebarFooter className="flex-row items-center justify-between border-t border-sidebar-border px-3 py-2">
+        <SidebarTrigger
+          size="icon"
+          className="text-sidebar-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          aria-label="Collapse guide sidebar"
+          title="Collapse sidebar"
+        />
         <SiteSettingsButton
           className="text-sidebar-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"
           label="Open site settings"
@@ -45,13 +41,16 @@ function GuideSidebar() {
   )
 }
 
+/** Sits where the collapse button was, so the toggle never moves. */
 function GuideSidebarExpandTrigger() {
   const { isMobile, state } = useSidebar()
   if (isMobile || state !== "collapsed") return null
 
   return (
     <SidebarTrigger
-      className="fixed top-20 left-5 z-6 border-0 shadow-none"
+      size="icon"
+      variant="outline"
+      className="fixed bottom-2 left-3 z-6 bg-background dark:bg-background"
       aria-label="Expand guide sidebar"
       title="Expand sidebar"
     />

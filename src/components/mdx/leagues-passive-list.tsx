@@ -1,3 +1,4 @@
+import { Button } from "../ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
 
 type LeaguesPassive = {
@@ -17,9 +18,7 @@ function LeaguesPassiveList({ passives }: LeaguesPassiveListProps) {
         {passives.map((effect) => (
             <Popover key={`${effect.title}-${effect.description}`}>
                 <PopoverTrigger asChild>
-                    <button type="button" className="bg-card p-2 text-xs hover:bg-accent/50">
-                        <strong>{effect.title}</strong>
-                    </button>
+                    <Button type="button" variant="outline">{effect.title}</Button>
                 </PopoverTrigger>
                 <PopoverContent>
                     <p>{effect.description}</p>

@@ -1,3 +1,5 @@
+import { Check, X } from 'lucide-react'
+
 import { usePlayerData } from '@/components/player/player-data-context'
 import { canonicalSkillName } from '@/lib/player-profile'
 
@@ -21,9 +23,9 @@ export function SkillRequirement({ skill, level }: SkillRequirementProps) {
       <span>{level} {name}</span>
       {met !== null && (
         <>
-          <svg aria-hidden="true" className="inline size-3 self-center" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={met ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12'} />
-          </svg>
+          {met
+            ? <Check aria-hidden="true" className="size-3.5 self-center" strokeWidth={2.5} />
+            : <X aria-hidden="true" className="size-3.5 self-center" strokeWidth={2.5} />}
           <span className="sr-only">{met ? ' (requirement met)' : ` (requires level ${level}; current level ${playerLevel})`}</span>
         </>
       )}

@@ -151,7 +151,7 @@ function GuideTableOfContents({
             aria-hidden="true"
           />
           <p
-            className="mt-0 mb-[.8rem] text-xs font-extrabold tracking-[.08em] text-foreground uppercase"
+            className="mt-0 mb-2 px-2 text-sm font-bold text-foreground"
             id="toc-title"
           >
             On this page

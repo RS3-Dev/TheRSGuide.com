@@ -550,7 +550,7 @@ function DataTableContent({
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="-ml-2 w-fit"
+                      className="-ml-[0.6875rem] w-fit"
                       onClick={header.column.getToggleSortingHandler()}
                       aria-label={`Sort by ${definition.header}`}
                     >
@@ -633,7 +633,7 @@ function DataTableContent({
             className="scroll-mt-[5.5rem]"
           >
             <CollapsibleTrigger
-              className="group flex w-full items-center justify-between gap-3 bg-muted/50 px-4 py-3 text-left font-sans text-[.9375rem] font-bold outline-none transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset"
+              className="group flex w-full items-center justify-between gap-3 px-4 py-3 text-left font-sans text-ui font-bold outline-none transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset"
               aria-controls={`${id}-body`}
               aria-label={isCollapsed ? `Expand ${title}` : `Collapse ${title}`}
             >
@@ -664,10 +664,10 @@ function DataTableContent({
       data-slot="data-table"
       className={cn("overflow-hidden rounded-lg border bg-card", className)}
     >
-      <div data-slot="data-table-title-row" className="border-b bg-muted/50 px-4 py-3">
+      <div data-slot="data-table-title-row" className="border-b px-4 py-3">
         <Heading
           id={headingId}
-          className="scroll-mt-[5.5rem] font-sans text-[.9375rem] font-bold"
+          className="scroll-mt-[5.5rem] font-sans text-ui font-bold"
         >
           {title}
         </Heading>

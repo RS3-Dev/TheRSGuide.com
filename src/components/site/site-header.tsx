@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { Menu } from 'lucide-react'
-import { MobileGuideNavigation } from '@/components/guides/mobile-guide-navigation'
+import { GuideNavigation } from '@/components/guides/guide-navigation'
 import { GuideSearchButton } from '@/components/search/guide-search-button'
 import { SiteSettingsButton } from '@/components/settings/site-settings-provider'
 import { SiteLogo } from '@/components/site/site-logo'
@@ -66,7 +66,7 @@ export function SiteHeader({
             >
               <SheetHeader><SheetTitle><SiteLogo /></SheetTitle></SheetHeader>
               <ScrollArea className="min-h-0 flex-1">
-                <MobileGuideNavigation close={() => setMobileOpen(false)} />
+                <GuideNavigation className="px-3 pt-1 pb-8" onNavigate={() => setMobileOpen(false)} />
               </ScrollArea>
               <div className="flex justify-end border-t border-sidebar-border px-4 pt-3 pb-4">
                 <SiteSettingsButton

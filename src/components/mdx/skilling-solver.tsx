@@ -1,6 +1,5 @@
 'use client'
 
-import { RotateCcw } from 'lucide-react'
 import { useMemo } from 'react'
 
 import relicData from '@/data/leagues-ii/relics.json'
@@ -9,6 +8,7 @@ import { Progress } from '@/components/ui/progress'
 import { usePersistedPicksState } from '@/hooks/use-persisted-picks-state'
 import {
   GUARANTEED_REGION_IDS,
+  OPTIONAL_REGION_PICK_COUNT,
   RELIC_TIERS,
 } from '@/lib/picks-state'
 import {
@@ -19,6 +19,7 @@ import {
   type SkillResult,
 } from '@/lib/skill-coverage'
 import { cn } from '@/lib/utils'
+import { PickerHeader } from '@/pages/picks/components/PickerHeader'
 import { RegionOutlineMap } from '@/pages/picks/components/RegionOutlineMap'
 import { RelicSelector } from '@/pages/picks/components/RelicSelector'
 import { LEAGUE_OPTIONS } from '../../../shared/league-options'
@@ -58,41 +59,30 @@ function SkillCell({
   skill: string
 }) {
   return (
-    <div
-      className={cn(
-        'flex min-h-20 items-center gap-3 border-r border-b border-border px-3 py-2 transition-colors duration-200',
-        result.isSolved ? 'bg-primary/[0.08]' : 'bg-card/20',
-      )}
-    >
+    <div className="flex items-center gap-3 border-b py-2.5" role="listitem">
       <img
         alt=""
         aria-hidden
-        className={cn('size-8 object-contain', !result.grade && 'grayscale opacity-45')}
+        className={cn('size-7 shrink-0 object-contain', !result.grade && 'grayscale opacity-45')}
         height={32}
         src={`/skills/${skill}.png`}
         width={32}
       />
       <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-sm font-semibold text-foreground">{label}</span>
-          <span
-            aria-label={result.grade ? `Grade ${result.grade}` : 'No grade'}
-            className={cn(
-              'flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-black',
-              result.isSolved
-                ? 'border-primary bg-primary text-primary-foreground'
-                : result.grade
-                  ? 'border-border bg-muted text-muted-foreground'
-                  : 'border-border/70 text-muted-foreground/60',
-            )}
-          >
-            {result.grade ?? '—'}
-          </span>
-        </div>
-        <p className="mt-1 truncate text-[11px] text-muted-foreground">
+        <p className="m-0 truncate text-ui leading-snug font-semibold">{label}</p>
+        <p className="m-0 truncate text-meta text-muted-foreground">
           {result.sourceName ?? 'No relic option'}
         </p>
       </div>
+      <span
+        aria-label={result.grade ? `Grade ${result.grade}` : 'No grade'}
+        className={cn(
+          'text-ui font-bold',
+          result.isSolved ? 'text-success' : 'text-muted-foreground',
+        )}
+      >
+        {result.grade ?? '—'}
+      </span>
     </div>
   )
 }
@@ -148,29 +138,18 @@ function SkillCoveragePanel({
   results: Map<string, SkillResult>
   solvedCount: number
 }) {
-  const percentage = Math.round((solvedCount / SKILLS.length) * 100)
-
   return (
     <div
       aria-live="polite"
-      className="border-t border-border bg-background/40 px-4 py-5 sm:px-6"
+      className="border-t pt-8"
     >
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="text-[10px] font-black tracking-[0.2em] text-muted-foreground uppercase">
-            Skill coverage
-          </p>
-          <h3 className="mt-1 font-display text-xl font-semibold text-foreground">
-            {solvedCount} of {SKILLS.length} skills solved
-          </h3>
-        </div>
-        <span className="text-sm font-semibold text-primary">
-          {percentage}%
-        </span>
-      </div>
-      <Progress className="mt-3" max={SKILLS.length} value={solvedCount} />
+      <h2 className="m-0 font-display text-2xl font-semibold">Skill coverage</h2>
+      <p className="m-0 mt-1 text-meta text-muted-foreground">
+        {solvedCount} of {SKILLS.length} skills solved
+      </p>
+      <Progress className="mt-4" max={SKILLS.length} value={solvedCount} />
 
-      <div className="mt-5 grid border-t border-l border-border sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-2 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
         {SKILLS.map(([skill, label]) => (
           <SkillCell
             key={skill}
@@ -195,8 +174,7 @@ export function SkillingSolver() {
     updatePicksState,
   } = useSkillCoverage()
   return (
-    <section className="leagues-picker not-prose my-8 overflow-hidden border-y border-border bg-card/10 sm:border-x">
-      <div className="px-4 py-5 sm:px-6">
+    <section data-ui className="leagues-picker not-prose flex flex-col gap-10">
         <RelicSelector
           onChange={(selectedRelics) => updatePicksState({ selectedRelics })}
           onRejuvenatedRelicChange={(selectedRejuvenatedRelic) =>
@@ -206,41 +184,26 @@ export function SkillingSolver() {
           selectedRelics={selectedRelicsByTier}
         />
 
-        <div className="mt-7 flex items-end justify-between gap-4 border-t border-border pt-5">
-          <div>
-            <p className="text-[10px] font-black tracking-[0.18em] text-muted-foreground uppercase">
-              Regions
-            </p>
-            <h3 className="mt-1 font-display text-lg font-semibold text-foreground">
-              2. Choose up to three optional regions
-            </h3>
-          </div>
-          <button
-            aria-label="Reset region picks"
-            className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-primary/50 text-primary transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:border-border disabled:text-muted-foreground disabled:hover:bg-transparent"
-            disabled={selectedOptionalRegionCount === 0}
-            onClick={() =>
-              updatePicksState({
-                selectedRegionIds: [...GUARANTEED_REGION_IDS],
-              })
+        <div>
+          <PickerHeader
+            canReset={selectedOptionalRegionCount > 0}
+            onReset={() =>
+              updatePicksState({ selectedRegionIds: [...GUARANTEED_REGION_IDS] })
             }
-            title="Reset region picks"
-            type="button"
-          >
-            <RotateCcw aria-hidden className="size-3.5" />
-          </button>
-        </div>
-        <div className="mt-3">
-          <RegionOutlineMap
-            onSelectedRegionIdsChange={(selectedRegionIds) =>
-              updatePicksState({ selectedRegionIds })
-            }
-            selectedRegionIds={selectedRegionOptionIds}
-            showHeader={false}
+            progress={`${selectedOptionalRegionCount} of ${OPTIONAL_REGION_PICK_COUNT} optional regions selected`}
+            resetLabel="Reset region picks"
+            title="2. Choose up to three optional regions"
           />
+          <div className="mt-4">
+            <RegionOutlineMap
+              onSelectedRegionIdsChange={(selectedRegionIds) =>
+                updatePicksState({ selectedRegionIds })
+              }
+              selectedRegionIds={selectedRegionOptionIds}
+              showHeader={false}
+            />
+          </div>
         </div>
-
-      </div>
 
       <SkillCoveragePanel results={results} solvedCount={solvedCount} />
     </section>

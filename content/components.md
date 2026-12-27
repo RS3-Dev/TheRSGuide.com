@@ -53,8 +53,8 @@ This boss can't be safe-spotted.
 </Callout>
 ```
 
-Plain markdown blockquotes (`> text`) render with the same note styling, without
-a label.
+Plain markdown blockquotes (`> text`) render as a quiet side note, without a box
+or label.
 
 ## WrapContent Component
 

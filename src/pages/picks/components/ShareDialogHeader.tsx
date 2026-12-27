@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 
+import { Button } from '@/components/ui/button'
 import { DEFAULT_BUILD_NAME } from '../../../../shared/share-contract'
 
 type ShareDialogHeaderProps = {
@@ -12,23 +13,24 @@ export function ShareDialogHeader({
   onClose,
 }: ShareDialogHeaderProps) {
   return (
-    <header className="grid h-16 grid-cols-[1fr_4rem] border-b border-border">
-      <div className="flex min-w-0 flex-col justify-center px-5 sm:px-7">
+    <header className="flex items-center justify-between gap-4 border-b px-4 py-3">
+      <div className="min-w-0">
         <h2
-          className="font-display text-lg font-semibold text-card-foreground"
+          className="m-0 font-display text-lg font-semibold text-card-foreground"
           id="share-build-title"
         >
           {buildName.trim() || DEFAULT_BUILD_NAME}
         </h2>
       </div>
-      <button
+      <Button
         aria-label="Close share preview"
-        className="flex size-16 items-center justify-center text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
         onClick={onClose}
+        size="icon-lg"
         type="button"
+        variant="ghost"
       >
-        <X className="size-6" />
-      </button>
+        <X aria-hidden />
+      </Button>
     </header>
   )
 }

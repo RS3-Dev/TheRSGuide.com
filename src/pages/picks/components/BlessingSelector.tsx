@@ -1,4 +1,3 @@
-import { RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 
 import type { BlessingItem } from '@/components/mdx/blessing-display'
@@ -14,8 +13,8 @@ import {
   type SelectableBlessingTier,
 } from '@/lib/picks-state'
 import { LEAGUE_OPTIONS } from '../../../../shared/league-options'
-import { PickProgressBar } from './PickProgressBar'
-import { PickerSpinButton, type PickerSpinAction } from './PickerSpinButton'
+import { PickerHeader } from './PickerHeader'
+import type { PickerSpinAction } from './PickerSpinButton'
 import { PickerBlessingDetailsDrawer } from './PickerBlessingDetailsDrawer'
 import { TierOptionMatrix, type TierOptionMatrixRow } from './TierOptionMatrix'
 
@@ -150,34 +149,14 @@ export function BlessingSelector({
 
   return (
     <section className="select-none">
-      <div className="mb-1">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <h2
-            className={`mr-auto font-display font-semibold text-foreground ${
-              spinAction ? 'text-xl sm:text-2xl' : 'text-2xl'
-            }`}
-          >
-            2. Choose your blessings
-          </h2>
-          {spinAction && <PickerSpinButton {...spinAction} />}
-          <button
-            aria-label="Reset blessing tree"
-            className="flex size-10 shrink-0 items-center justify-center rounded-md border border-primary/50 text-primary transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:border-border disabled:text-muted-foreground disabled:hover:bg-transparent"
-            disabled={selectedCount === 0}
-            onClick={() => onChange({})}
-            title="Reset blessing tree"
-            type="button"
-          >
-            <RotateCcw className="size-3.5" />
-          </button>
-        </div>
-        <PickProgressBar
-          className="mt-3"
-          label={`${resolvedCount} of 8 blessing tiers resolved`}
-          max={8}
-          value={resolvedCount}
-        />
-      </div>
+      <PickerHeader
+        canReset={selectedCount > 0}
+        onReset={() => onChange({})}
+        progress={`${resolvedCount} of 8 blessing tiers resolved`}
+        resetLabel="Reset blessing tree"
+        spinAction={spinAction}
+        title="2. Choose your blessings"
+      />
 
       <TierOptionMatrix
         ariaLabel="Blessing options by tier"
@@ -187,7 +166,7 @@ export function BlessingSelector({
         variant="blessing"
       />
 
-      <p className="border-x border-b bg-card/50 px-4 py-3 text-xs leading-5 text-muted-foreground">
+      <p className="m-0 mt-3 text-meta text-muted-foreground">
         God Tier rule: 2+ Chaos → Chaos · 2+ Balance or one of each → Balance ·
         2+ Order → Order
       </p>

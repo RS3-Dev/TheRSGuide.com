@@ -68,7 +68,7 @@ function ProseHeading2({ className, ...props }: ComponentProps<"h2">) {
   return (
     <h2
       className={cn(
-        "mt-[3.3rem] scroll-mt-[5.5rem] font-display text-[1.75rem] leading-[1.25]",
+        "scroll-mt-[5.5rem] font-display text-[1.75rem] leading-[1.25]",
         className
       )}
       {...props}
@@ -80,7 +80,7 @@ function ProseHeading3({ className, ...props }: ComponentProps<"h3">) {
   return (
     <h3
       className={cn(
-        "mt-[2.4rem] scroll-mt-[5.5rem] font-display text-xl leading-[1.25]",
+        "scroll-mt-[5.5rem] font-display text-xl leading-[1.25]",
         className
       )}
       {...props}
@@ -128,7 +128,7 @@ function ProseBlockquote({
   return (
     <blockquote
       className={cn(
-        "ml-0 rounded-r-lg border-l-4 border-primary bg-primary/[.07] px-5 py-3 text-foreground [&>:first-child]:mt-0 [&>:last-child]:mb-0",
+        "ml-0 border-l-2 border-foreground/20 pl-4 text-foreground/85 [&>:first-child]:mt-0 [&>:last-child]:mb-0",
         className
       )}
       {...props}
@@ -188,26 +188,11 @@ type CalloutType = "note" | "tip" | "warning"
 
 const calloutVariants: Record<
   CalloutType,
-  { label: string; icon: typeof Info; frame: string; accent: string }
+  { label: string; icon: typeof Info; accent: string }
 > = {
-  note: {
-    label: "Note",
-    icon: Info,
-    frame: "border-primary/30 border-l-primary bg-primary/[.07]",
-    accent: "text-primary",
-  },
-  tip: {
-    label: "Tip",
-    icon: Lightbulb,
-    frame: "border-success/30 border-l-success bg-success/[.08]",
-    accent: "text-success",
-  },
-  warning: {
-    label: "Warning",
-    icon: TriangleAlert,
-    frame: "border-warning/30 border-l-warning bg-warning/[.08]",
-    accent: "text-warning",
-  },
+  note: { label: "Note", icon: Info, accent: "text-primary" },
+  tip: { label: "Tip", icon: Lightbulb, accent: "text-success" },
+  warning: { label: "Warning", icon: TriangleAlert, accent: "text-warning" },
 }
 
 /** Highlighted aside for hints, notes and warnings inside guides. */
@@ -227,20 +212,15 @@ function Callout({
     <aside
       data-slot="callout"
       data-type={type}
-      className={cn(
-        "flex gap-3 rounded-lg border border-l-4 px-4 py-3",
-        variant.frame
-      )}
+      className="flex gap-3 rounded-lg border bg-card px-4 py-3.5"
     >
       <Icon
-        className={cn("mt-[.3rem] size-4 shrink-0", variant.accent)}
+        className={cn("mt-[.2rem] size-[1.125rem] shrink-0", variant.accent)}
         aria-hidden="true"
       />
-      <div className="min-w-0 flex-1 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
-        <div className={cn("mb-1 font-bold", variant.accent)}>
-          {title ?? variant.label}
-        </div>
-        {children}
+      <div className="min-w-0 flex-1 text-base leading-relaxed [&>:last-child]:mb-0">
+        <div className="text-ui font-bold">{title ?? variant.label}</div>
+        <div className="mt-0.5 [&>:first-child]:mt-0 [&>:last-child]:mb-0">{children}</div>
       </div>
     </aside>
   )
@@ -273,20 +253,17 @@ function DocCard({
 }) {
   const content = (
     <>
-      <div className="font-bold">{title ?? children}</div>
+      <div className="text-base leading-snug font-semibold">{title ?? children}</div>
       {href &&
         (href.startsWith("http") ? (
-          <ExternalLink className="size-4 shrink-0 text-primary" aria-hidden="true" />
+          <ExternalLink className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         ) : (
-          <ArrowRight
-            className="size-4 shrink-0 text-primary transition-transform duration-150 group-hover/doc-card:translate-x-0.5"
-            aria-hidden="true"
-          />
+          <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         ))}
     </>
   )
   const className =
-    "group/doc-card flex min-h-20 items-center justify-between gap-4 rounded-lg border bg-card p-4 text-foreground no-underline transition-colors duration-150 hover:border-primary hover:bg-muted/50"
+    "flex min-h-16 items-center justify-between gap-4 rounded-lg border bg-card px-4 py-3 text-foreground no-underline transition-colors hover:border-primary/60 hover:bg-muted"
 
   return href ? (
     <SmartLink href={href} className={className}>
@@ -321,15 +298,8 @@ const proseComponents = {
   li: ProseListItem,
 }
 
-// Reading rhythm for long-form guide text:
-// - 17px body with a 1.75 line height for comfortable long passages.
-// - Direct children get block spacing; sibling text blocks nested in layout
-//   wrappers (SplitContent columns, etc.) get the same gap so paragraphs never
-//   collapse into one wall of text.
-// - Running text is capped near 70 characters per line, even when the column
-//   is wider (collapsed sidebar, pages without a table of contents).
-const proseFlowClassName =
-  "text-[1.0625rem] leading-[1.75] [&>:not([data-prose-header])]:my-[1.15rem] [&_:is(p,ul,ol,blockquote)+:is(p,ul,ol,blockquote)]:mt-[1.15rem] [&_:is(p,ul,ol,blockquote)]:max-w-[70ch]"
+// Block spacing, line length and heading rhythm live in src/index.css.
+const proseFlowClassName = "guide-prose"
 
 export {
   Callout,
