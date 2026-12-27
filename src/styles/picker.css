@@ -10,29 +10,22 @@
 .leagues-picker {
   --rejuvenated: #167c9c;
   --rejuvenated-foreground: #f4fbff;
+  --rejuvenated-text: #0f5b73;
 }
+
+.dark .leagues-picker { --rejuvenated-text: #6cc4e0; }
 
 .relic-rejuvenated-available {
-  background: color-mix(in srgb, var(--rejuvenated) 30%, var(--card));
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--rejuvenated) 85%, white),
-    inset 0 0 1.75rem color-mix(in srgb, var(--rejuvenated) 24%, transparent),
-    0 0 .75rem color-mix(in srgb, var(--rejuvenated) 24%, transparent);
+  background: color-mix(in srgb, var(--rejuvenated) 25%, var(--card));
   color: var(--foreground);
-  transition: background-color 150ms ease;
 }
 
-.relic-rejuvenated-available:hover,
-.relic-rejuvenated-available:active {
-  background: color-mix(in srgb, var(--rejuvenated) 48%, var(--card));
-  color: var(--foreground);
+.relic-rejuvenated-available:hover {
+  background: color-mix(in srgb, var(--rejuvenated) 45%, var(--card));
 }
 
 .relic-rejuvenated-selected {
   background: var(--rejuvenated);
-  box-shadow:
-    inset 0 0 0 2px color-mix(in srgb, var(--rejuvenated) 45%, white),
-    0 0 1rem color-mix(in srgb, var(--rejuvenated) 42%, transparent);
   color: var(--rejuvenated-foreground);
 }
 

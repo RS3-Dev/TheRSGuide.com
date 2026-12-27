@@ -216,7 +216,7 @@ export default function PickStatsPage() {
 
   return (
     <section className="not-prose flex flex-col gap-10">
-      <p className="m-0 text-sm text-muted-foreground">
+      <p className="m-0 text-ui text-muted-foreground">
         Based on {stats.totalBuilds.toLocaleString()} shared builds created
         since {windowStart}. Last updated {generatedAt}.
       </p>
@@ -229,7 +229,7 @@ export default function PickStatsPage() {
           >
             Most popular picks
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-ui text-muted-foreground">
             The leading choice from each tier, assembled into one community
             build. Open any relic or blessing for its full details.
           </p>
@@ -257,7 +257,6 @@ export default function PickStatsPage() {
               Regions
             </h3>
             <SelectedRegionList
-              compact
               regions={popular.regionPicks}
               slots={5}
             />
@@ -273,7 +272,7 @@ export default function PickStatsPage() {
           >
             Detailed pick rates
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-ui text-muted-foreground">
             Compare the complete distributions for each tier and region.
           </p>
         </div>

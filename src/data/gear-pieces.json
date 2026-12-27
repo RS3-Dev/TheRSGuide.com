@@ -1,0 +1,2724 @@
+{
+  "weapons": {
+    "Reeses' Swords": {
+      "main": {
+        "name": "Reese's sword",
+        "config": "LUMBCAT_SWORD"
+      },
+      "offhand": {
+        "name": "Reese's off-hand sword",
+        "config": "LUMBCAT_SWORD_O"
+      }
+    },
+    "Mithril Halberd": {
+      "main": {
+        "name": "Mithril halberd",
+        "config": "MITHRIL_HALBERD",
+        "itemId": 3198,
+        "requires": {
+          "attack": 30
+        }
+      }
+    },
+    "Adamant Halberd": {
+      "main": {
+        "name": "Adamant halberd",
+        "config": "ADAMANT_HALBERD",
+        "itemId": 3200,
+        "requires": {
+          "attack": 40
+        }
+      }
+    },
+    "Rune Halberd": {
+      "main": {
+        "name": "Rune halberd",
+        "config": "RUNE_HALBERD",
+        "itemId": 3202,
+        "requires": {
+          "attack": 50
+        }
+      }
+    },
+    "Dragon Halberd": {
+      "main": {
+        "name": "Dragon halberd",
+        "config": "DRAGON_HALBERD",
+        "itemId": 3204,
+        "requires": {
+          "attack": 60
+        }
+      }
+    },
+    "Crystal Halberd": {
+      "main": {
+        "name": "Crystal halberd",
+        "config": "ELFCITY_CRYSTAL_HALBERD_100",
+        "itemId": 32219,
+        "requires": {
+          "attack": 70,
+          "agility": 50
+        }
+      }
+    },
+    "Laniakea's Spear": {
+      "main": {
+        "name": "Laniakea's spear",
+        "config": "DINO_SLAYER_LANIAKEA_SPEAR",
+        "itemId": 48103,
+        "requires": {
+          "attack": 82
+        }
+      }
+    },
+    "Dragon Rider Lance": {
+      "main": {
+        "name": "Dragon Rider lance",
+        "config": "GWD2_DRAGON_RIDER_LANCE_100",
+        "itemId": 37070,
+        "requires": {
+          "attack": 85
+        }
+      }
+    },
+    "Noxious Scythe": {
+      "main": {
+        "name": "Noxious scythe",
+        "config": "SB_MELEE_WEAPON_NEW",
+        "itemId": 31725,
+        "requires": {
+          "attack": 90
+        }
+      }
+    },
+    "Tumeken's Light": {
+      "main": {
+        "name": "Tumeken's Light",
+        "config": "MELEE_DEVOURER_HALBERD_T95",
+        "itemId": 59350,
+        "requires": {
+          "attack": 95
+        }
+      }
+    },
+    "Mithril Swords": {
+      "main": {
+        "name": "Mithril sword",
+        "config": "MITHRIL_SWORD",
+        "itemId": 45472,
+        "requires": {
+          "attack": 30
+        }
+      },
+      "offhand": {
+        "name": "Mithril off hand sword",
+        "config": "MITHRIL_SWORD_O",
+        "itemId": 45473,
+        "requires": {
+          "attack": 30
+        }
+      }
+    },
+    "Adamant Swords": {
+      "main": {
+        "name": "Adamant sword",
+        "config": "ADAMANT_SWORD",
+        "itemId": 45499,
+        "requires": {
+          "attack": 40
+        }
+      },
+      "offhand": {
+        "name": "Adamant off hand sword",
+        "config": "ADAMANT_SWORD_O",
+        "itemId": 45500,
+        "requires": {
+          "attack": 40
+        }
+      }
+    },
+    "Rune Swords": {
+      "main": {
+        "name": "Rune sword",
+        "config": "RUNE_SWORD",
+        "itemId": 45526,
+        "requires": {
+          "attack": 50
+        }
+      },
+      "offhand": {
+        "name": "Rune off hand sword",
+        "config": "RUNE_SWORD_O",
+        "itemId": 45527,
+        "requires": {
+          "attack": 50
+        }
+      }
+    },
+    "Dragon Scimitars": {
+      "main": {
+        "name": "Dragon scimitar",
+        "config": "DRAGON_SCIMITAR",
+        "itemId": 4587,
+        "requires": {
+          "attack": 60
+        }
+      },
+      "offhand": {
+        "name": "Off-hand dragon scimitar",
+        "config": "DRAGON_SCIMITAR_O",
+        "itemId": 25758,
+        "requires": {
+          "attack": 60
+        }
+      }
+    },
+    "Necronium Battleaxe +4": {
+      "main": {
+        "name": "Necronium battleaxe + 4",
+        "config": "NECRONIUM_BATTLEAXE_UPGRADE_4",
+        "itemId": 46314,
+        "requires": {
+          "attack": 70
+        }
+      }
+    },
+    "Sunspear@melee": {
+      "main": {
+        "name": "Sunspear (melee)",
+        "config": "MYQ7_SUNSPEAR_MELEE",
+        "requires": {
+          "attack": 78
+        }
+      }
+    },
+    "Sunspear@ranged": {
+      "main": {
+        "name": "Sunspear (ranged)",
+        "config": "MYQ7_SUNSPEAR_RANGED",
+        "requires": {
+          "ranged": 78
+        }
+      }
+    },
+    "Sunspear@magic": {
+      "main": {
+        "name": "Sunspear (magic)",
+        "config": "MYQ7_SUNSPEAR_MAGIC",
+        "requires": {
+          "magic": 78
+        }
+      }
+    },
+    "Bane Longswords +4": {
+      "main": {
+        "name": "Bane longsword + 4",
+        "config": "BANE_LONGSWORD_UPGRADE_4",
+        "itemId": 45096,
+        "requires": {
+          "attack": 80
+        }
+      },
+      "offhand": {
+        "name": "Bane off hand longsword + 4",
+        "config": "BANE_LONGSWORD_O_UPGRADE_4",
+        "itemId": 45122,
+        "requires": {
+          "attack": 80
+        }
+      }
+    },
+    "Chaotic Longswords": {
+      "main": {
+        "name": "Chaotic longsword",
+        "config": "RAND_LONGSWORD_80_REWARD",
+        "requires": {
+          "attack": 80
+        }
+      },
+      "offhand": {
+        "name": "Off-hand chaotic longsword",
+        "config": "RAND_LONGSWORD_80_REWARD_O",
+        "requires": {
+          "attack": 80
+        }
+      }
+    },
+    "Dark Ice Shard and Sliver": {
+      "main": {
+        "name": "Dark ice shard",
+        "config": "EGWD_WEN_BOSS_MELEE_WEAPON_NEW",
+        "itemId": 52041,
+        "requires": {
+          "attack": 85
+        }
+      },
+      "offhand": {
+        "name": "Dark ice sliver",
+        "config": "EGWD_WEN_BOSS_MELEE_WEAPON_O_NEW",
+        "itemId": 52045,
+        "requires": {
+          "attack": 85
+        }
+      }
+    },
+    "Ruinous Rapier + Off-hand Ruinous Rapier": {
+      "main": {
+        "name": "Ruinous rapier",
+        "config": "RAND_RAPIER_90_REWARD",
+        "requires": {
+          "attack": 90
+        }
+      },
+      "offhand": {
+        "name": "Off-hand ruinous rapier",
+        "config": "RAND_RAPIER_90_REWARD_O",
+        "requires": {
+          "attack": 90
+        }
+      }
+    },
+    "Drygore Longswords": {
+      "main": {
+        "name": "Drygore longsword",
+        "config": "KK_LONGSWORD_100",
+        "itemId": 26587,
+        "requires": {
+          "attack": 90
+        }
+      },
+      "offhand": {
+        "name": "Off-hand drygore longsword",
+        "config": "KK_LONGSWORD_O_100",
+        "itemId": 26591,
+        "requires": {
+          "attack": 90
+        }
+      }
+    },
+    "Masterwork Spear of Annihilation": {
+      "main": {
+        "name": "Masterwork Spear of Annihilation",
+        "config": "ARCH_WARFORGE_SPEAR_UPGRADED_NEW",
+        "itemId": 49970,
+        "requires": {
+          "attack": 92
+        }
+      }
+    },
+    "Scourge of the Abyss": {
+      "main": {
+        "name": "Abyssal scourge",
+        "config": "ABYSSALS_ABYSSAL_WHIP_NEW",
+        "itemId": 52931,
+        "requires": {
+          "attack": 92
+        }
+      }
+    },
+    "Dark Shard and Sliver of Leng": {
+      "main": {
+        "name": "Dark Shard of Leng",
+        "config": "EGWD_WEN_BOSS_MELEE_WEAPON_HM_NEW",
+        "itemId": 52053,
+        "requires": {
+          "attack": 95
+        }
+      },
+      "offhand": {
+        "name": "Dark Sliver of Leng",
+        "config": "EGWD_WEN_BOSS_MELEE_WEAPON_HM_O_NEW",
+        "itemId": 52057,
+        "requires": {
+          "attack": 95
+        }
+      }
+    },
+    "Ek-Zekkil": {
+      "main": {
+        "name": "Ek-ZekKil",
+        "config": "EGWD_FUL_BOSS_MELEE_WEAPON_NEW",
+        "itemId": 52511,
+        "requires": {
+          "strength": 95
+        }
+      }
+    },
+    "Kayle's Chargebow": {
+      "main": {
+        "name": "Kayle's chargebow",
+        "config": "LUMBCAT_BOW"
+      }
+    },
+    "Maple Shortbow": {
+      "main": {
+        "name": "Maple shortbow",
+        "config": "MAPLE_SHORTBOW",
+        "itemId": 853,
+        "requires": {
+          "ranged": 40
+        }
+      }
+    },
+    "Grey Chinchompa + Offhand Adamant Crossbow": {
+      "main": {
+        "name": "Chinchompa",
+        "config": "CHINCHOMPA_CAPTURED",
+        "itemId": 10033,
+        "requires": {
+          "ranged": 45
+        }
+      },
+      "offhand": {
+        "name": "Off-hand adamant crossbow",
+        "config": "XBOWS_CROSSBOW_ADAMANTITE_O",
+        "itemId": 25889,
+        "requires": {
+          "ranged": 40
+        }
+      }
+    },
+    "Red Chinchompa + Offhand Rune Crossbow": {
+      "main": {
+        "name": "Red chinchompa",
+        "config": "CHINCHOMPA_BIG_CAPTURED",
+        "itemId": 10034,
+        "requires": {
+          "ranged": 55
+        }
+      },
+      "offhand": {
+        "name": "Off-hand rune crossbow",
+        "config": "XBOWS_CROSSBOW_RUNITE_O",
+        "itemId": 25891,
+        "requires": {
+          "ranged": 50
+        }
+      }
+    },
+    "Mechanized Chinchompas + Offhand Armadyl Crossbow": {
+      "main": {
+        "name": "Mechanised chinchompa",
+        "config": "INVENT_MECHANISED_CHINCHOMPA",
+        "itemId": 36391,
+        "requires": {
+          "ranged": 75
+        }
+      },
+      "offhand": {
+        "name": "Off-hand Armadyl crossbow",
+        "config": "GODWARS_ARMADYL_CROSSBOW_O",
+        "itemId": 34855,
+        "requires": {
+          "ranged": 75
+        }
+      }
+    },
+    "Mechanized Chinchompas + Offhand Ruinous Crossbow": {
+      "main": {
+        "name": "Mechanised chinchompa",
+        "config": "INVENT_MECHANISED_CHINCHOMPA",
+        "itemId": 36391,
+        "requires": {
+          "ranged": 75
+        }
+      },
+      "offhand": {
+        "name": "Off-hand ruinous crossbow",
+        "config": "RAND_XBOW_90_REWARD_O",
+        "requires": {
+          "ranged": 90
+        }
+      }
+    },
+    "Mechanized Chinchompas + Offhand Blightbound Crossbow": {
+      "main": {
+        "name": "Mechanised chinchompa",
+        "config": "INVENT_MECHANISED_CHINCHOMPA",
+        "itemId": 36391,
+        "requires": {
+          "ranged": 75
+        }
+      },
+      "offhand": {
+        "name": "Off-hand Blightbound crossbow",
+        "config": "NATURE_BOSS_CROSSBOW_OFFHAND_NEW",
+        "itemId": 42774,
+        "requires": {
+          "ranged": 92
+        }
+      }
+    },
+    "Rune Crossbows": {
+      "main": {
+        "name": "Rune crossbow",
+        "config": "XBOWS_CROSSBOW_RUNITE",
+        "itemId": 9185,
+        "requires": {
+          "ranged": 50
+        }
+      },
+      "offhand": {
+        "name": "Off-hand rune crossbow",
+        "config": "XBOWS_CROSSBOW_RUNITE_O",
+        "itemId": 25891,
+        "requires": {
+          "ranged": 50
+        }
+      }
+    },
+    "Red Salamander": {
+      "main": {
+        "name": "Red salamander",
+        "config": "RED_SALAMANDER",
+        "itemId": 10147,
+        "requires": {
+          "ranged": 60
+        }
+      }
+    },
+    "Black Salamander": {
+      "main": {
+        "name": "Black salamander",
+        "config": "BLACK_SALAMANDER",
+        "itemId": 10148,
+        "requires": {
+          "ranged": 70
+        }
+      }
+    },
+    "Crystal Bow": {
+      "main": {
+        "name": "Crystal bow",
+        "config": "ELFCITY_CRYSTAL_BOW_100",
+        "itemId": 32228,
+        "requires": {
+          "ranged": 70,
+          "agility": 50
+        }
+      }
+    },
+    "Royal Crossbow": {
+      "main": {
+        "name": "Royal crossbow",
+        "config": "QBD2_CROSSBOW_FORGED",
+        "requires": {
+          "ranged": 80
+        }
+      }
+    },
+    "Attuned Crystal Bow": {
+      "main": {
+        "name": "Attuned crystal bow",
+        "config": "ELFCITY_CRYSTAL_BOW_ATTUNED_100",
+        "requires": {
+          "ranged": 80,
+          "agility": 50
+        }
+      }
+    },
+    "Wyvern Crossbow": {
+      "main": {
+        "name": "Wyvern crossbow",
+        "config": "HLM_WYVERN_CROSSBOW",
+        "itemId": 35985,
+        "requires": {
+          "ranged": 85
+        }
+      }
+    },
+    "Decimation Bow": {
+      "main": {
+        "name": "Decimation",
+        "config": "DMBH_WEAPON_RANGED_NEW",
+        "itemId": 39053,
+        "requires": {
+          "ranged": 87
+        }
+      }
+    },
+    "Noxious Longbow": {
+      "main": {
+        "name": "Noxious longbow",
+        "config": "SB_RANGED_WEAPON_NEW",
+        "itemId": 31733,
+        "requires": {
+          "ranged": 90
+        }
+      }
+    },
+    "Ruinous Crossbow + Off-hand Ruinous Crossbow": {
+      "main": {
+        "name": "Ruinous crossbow",
+        "config": "RAND_XBOW_90_REWARD",
+        "requires": {
+          "ranged": 90
+        }
+      },
+      "offhand": {
+        "name": "Off-hand ruinous crossbow",
+        "config": "RAND_XBOW_90_REWARD_O",
+        "requires": {
+          "ranged": 90
+        }
+      }
+    },
+    "Gloomfire Bow": {
+      "main": {
+        "name": "Gloomfire bow",
+        "config": "RANGED_DARKBOW_T90",
+        "itemId": 59943,
+        "requires": {
+          "ranged": 90
+        }
+      }
+    },
+    "Seren Godbow": {
+      "main": {
+        "name": "Seren godbow",
+        "config": "GWD2_SOLO_RANGED_WEAPON_NEW",
+        "itemId": 37632,
+        "requires": {
+          "ranged": 92
+        }
+      }
+    },
+    "Bow of the Last Guardian": {
+      "main": {
+        "name": "Bow of the Last Guardian",
+        "config": "EGWD_ZAMORAK_BOSS_RANGED_WEAPON_NEW",
+        "itemId": 53338,
+        "requires": {
+          "ranged": 95
+        }
+      }
+    },
+    "Caitlyn's Staff": {
+      "main": {
+        "name": "Caitlin's staff",
+        "config": "LUMBCAT_STAFF"
+      }
+    },
+    "Batwing Wand + Batwing Book": {
+      "main": {
+        "name": "Batwing wand",
+        "config": "BAT_WAND",
+        "itemId": 25648,
+        "requires": {
+          "magic": 30
+        }
+      },
+      "offhand": {
+        "name": "Batwing book",
+        "config": "BAT_SPELLBOOK",
+        "itemId": 25660,
+        "requires": {
+          "magic": 30
+        }
+      }
+    },
+    "Mystic Wand + Mystic Orb": {
+      "main": {
+        "name": "Mystic wand",
+        "config": "MYSTIC_WAND",
+        "itemId": 25644,
+        "requires": {
+          "magic": 50
+        }
+      },
+      "offhand": {
+        "name": "Mystic orb",
+        "config": "MYSTIC_ORB",
+        "itemId": 25668,
+        "requires": {
+          "magic": 50
+        }
+      }
+    },
+    "Guthix Staff": {
+      "main": {
+        "name": "Guthix staff",
+        "config": "GUTHIX_STAFF",
+        "requires": {
+          "magic": 60
+        }
+      }
+    },
+    "Abyssal Wand + Abyssal Orb": {
+      "main": {
+        "name": "Abyssal wand",
+        "config": "DT14_ABYSSAL_WAND",
+        "itemId": 30825,
+        "requires": {
+          "magic": 75
+        }
+      },
+      "offhand": {
+        "name": "Abyssal orb",
+        "config": "DT14_ABYSSAL_ORB",
+        "itemId": 30828,
+        "requires": {
+          "magic": 75
+        }
+      }
+    },
+    "Chaotic Staff": {
+      "main": {
+        "name": "Chaotic staff",
+        "config": "RAND_STAFF_80_REWARD",
+        "requires": {
+          "magic": 80
+        }
+      }
+    },
+    "Virtus Wand + Virtus Book": {
+      "main": {
+        "name": "Virtus wand",
+        "config": "GODWARS2_WAND",
+        "itemId": 25654,
+        "requires": {
+          "magic": 80
+        }
+      },
+      "offhand": {
+        "name": "Virtus book",
+        "config": "GODWARS2_MAGIC_BOOK",
+        "itemId": 25664,
+        "requires": {
+          "magic": 80
+        }
+      }
+    },
+    "Wand of the Cywir Elders + Orb of the Cywir Elders": {
+      "main": {
+        "name": "Wand of the Cywir elders",
+        "config": "GWD2_ANTLER_WAND_100",
+        "itemId": 37085,
+        "requires": {
+          "magic": 85
+        }
+      },
+      "offhand": {
+        "name": "Orb of the Cywir elders",
+        "config": "GWD2_ANTLER_ORB_100",
+        "itemId": 40600,
+        "requires": {
+          "magic": 85
+        }
+      }
+    },
+    "Obliteration Staff": {
+      "main": {
+        "name": "Obliteration",
+        "config": "DMBH_WEAPON_MAGIC_NEW",
+        "itemId": 39057,
+        "requires": {
+          "magic": 87
+        }
+      }
+    },
+    "Seismic Wand + Seismic Singularity": {
+      "main": {
+        "name": "Seismic wand",
+        "config": "LRC2_MAGIC_WAND_NEW",
+        "itemId": 28617,
+        "requires": {
+          "magic": 90
+        }
+      },
+      "offhand": {
+        "name": "Seismic singularity",
+        "config": "LRC2_MAGIC_OFFHAND_NEW",
+        "itemId": 28621,
+        "requires": {
+          "magic": 90
+        }
+      }
+    },
+    "Noxious Staff": {
+      "main": {
+        "name": "Noxious staff",
+        "config": "SB_MAGIC_WEAPON_NEW",
+        "itemId": 31729,
+        "requires": {
+          "magic": 90
+        }
+      }
+    },
+    "Ruinous Staff": {
+      "main": {
+        "name": "Ruinous staff",
+        "config": "RAND_STAFF_90_REWARD",
+        "requires": {
+          "magic": 90
+        }
+      }
+    },
+    "Legatus Emberstaff": {
+      "main": {
+        "name": "Legatus's emberstaff",
+        "config": "MAGIC_ZAMORAK_STAFF_T90",
+        "itemId": 59917,
+        "requires": {
+          "magic": 90
+        }
+      }
+    },
+    "Roar of Awakening + Ode to Deceit": {
+      "main": {
+        "name": "Roar of Awakening",
+        "config": "MAGIC_DEVOURER_WAND_T95",
+        "itemId": 57162,
+        "requires": {
+          "magic": 95
+        }
+      },
+      "offhand": {
+        "name": "Ode to Deceit",
+        "config": "MAGIC_DEVOURER_ORB_T95",
+        "itemId": 57158,
+        "requires": {
+          "magic": 95
+        }
+      }
+    },
+    "Fractured Staff of Armadyl": {
+      "main": {
+        "name": "Fractured Staff of Armadyl",
+        "config": "EGWD_JAS_BOSS_MAGIC_WEAPON_NEW",
+        "itemId": 51772,
+        "requires": {
+          "magic": 95
+        }
+      }
+    },
+    "Ruinous Guard + Ruinous Lantern": {
+      "main": {
+        "name": "Ruinous guard",
+        "config": "RAND_ARMGUARD_90_REWARD",
+        "requires": {
+          "necromancy": 90
+        }
+      },
+      "offhand": {
+        "name": "Ruinous lantern",
+        "config": "RAND_LANTERN_90_REWARD",
+        "requires": {
+          "necromancy": 90
+        }
+      }
+    },
+    "Omni Guard + Soulbound Lantern": {
+      "main": {
+        "name": "Omni guard",
+        "config": "NECRO_RASIAL_ARMGUARD_T95",
+        "itemId": 55480,
+        "requires": {
+          "necromancy": 95
+        }
+      },
+      "offhand": {
+        "name": "Soulbound lantern",
+        "config": "NECRO_RASIAL_LANTERN_T95",
+        "itemId": 55482,
+        "requires": {
+          "necromancy": 95
+        }
+      }
+    },
+    "Death Guard + Skull Lantern@T1": {
+      "main": {
+        "name": "Death guard",
+        "config": "NECRO_UNDERWORLD_ARMGUARD_T1"
+      },
+      "offhand": {
+        "name": "Skull lantern",
+        "config": "NECRO_UNDERWORLD_LANTERN_T1"
+      }
+    },
+    "Death Guard + Skull Lantern@T20": {
+      "main": {
+        "name": "Death guard",
+        "config": "NECRO_UNDERWORLD_ARMGUARD_T20",
+        "itemId": 55504,
+        "requires": {
+          "necromancy": 20
+        }
+      },
+      "offhand": {
+        "name": "Skull lantern",
+        "config": "NECRO_UNDERWORLD_LANTERN_T20",
+        "itemId": 55506,
+        "requires": {
+          "necromancy": 20
+        }
+      }
+    },
+    "Death Guard + Skull Lantern@T40": {
+      "main": {
+        "name": "Death guard",
+        "config": "NECRO_UNDERWORLD_ARMGUARD_T40",
+        "itemId": 55512,
+        "requires": {
+          "necromancy": 40
+        }
+      },
+      "offhand": {
+        "name": "Skull lantern",
+        "config": "NECRO_UNDERWORLD_LANTERN_T40",
+        "itemId": 55514,
+        "requires": {
+          "necromancy": 40
+        }
+      }
+    },
+    "Death Guard + Skull Lantern@T60": {
+      "main": {
+        "name": "Death guard",
+        "config": "NECRO_UNDERWORLD_ARMGUARD_T60",
+        "itemId": 55520,
+        "requires": {
+          "necromancy": 60
+        }
+      },
+      "offhand": {
+        "name": "Skull lantern",
+        "config": "NECRO_UNDERWORLD_LANTERN_T60",
+        "itemId": 55522,
+        "requires": {
+          "necromancy": 60
+        }
+      }
+    },
+    "Death Guard + Skull Lantern@T70": {
+      "main": {
+        "name": "Death guard",
+        "config": "NECRO_UNDERWORLD_ARMGUARD_T70",
+        "itemId": 55524,
+        "requires": {
+          "necromancy": 70
+        }
+      },
+      "offhand": {
+        "name": "Skull lantern",
+        "config": "NECRO_UNDERWORLD_LANTERN_T70",
+        "itemId": 55526,
+        "requires": {
+          "necromancy": 70
+        }
+      }
+    },
+    "Death Guard + Skull Lantern@T80": {
+      "main": {
+        "name": "Death guard",
+        "config": "NECRO_UNDERWORLD_ARMGUARD_T80",
+        "itemId": 55532,
+        "requires": {
+          "necromancy": 80
+        }
+      },
+      "offhand": {
+        "name": "Skull lantern",
+        "config": "NECRO_UNDERWORLD_LANTERN_T80",
+        "itemId": 55534,
+        "requires": {
+          "necromancy": 80
+        }
+      }
+    },
+    "Death Guard + Skull Lantern@T90": {
+      "main": {
+        "name": "Death guard",
+        "config": "NECRO_UNDERWORLD_ARMGUARD_T90",
+        "itemId": 55540,
+        "requires": {
+          "necromancy": 90
+        }
+      },
+      "offhand": {
+        "name": "Skull lantern",
+        "config": "NECRO_UNDERWORLD_LANTERN_T90",
+        "itemId": 55542,
+        "requires": {
+          "necromancy": 90
+        }
+      }
+    }
+  },
+  "armour": {
+    "Bronze Armour": {
+      "head": {
+        "name": "Bronze full helm",
+        "config": "BRONZE_FULL_HELM",
+        "itemId": 1155
+      },
+      "body": {
+        "name": "Bronze platebody",
+        "config": "BRONZE_PLATEBODY",
+        "itemId": 1117
+      },
+      "legs": {
+        "name": "Bronze platelegs",
+        "config": "BRONZE_PLATELEGS",
+        "itemId": 1075
+      },
+      "hands": {
+        "name": "Bronze gauntlets",
+        "config": "BRONZE_HANDGUARDS",
+        "itemId": 45431
+      },
+      "feet": {
+        "name": "Bronze armoured boots",
+        "config": "BRONZE_ARMOURED_BOOTS",
+        "itemId": 4119
+      }
+    },
+    "Mithril Armour": {
+      "head": {
+        "name": "Mithril full helm",
+        "config": "MITHRIL_FULL_HELM",
+        "itemId": 45485,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "body": {
+        "name": "Mithril platebody",
+        "config": "MITHRIL_PLATEBODY",
+        "itemId": 45489,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "legs": {
+        "name": "Mithril platelegs",
+        "config": "MITHRIL_PLATELEGS",
+        "itemId": 45487,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "hands": {
+        "name": "Mithril gauntlets",
+        "config": "MITHRIL_HANDGUARDS",
+        "itemId": 46278,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "feet": {
+        "name": "Mithril armoured boots",
+        "config": "MITHRIL_ARMOURED_BOOTS",
+        "itemId": 45493,
+        "requires": {
+          "defence": 30
+        }
+      }
+    },
+    "Rune Armour": {
+      "head": {
+        "name": "Rune full helm",
+        "config": "RUNE_FULL_HELM",
+        "itemId": 45539,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "body": {
+        "name": "Rune platebody",
+        "config": "RUNE_PLATEBODY",
+        "itemId": 45543,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "legs": {
+        "name": "Rune platelegs",
+        "config": "RUNE_PLATELEGS",
+        "itemId": 45541,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "hands": {
+        "name": "Rune gauntlets",
+        "config": "RUNE_HANDGUARDS",
+        "itemId": 46929,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "feet": {
+        "name": "Rune armoured boots",
+        "config": "RUNE_ARMOURED_BOOTS",
+        "itemId": 45547,
+        "requires": {
+          "defence": 50
+        }
+      }
+    },
+    "Bandos Armour": {
+      "head": {
+        "name": "Bandos helmet",
+        "config": "GODWARS_BANDOS_HELM",
+        "itemId": 25022,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "body": {
+        "name": "Bandos chestplate",
+        "config": "GODWARS_ARMOR_BANDOS_CHESTPLATE",
+        "itemId": 11724,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "legs": {
+        "name": "Bandos tassets",
+        "config": "GODWARS_ARMOR_BANDOS_ARMORED_SKIRT",
+        "itemId": 11726,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "hands": {
+        "name": "Bandos gloves",
+        "config": "GODWARS_BANDOS_GLOVES",
+        "itemId": 25025,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "feet": {
+        "name": "Bandos boots",
+        "config": "GODWARS_ARMOR_BANDOS_ARMORED_BOOTS",
+        "itemId": 11728,
+        "requires": {
+          "defence": 70
+        }
+      }
+    },
+    "Barrows Armour": {
+      "head": {
+        "name": "Dharok's helm",
+        "config": "BARROWS_DHAROK_HEAD",
+        "itemId": 4716,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "body": {
+        "name": "Dharok's platebody",
+        "config": "BARROWS_DHAROK_BODY",
+        "itemId": 4720,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "legs": {
+        "name": "Dharok's platelegs",
+        "config": "BARROWS_DHAROK_LEGS",
+        "itemId": 4722,
+        "requires": {
+          "defence": 70
+        }
+      }
+    },
+    "Banite Armour +4": {
+      "head": {
+        "name": "Bane full helm + 4",
+        "config": "BANE_FULL_HELM_UPGRADE_4",
+        "itemId": 45185,
+        "requires": {
+          "defence": 80
+        }
+      },
+      "body": {
+        "name": "Bane platebody + 4",
+        "config": "BANE_PLATEBODY_UPGRADE_4",
+        "itemId": 45237,
+        "requires": {
+          "defence": 80
+        }
+      },
+      "legs": {
+        "name": "Bane platelegs + 4",
+        "config": "BANE_PLATELEGS_UPGRADE_4",
+        "itemId": 45211,
+        "requires": {
+          "defence": 80
+        }
+      },
+      "hands": {
+        "name": "Bane gauntlets + 4",
+        "config": "BANE_HANDGUARDS_UPGRADE_4",
+        "itemId": 45315,
+        "requires": {
+          "defence": 80
+        }
+      },
+      "feet": {
+        "name": "Bane armoured boots + 4",
+        "config": "BANE_ARMOURED_BOOTS_UPGRADE_4",
+        "itemId": 45289,
+        "requires": {
+          "defence": 80
+        }
+      }
+    },
+    "Torva Armour": {
+      "head": {
+        "name": "Torva full helm",
+        "config": "GODWARS2_HELM_MELEE_100",
+        "itemId": 20135,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "body": {
+        "name": "Torva platebody",
+        "config": "GODWARS2_BODY_MELEE_100",
+        "itemId": 20139,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "legs": {
+        "name": "Torva platelegs",
+        "config": "GODWARS2_LEGS_MELEE_100",
+        "itemId": 20143,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "hands": {
+        "name": "Torva gloves",
+        "config": "GODWARS2_GLOVES_MELEE_100_NEW",
+        "itemId": 25060,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "feet": {
+        "name": "Torva boots",
+        "config": "GODWARS2_BOOTS_MELEE_100_NEW",
+        "itemId": 25064,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      }
+    },
+    "Masterwork Melee Armour": {
+      "head": {
+        "name": "Masterwork melee helm",
+        "config": "MASTERWORK_HELM",
+        "itemId": 45955,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "body": {
+        "name": "Masterwork melee platebody",
+        "config": "MASTERWORK_PLATEBODY",
+        "itemId": 45970,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "legs": {
+        "name": "Masterwork melee platelegs",
+        "config": "MASTERWORK_PLATELEGS",
+        "itemId": 45975,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "hands": {
+        "name": "Masterwork melee gloves",
+        "config": "MASTERWORK_GLOVES",
+        "itemId": 45960,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "feet": {
+        "name": "Masterwork melee boots",
+        "config": "MASTERWORK_BOOTS",
+        "itemId": 45965,
+        "requires": {
+          "defence": 90
+        }
+      }
+    },
+    "Malevolent Armour": {
+      "head": {
+        "name": "Malevolent helm",
+        "config": "BARROWS2_HELM_NEW",
+        "itemId": 30005,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "body": {
+        "name": "Malevolent cuirass",
+        "config": "BARROWS2_BODY_NEW",
+        "itemId": 30008,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "legs": {
+        "name": "Malevolent greaves",
+        "config": "BARROWS2_LEGS_NEW",
+        "itemId": 30011,
+        "requires": {
+          "defence": 90
+        }
+      }
+    },
+    "Vestments of Havoc": {
+      "head": {
+        "name": "Vestments of havoc hood",
+        "config": "EGWD_ZAMORAK_BOSS_MELEE_SET_HELM",
+        "itemId": 53375,
+        "requires": {
+          "defence": 95
+        }
+      },
+      "body": {
+        "name": "Vestments of havoc robe top",
+        "config": "EGWD_ZAMORAK_BOSS_MELEE_SET_TOP",
+        "itemId": 53378,
+        "requires": {
+          "defence": 95
+        }
+      },
+      "legs": {
+        "name": "Vestments of havoc robe bottom",
+        "config": "EGWD_ZAMORAK_BOSS_MELEE_SET_BOTTOM",
+        "itemId": 53381,
+        "requires": {
+          "defence": 95
+        }
+      },
+      "feet": {
+        "name": "Vestments of havoc boots",
+        "config": "EGWD_ZAMORAK_BOSS_MELEE_SET_BOOTS",
+        "itemId": 53384,
+        "requires": {
+          "defence": 95
+        }
+      }
+    },
+    "Leather Armour": {
+      "head": {
+        "name": "Leather cowl",
+        "config": "LEATHER_COWL",
+        "itemId": 1167
+      },
+      "body": {
+        "name": "Leather body",
+        "config": "LEATHER_ARMOUR",
+        "itemId": 1129
+      },
+      "legs": {
+        "name": "Leather chaps",
+        "config": "LEATHER_CHAPS",
+        "itemId": 1095
+      },
+      "hands": {
+        "name": "Leather vambraces",
+        "config": "LEATHER_VAMBRACES",
+        "itemId": 1063
+      },
+      "feet": {
+        "name": "Leather boots",
+        "config": "LEATHER_BOOTS",
+        "itemId": 1061
+      }
+    },
+    "Carapace Armour": {
+      "head": {
+        "name": "Carapace helm",
+        "config": "COCKROACH_HEAD",
+        "itemId": 25857,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "body": {
+        "name": "Carapace torso",
+        "config": "COCKROACH_TORSO",
+        "itemId": 25859,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "legs": {
+        "name": "Carapace legs",
+        "config": "COCKROACH_LEGS",
+        "itemId": 25861,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "hands": {
+        "name": "Carapace gloves",
+        "config": "COCKROACH_GLOVES",
+        "itemId": 25865,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "feet": {
+        "name": "Carapace boots",
+        "config": "COCKROACH_BOOTS",
+        "itemId": 25863,
+        "requires": {
+          "defence": 30
+        }
+      }
+    },
+    "Blue Dragonhide Armour": {
+      "head": {
+        "name": "Blue dragonhide coif",
+        "config": "HVH_BLUE_DHIDE_COIF_100",
+        "itemId": 12943,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "body": {
+        "name": "Blue dragonhide body",
+        "config": "BLUE_DRAGONHIDE_BODY",
+        "itemId": 2499,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "legs": {
+        "name": "Blue dragonhide chaps",
+        "config": "BLUE_DRAGONHIDE_CHAPS",
+        "itemId": 2493,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "hands": {
+        "name": "Blue dragonhide vambraces",
+        "config": "BLUE_DRAGON_VAMBRACES",
+        "itemId": 2487,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "feet": {
+        "name": "Blue dragonhide boots",
+        "config": "BLUE_DRAGON_BOOTS",
+        "itemId": 41213,
+        "requires": {
+          "defence": 50
+        }
+      }
+    },
+    "Black Dragonhide Armour": {
+      "head": {
+        "name": "Black dragonhide coif",
+        "config": "HVH_BLACK_DHIDE_COIF_100",
+        "itemId": 12957,
+        "requires": {
+          "defence": 60
+        }
+      },
+      "body": {
+        "name": "Black dragonhide body",
+        "config": "BLACK_DRAGONHIDE_BODY",
+        "itemId": 2503,
+        "requires": {
+          "defence": 60
+        }
+      },
+      "legs": {
+        "name": "Black dragonhide chaps",
+        "config": "BLACK_DRAGONHIDE_CHAPS",
+        "itemId": 2497,
+        "requires": {
+          "defence": 60
+        }
+      },
+      "hands": {
+        "name": "Black dragonhide vambraces",
+        "config": "BLACK_DRAGON_VAMBRACES",
+        "itemId": 2491,
+        "requires": {
+          "defence": 60
+        }
+      },
+      "feet": {
+        "name": "Black dragonhide boots",
+        "config": "BLACK_DRAGON_BOOTS",
+        "itemId": 41215,
+        "requires": {
+          "defence": 60
+        }
+      }
+    },
+    "Royal Dragonhide": {
+      "head": {
+        "name": "Royal dragonhide coif",
+        "config": "HVH_ROYAL_DHIDE_COIF_100",
+        "itemId": 24388,
+        "requires": {
+          "defence": 65
+        }
+      },
+      "body": {
+        "name": "Royal dragonhide body",
+        "config": "ROYAL_DRAGONHIDE_BODY",
+        "itemId": 24382,
+        "requires": {
+          "defence": 65
+        }
+      },
+      "legs": {
+        "name": "Royal dragonhide chaps",
+        "config": "ROYAL_DRAGONHIDE_CHAPS",
+        "itemId": 24379,
+        "requires": {
+          "defence": 65
+        }
+      },
+      "hands": {
+        "name": "Royal dragonhide vambraces",
+        "config": "ROYAL_DRAGON_VAMBRACES",
+        "itemId": 24376,
+        "requires": {
+          "defence": 65
+        }
+      },
+      "feet": {
+        "name": "Royal dragonhide boots",
+        "config": "ROYAL_DRAGON_BOOTS",
+        "itemId": 41197,
+        "requires": {
+          "defence": 65
+        }
+      }
+    },
+    "Armadyl Armour": {
+      "head": {
+        "name": "Armadyl helmet",
+        "config": "GODWARS_ARMOR_ARMADYL_HELMET",
+        "itemId": 11718,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "body": {
+        "name": "Armadyl chestplate",
+        "config": "GODWARS_ARMOR_ARMADYL_CHESTPLATE",
+        "itemId": 11720,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "legs": {
+        "name": "Armadyl chainskirt",
+        "config": "GODWARS_ARMOR_ARMADYL_ARMORED_SKIRT",
+        "itemId": 11722,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "hands": {
+        "name": "Armadyl gloves",
+        "config": "GODWARS_ARMADYL_GLOVES",
+        "itemId": 25016,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "feet": {
+        "name": "Armadyl boots",
+        "config": "GODWARS_ARMADYL_BOOTS",
+        "itemId": 25010,
+        "requires": {
+          "defence": 70
+        }
+      }
+    },
+    "Undead Dragonhide Armour": {
+      "head": {
+        "name": "Undead dragonhide coif",
+        "config": "VORKATH_TIER75_HEAD",
+        "itemId": 56080,
+        "requires": {
+          "defence": 75
+        }
+      },
+      "body": {
+        "name": "Undead dragonhide body",
+        "config": "VORKATH_TIER75_BODY",
+        "itemId": 56082,
+        "requires": {
+          "defence": 75
+        }
+      },
+      "legs": {
+        "name": "Undead dragonhide chaps",
+        "config": "VORKATH_TIER75_LEGS",
+        "itemId": 56084,
+        "requires": {
+          "defence": 75
+        }
+      },
+      "hands": {
+        "name": "Undead dragonhide vambraces",
+        "config": "VORKATH_TIER75_GLOVES",
+        "itemId": 56086,
+        "requires": {
+          "defence": 75
+        }
+      },
+      "feet": {
+        "name": "Undead dragonhide boots",
+        "config": "VORKATH_TIER75_BOOTS",
+        "itemId": 56088,
+        "requires": {
+          "defence": 75
+        }
+      }
+    },
+    "Pernix Armour": {
+      "head": {
+        "name": "Pernix cowl",
+        "config": "GODWARS2_HELM_RANGE_100",
+        "itemId": 20147,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "body": {
+        "name": "Pernix body",
+        "config": "GODWARS2_BODY_RANGE_100",
+        "itemId": 20151,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "legs": {
+        "name": "Pernix chaps",
+        "config": "GODWARS2_LEGS_RANGE_100",
+        "itemId": 20155,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "hands": {
+        "name": "Pernix gloves",
+        "config": "GODWARS2_GLOVES_RANGE_100_NEW",
+        "itemId": 25058,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "feet": {
+        "name": "Pernix boots",
+        "config": "GODWARS2_BOOTS_RANGE_100_NEW",
+        "itemId": 25068,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      }
+    },
+    "Sirenic Armour": {
+      "head": {
+        "name": "Sirenic mask",
+        "config": "T90_RANGED_HELM_NEW",
+        "itemId": 29854,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "body": {
+        "name": "Sirenic hauberk",
+        "config": "T90_RANGED_BODY_NEW",
+        "itemId": 29857,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "legs": {
+        "name": "Sirenic chaps",
+        "config": "T90_RANGED_LEGS_NEW",
+        "itemId": 29860,
+        "requires": {
+          "defence": 90
+        }
+      }
+    },
+    "Dracolich Armour": {
+      "head": {
+        "name": "Dracolich coif",
+        "config": "VORKATH_TIER90_HEAD_NEW",
+        "itemId": 56104,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "body": {
+        "name": "Dracolich hauberk",
+        "config": "VORKATH_TIER90_BODY_NEW",
+        "itemId": 56090,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "legs": {
+        "name": "Dracolich chaps",
+        "config": "VORKATH_TIER90_LEGS_NEW",
+        "itemId": 56108,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "hands": {
+        "name": "Dracolich vambraces",
+        "config": "VORKATH_TIER90_GLOVES_NEW",
+        "itemId": 56100,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "feet": {
+        "name": "Dracolich boots",
+        "config": "VORKATH_TIER90_BOOTS_NEW",
+        "itemId": 56096,
+        "requires": {
+          "defence": 90
+        }
+      }
+    },
+    "Elite Dracolich": {
+      "head": {
+        "name": "Elite Dracolich coif",
+        "config": "VORKATH_TIER92_HEAD_NEW",
+        "itemId": 56128,
+        "requires": {
+          "defence": 92
+        }
+      },
+      "body": {
+        "name": "Elite Dracolich hauberk",
+        "config": "VORKATH_TIER92_BODY_NEW",
+        "itemId": 56114,
+        "requires": {
+          "defence": 92
+        }
+      },
+      "legs": {
+        "name": "Elite Dracolich chaps",
+        "config": "VORKATH_TIER92_LEGS_NEW",
+        "itemId": 56132,
+        "requires": {
+          "defence": 92
+        }
+      },
+      "hands": {
+        "name": "Elite Dracolich vambraces",
+        "config": "VORKATH_TIER92_GLOVES_NEW",
+        "itemId": 56124,
+        "requires": {
+          "defence": 92
+        }
+      },
+      "feet": {
+        "name": "Elite Dracolich boots",
+        "config": "VORKATH_TIER92_BOOTS_NEW",
+        "itemId": 56120,
+        "requires": {
+          "defence": 92
+        }
+      }
+    },
+    "Wizard Robes": {
+      "head": {
+        "name": "Wizard hat",
+        "config": "BLUEWIZHAT",
+        "itemId": 579
+      },
+      "body": {
+        "name": "Wizard robe top",
+        "config": "WIZARDS_ROBE",
+        "itemId": 577
+      },
+      "legs": {
+        "name": "Wizard robe skirt",
+        "config": "BLUE_SKIRT",
+        "itemId": 1011
+      },
+      "hands": {
+        "name": "Wizard gloves",
+        "config": "WIZARD_GLOVES",
+        "itemId": 25873
+      },
+      "feet": {
+        "name": "Wizard boots",
+        "config": "WIZARD_BOOTS",
+        "itemId": 41225
+      }
+    },
+    "Batwing Armour": {
+      "head": {
+        "name": "Batwing hood",
+        "config": "BATWING_HOOD",
+        "itemId": 25825,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "body": {
+        "name": "Batwing torso",
+        "config": "BATWING_TORSO",
+        "itemId": 25827,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "legs": {
+        "name": "Batwing legs",
+        "config": "BATWING_LEGS",
+        "itemId": 25831,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "hands": {
+        "name": "Batwing gloves",
+        "config": "BATWING_GLOVES",
+        "itemId": 25829,
+        "requires": {
+          "defence": 30
+        }
+      },
+      "feet": {
+        "name": "Batwing boots",
+        "config": "BATWING_FEET",
+        "itemId": 25833,
+        "requires": {
+          "defence": 30
+        }
+      }
+    },
+    "Mystic Robes": {
+      "head": {
+        "name": "Mystic hat",
+        "config": "MYSTIC_HAT",
+        "itemId": 4089,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "body": {
+        "name": "Mystic robe top",
+        "config": "MYSTIC_ROBE_TOP",
+        "itemId": 4091,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "legs": {
+        "name": "Mystic robe bottom",
+        "config": "MYSTIC_ROBE_BOTTOM",
+        "itemId": 4093,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "hands": {
+        "name": "Mystic gloves",
+        "config": "MYSTIC_GLOVES",
+        "itemId": 4095,
+        "requires": {
+          "defence": 50
+        }
+      },
+      "feet": {
+        "name": "Mystic boots",
+        "config": "MYSTIC_BOOTS",
+        "itemId": 4097,
+        "requires": {
+          "defence": 50
+        }
+      }
+    },
+    "Lunar Armour": {
+      "head": {
+        "name": "Lunar helm",
+        "config": "LUNAR_HELMET",
+        "requires": {
+          "defence": 40,
+          "magic": 60
+        }
+      },
+      "body": {
+        "name": "Lunar torso",
+        "config": "LUNAR_TORSO",
+        "requires": {
+          "defence": 40,
+          "magic": 60
+        }
+      },
+      "legs": {
+        "name": "Lunar legs",
+        "config": "LUNAR_LEGS",
+        "requires": {
+          "defence": 40,
+          "magic": 60
+        }
+      },
+      "hands": {
+        "name": "Lunar gloves",
+        "config": "LUNAR_GLOVES",
+        "requires": {
+          "defence": 40,
+          "magic": 60
+        }
+      },
+      "feet": {
+        "name": "Lunar boots",
+        "config": "LUNAR_BOOTS",
+        "requires": {
+          "defence": 40,
+          "magic": 60
+        }
+      }
+    },
+    "Subjugation Armour": {
+      "head": {
+        "name": "Hood of subjugation",
+        "config": "GODWARS_ZAMORAK_ROBE_HEAD",
+        "itemId": 24992,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "body": {
+        "name": "Garb of subjugation",
+        "config": "GODWARS_ZAMORAK_ROBE_BODY",
+        "itemId": 24995,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "legs": {
+        "name": "Gown of subjugation",
+        "config": "GODWARS_ZAMORAK_ROBE_LEGS",
+        "itemId": 24998,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "hands": {
+        "name": "Gloves of subjugation",
+        "config": "GODWARS_ZAMORAK_ROBE_GLOVES",
+        "itemId": 25007,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "feet": {
+        "name": "Boots of subjugation",
+        "config": "GODWARS_ZAMORAK_ROBE_BOOTS",
+        "itemId": 25004,
+        "requires": {
+          "defence": 70
+        }
+      }
+    },
+    "Ganodermic Armour": {
+      "head": {
+        "name": "Ganodermic visor",
+        "config": "GANODERMIC_VISOR",
+        "itemId": 22482,
+        "requires": {
+          "defence": 75
+        }
+      },
+      "body": {
+        "name": "Ganodermic poncho",
+        "config": "GANODERMIC_PONCHO",
+        "itemId": 22490,
+        "requires": {
+          "defence": 75
+        }
+      },
+      "legs": {
+        "name": "Ganodermic leggings",
+        "config": "GANODERMIC_LEGGINGS",
+        "itemId": 22486,
+        "requires": {
+          "defence": 75
+        }
+      },
+      "hands": {
+        "name": "Ganodermic gloves",
+        "config": "GANODERMIC_GLOVES",
+        "itemId": 25978,
+        "requires": {
+          "defence": 75
+        }
+      },
+      "feet": {
+        "name": "Ganodermic boots",
+        "config": "GANODERMIC_BOOTS",
+        "itemId": 25980,
+        "requires": {
+          "defence": 75
+        }
+      }
+    },
+    "Virtus Armour": {
+      "head": {
+        "name": "Virtus mask",
+        "config": "GODWARS2_HELM_MAGIC_100",
+        "itemId": 20159,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "body": {
+        "name": "Virtus robe top",
+        "config": "GODWARS2_BODY_MAGIC_100",
+        "itemId": 20163,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "legs": {
+        "name": "Virtus robe legs",
+        "config": "GODWARS2_LEGS_MAGIC_100",
+        "itemId": 20167,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "hands": {
+        "name": "Virtus gloves",
+        "config": "GODWARS2_GLOVES_MAGIC_100_NEW",
+        "itemId": 25062,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      },
+      "feet": {
+        "name": "Virtus boots",
+        "config": "GODWARS2_BOOTS_MAGIC_100_NEW",
+        "itemId": 25066,
+        "requires": {
+          "defence": 80,
+          "constitution": 80
+        }
+      }
+    },
+    "Tectonic Armour": {
+      "head": {
+        "name": "Tectonic mask",
+        "config": "LRC2_MAGIC_HELM_NEW",
+        "itemId": 28608,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "body": {
+        "name": "Tectonic robe top",
+        "config": "LRC2_MAGIC_BODY_NEW",
+        "itemId": 28611,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "legs": {
+        "name": "Tectonic robe bottom",
+        "config": "LRC2_MAGIC_LEGS_NEW",
+        "itemId": 28614,
+        "requires": {
+          "defence": 90
+        }
+      }
+    },
+    "Cryptbloom Armour": {
+      "head": {
+        "name": "Cryptbloom helm",
+        "config": "EGWD_BIK_MAGIC_HELM_NEW",
+        "itemId": 52260,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "body": {
+        "name": "Cryptbloom top",
+        "config": "EGWD_BIK_MAGIC_BODY_NEW",
+        "itemId": 52272,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "legs": {
+        "name": "Cryptbloom bottoms",
+        "config": "EGWD_BIK_MAGIC_LEGS_NEW",
+        "itemId": 52278,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "hands": {
+        "name": "Cryptbloom gloves",
+        "config": "EGWD_BIK_MAGIC_GLOVES_NEW",
+        "itemId": 52264,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "feet": {
+        "name": "Cryptbloom boots",
+        "config": "EGWD_BIK_MAGIC_BOOTS_NEW",
+        "itemId": 52268,
+        "requires": {
+          "defence": 90
+        }
+      }
+    },
+    "Elite Tectonic Armour": {
+      "head": {
+        "name": "Elite tectonic mask",
+        "config": "T92_MAGIC_HELM_NEW",
+        "itemId": 43166,
+        "requires": {
+          "defence": 92
+        }
+      },
+      "body": {
+        "name": "Elite tectonic robe top",
+        "config": "T92_MAGIC_BODY_NEW",
+        "itemId": 43169,
+        "requires": {
+          "defence": 92
+        }
+      },
+      "legs": {
+        "name": "Elite tectonic robe bottom",
+        "config": "T92_MAGIC_LEGS_NEW",
+        "itemId": 43172,
+        "requires": {
+          "defence": 92
+        }
+      }
+    },
+    "Tumeken's Resplendence": {
+      "head": {
+        "name": "Mask of Tumeken's resplendence",
+        "config": "MAGIC_DEVOURER_HEAD_T95",
+        "itemId": 59344,
+        "requires": {
+          "defence": 95,
+          "magic": 95
+        }
+      },
+      "body": {
+        "name": "Robe top of Tumeken's resplendence",
+        "config": "MAGIC_DEVOURER_BODY_T95",
+        "itemId": 59336,
+        "requires": {
+          "defence": 95,
+          "magic": 95
+        }
+      },
+      "legs": {
+        "name": "Robe bottom of Tumeken's resplendence",
+        "config": "MAGIC_DEVOURER_LEGS_T95",
+        "itemId": 59346,
+        "requires": {
+          "defence": 95,
+          "magic": 95
+        }
+      },
+      "hands": {
+        "name": "Gloves of Tumeken's resplendence",
+        "config": "MAGIC_DEVOURER_HANDS_T95",
+        "itemId": 59342,
+        "requires": {
+          "defence": 95,
+          "magic": 95
+        }
+      },
+      "feet": {
+        "name": "Boots of Tumeken's resplendence",
+        "config": "MAGIC_DEVOURER_FEET_T95",
+        "itemId": 59340,
+        "requires": {
+          "defence": 95,
+          "magic": 95
+        }
+      }
+    },
+    "Masterwork Magic Armour": {
+      "head": {
+        "name": "Masterwork magic hat",
+        "config": "MASTERWORK_MAGIC_HAT",
+        "itemId": 59104,
+        "requires": {
+          "defence": 99
+        }
+      },
+      "body": {
+        "name": "Masterwork magic robe top",
+        "config": "MASTERWORK_MAGIC_ROBE_TOP",
+        "itemId": 59114,
+        "requires": {
+          "defence": 99
+        }
+      },
+      "legs": {
+        "name": "Masterwork magic robe bottom",
+        "config": "MASTERWORK_MAGIC_ROBE_BOTTOM",
+        "itemId": 59108,
+        "requires": {
+          "defence": 99
+        }
+      },
+      "hands": {
+        "name": "Masterwork magic gloves",
+        "config": "MASTERWORK_MAGIC_GLOVES",
+        "itemId": 59100,
+        "requires": {
+          "defence": 99
+        }
+      },
+      "feet": {
+        "name": "Masterwork magic boots",
+        "config": "MASTERWORK_MAGIC_BOOTS",
+        "itemId": 59096,
+        "requires": {
+          "defence": 99
+        }
+      }
+    },
+    "First Necromancer Set": {
+      "head": {
+        "name": "Crown of the First Necromancer",
+        "config": "NECRO_RASIAL_HEAD_T95",
+        "itemId": 55488,
+        "requires": {
+          "defence": 95,
+          "necromancy": 95
+        }
+      },
+      "body": {
+        "name": "Robe top of the First Necromancer",
+        "config": "NECRO_RASIAL_BODY_T95",
+        "itemId": 55490,
+        "requires": {
+          "defence": 95,
+          "necromancy": 95
+        }
+      },
+      "legs": {
+        "name": "Robe bottom of the First Necromancer",
+        "config": "NECRO_RASIAL_LEGS_T95",
+        "itemId": 55492,
+        "requires": {
+          "defence": 95,
+          "necromancy": 95
+        }
+      },
+      "hands": {
+        "name": "Hand wrap of the First Necromancer",
+        "config": "NECRO_RASIAL_HANDS_T95",
+        "itemId": 55494,
+        "requires": {
+          "defence": 95,
+          "necromancy": 95
+        }
+      },
+      "feet": {
+        "name": "Foot wraps of the First Necromancer",
+        "config": "NECRO_RASIAL_FEET_T95",
+        "itemId": 55496,
+        "requires": {
+          "defence": 95,
+          "necromancy": 95
+        }
+      }
+    },
+    "Deathwarden Armour@T1": {
+      "head": {
+        "name": "Deathwarden hood",
+        "config": "NECRO_UNDERWORLD_HEAD_T1"
+      },
+      "body": {
+        "name": "Deathwarden robe top",
+        "config": "NECRO_UNDERWORLD_BODY_T1"
+      },
+      "legs": {
+        "name": "Deathwarden robe bottom",
+        "config": "NECRO_UNDERWORLD_LEGS_T1"
+      },
+      "hands": {
+        "name": "Deathwarden gloves",
+        "config": "NECRO_UNDERWORLD_HANDS_T1"
+      },
+      "feet": {
+        "name": "Deathwarden boots",
+        "config": "NECRO_UNDERWORLD_FEET_T1"
+      }
+    },
+    "Deathwarden Armour@T20": {
+      "head": {
+        "name": "Deathwarden hood",
+        "config": "NECRO_UNDERWORLD_HEAD_T20",
+        "itemId": 55346,
+        "requires": {
+          "defence": 20
+        }
+      },
+      "body": {
+        "name": "Deathwarden robe top",
+        "config": "NECRO_UNDERWORLD_BODY_T20",
+        "itemId": 55348,
+        "requires": {
+          "defence": 20
+        }
+      },
+      "legs": {
+        "name": "Deathwarden robe bottom",
+        "config": "NECRO_UNDERWORLD_LEGS_T20",
+        "itemId": 55350,
+        "requires": {
+          "defence": 20
+        }
+      },
+      "hands": {
+        "name": "Deathwarden gloves",
+        "config": "NECRO_UNDERWORLD_HANDS_T20",
+        "itemId": 55352,
+        "requires": {
+          "defence": 20
+        }
+      },
+      "feet": {
+        "name": "Deathwarden boots",
+        "config": "NECRO_UNDERWORLD_FEET_T20",
+        "itemId": 55354,
+        "requires": {
+          "defence": 20
+        }
+      }
+    },
+    "Deathwarden Armour@T40": {
+      "head": {
+        "name": "Deathwarden hood",
+        "config": "NECRO_UNDERWORLD_HEAD_T40",
+        "itemId": 55366,
+        "requires": {
+          "defence": 40
+        }
+      },
+      "body": {
+        "name": "Deathwarden robe top",
+        "config": "NECRO_UNDERWORLD_BODY_T40",
+        "itemId": 55368,
+        "requires": {
+          "defence": 40
+        }
+      },
+      "legs": {
+        "name": "Deathwarden robe bottom",
+        "config": "NECRO_UNDERWORLD_LEGS_T40",
+        "itemId": 55370,
+        "requires": {
+          "defence": 40
+        }
+      },
+      "hands": {
+        "name": "Deathwarden gloves",
+        "config": "NECRO_UNDERWORLD_HANDS_T40",
+        "itemId": 55372,
+        "requires": {
+          "defence": 40
+        }
+      },
+      "feet": {
+        "name": "Deathwarden boots",
+        "config": "NECRO_UNDERWORLD_FEET_T40",
+        "itemId": 55374,
+        "requires": {
+          "defence": 40
+        }
+      }
+    },
+    "Deathwarden Armour@T60": {
+      "head": {
+        "name": "Deathwarden hood",
+        "config": "NECRO_UNDERWORLD_HEAD_T60",
+        "itemId": 55386,
+        "requires": {
+          "defence": 60
+        }
+      },
+      "body": {
+        "name": "Deathwarden robe top",
+        "config": "NECRO_UNDERWORLD_BODY_T60",
+        "itemId": 55388,
+        "requires": {
+          "defence": 60
+        }
+      },
+      "legs": {
+        "name": "Deathwarden robe bottom",
+        "config": "NECRO_UNDERWORLD_LEGS_T60",
+        "itemId": 55390,
+        "requires": {
+          "defence": 60
+        }
+      },
+      "hands": {
+        "name": "Deathwarden gloves",
+        "config": "NECRO_UNDERWORLD_HANDS_T60",
+        "itemId": 55392,
+        "requires": {
+          "defence": 60
+        }
+      },
+      "feet": {
+        "name": "Deathwarden boots",
+        "config": "NECRO_UNDERWORLD_FEET_T60",
+        "itemId": 55394,
+        "requires": {
+          "defence": 60
+        }
+      }
+    },
+    "Deathwarden Armour@T70": {
+      "head": {
+        "name": "Deathwarden hood",
+        "config": "NECRO_UNDERWORLD_HEAD_T70",
+        "itemId": 55396,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "body": {
+        "name": "Deathwarden robe top",
+        "config": "NECRO_UNDERWORLD_BODY_T70",
+        "itemId": 55398,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "legs": {
+        "name": "Deathwarden robe bottom",
+        "config": "NECRO_UNDERWORLD_LEGS_T70",
+        "itemId": 55400,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "hands": {
+        "name": "Deathwarden gloves",
+        "config": "NECRO_UNDERWORLD_HANDS_T70",
+        "itemId": 55402,
+        "requires": {
+          "defence": 70
+        }
+      },
+      "feet": {
+        "name": "Deathwarden boots",
+        "config": "NECRO_UNDERWORLD_FEET_T70",
+        "itemId": 55404,
+        "requires": {
+          "defence": 70
+        }
+      }
+    },
+    "Deathwarden Armour@T80": {
+      "head": {
+        "name": "Deathwarden hood",
+        "config": "NECRO_UNDERWORLD_HEAD_T80",
+        "itemId": 55410,
+        "requires": {
+          "defence": 80
+        }
+      },
+      "body": {
+        "name": "Deathwarden robe top",
+        "config": "NECRO_UNDERWORLD_BODY_T80",
+        "itemId": 55412,
+        "requires": {
+          "defence": 80
+        }
+      },
+      "legs": {
+        "name": "Deathwarden robe bottom",
+        "config": "NECRO_UNDERWORLD_LEGS_T80",
+        "itemId": 55414,
+        "requires": {
+          "defence": 80
+        }
+      },
+      "hands": {
+        "name": "Deathwarden gloves",
+        "config": "NECRO_UNDERWORLD_HANDS_T80",
+        "itemId": 55416,
+        "requires": {
+          "defence": 80
+        }
+      },
+      "feet": {
+        "name": "Deathwarden boots",
+        "config": "NECRO_UNDERWORLD_FEET_T80",
+        "itemId": 55418,
+        "requires": {
+          "defence": 80
+        }
+      }
+    },
+    "Deathwarden Armour@T90": {
+      "head": {
+        "name": "Deathwarden hood",
+        "config": "NECRO_UNDERWORLD_HEAD_T90",
+        "itemId": 55424,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "body": {
+        "name": "Deathwarden robe top",
+        "config": "NECRO_UNDERWORLD_BODY_T90",
+        "itemId": 55426,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "legs": {
+        "name": "Deathwarden robe bottom",
+        "config": "NECRO_UNDERWORLD_LEGS_T90",
+        "itemId": 55428,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "hands": {
+        "name": "Deathwarden gloves",
+        "config": "NECRO_UNDERWORLD_HANDS_T90",
+        "itemId": 55430,
+        "requires": {
+          "defence": 90
+        }
+      },
+      "feet": {
+        "name": "Deathwarden boots",
+        "config": "NECRO_UNDERWORLD_FEET_T90",
+        "itemId": 55432,
+        "requires": {
+          "defence": 90
+        }
+      }
+    },
+    "Deathdealer Armour@T70": {
+      "head": {
+        "name": "Deathdealer hood",
+        "config": "NECRO_UNDERWORLD_POWER_HEAD_T70",
+        "itemId": 55438,
+        "requires": {
+          "defence": 70,
+          "necromancy": 70
+        }
+      },
+      "body": {
+        "name": "Deathdealer robe top",
+        "config": "NECRO_UNDERWORLD_POWER_BODY_T70",
+        "itemId": 55440,
+        "requires": {
+          "defence": 70,
+          "necromancy": 70
+        }
+      },
+      "legs": {
+        "name": "Deathdealer robe bottom",
+        "config": "NECRO_UNDERWORLD_POWER_LEGS_T70",
+        "itemId": 55442,
+        "requires": {
+          "defence": 70,
+          "necromancy": 70
+        }
+      },
+      "hands": {
+        "name": "Deathdealer gloves",
+        "config": "NECRO_UNDERWORLD_POWER_HANDS_T70",
+        "itemId": 55444,
+        "requires": {
+          "defence": 70,
+          "necromancy": 70
+        }
+      },
+      "feet": {
+        "name": "Deathdealer boots",
+        "config": "NECRO_UNDERWORLD_POWER_FEET_T70",
+        "itemId": 55446,
+        "requires": {
+          "defence": 70,
+          "necromancy": 70
+        }
+      }
+    },
+    "Deathdealer Armour@T80": {
+      "head": {
+        "name": "Deathdealer hood",
+        "config": "NECRO_UNDERWORLD_POWER_HEAD_T80",
+        "itemId": 55452,
+        "requires": {
+          "defence": 80,
+          "necromancy": 80
+        }
+      },
+      "body": {
+        "name": "Deathdealer robe top",
+        "config": "NECRO_UNDERWORLD_POWER_BODY_T80",
+        "itemId": 55454,
+        "requires": {
+          "defence": 80,
+          "necromancy": 80
+        }
+      },
+      "legs": {
+        "name": "Deathdealer robe bottom",
+        "config": "NECRO_UNDERWORLD_POWER_LEGS_T80",
+        "itemId": 55456,
+        "requires": {
+          "defence": 80,
+          "necromancy": 80
+        }
+      },
+      "hands": {
+        "name": "Deathdealer gloves",
+        "config": "NECRO_UNDERWORLD_POWER_HANDS_T80",
+        "itemId": 55458,
+        "requires": {
+          "defence": 80,
+          "necromancy": 80
+        }
+      },
+      "feet": {
+        "name": "Deathdealer boots",
+        "config": "NECRO_UNDERWORLD_POWER_FEET_T80",
+        "itemId": 55460,
+        "requires": {
+          "defence": 80,
+          "necromancy": 80
+        }
+      }
+    },
+    "Deathdealer Armour@T90": {
+      "head": {
+        "name": "Deathdealer hood",
+        "config": "NECRO_UNDERWORLD_POWER_HEAD_T90",
+        "itemId": 55466,
+        "requires": {
+          "defence": 90,
+          "necromancy": 90
+        }
+      },
+      "body": {
+        "name": "Deathdealer robe top",
+        "config": "NECRO_UNDERWORLD_POWER_BODY_T90",
+        "itemId": 55468,
+        "requires": {
+          "defence": 90,
+          "necromancy": 90
+        }
+      },
+      "legs": {
+        "name": "Deathdealer robe bottom",
+        "config": "NECRO_UNDERWORLD_POWER_LEGS_T90",
+        "itemId": 55470,
+        "requires": {
+          "defence": 90,
+          "necromancy": 90
+        }
+      },
+      "hands": {
+        "name": "Deathdealer gloves",
+        "config": "NECRO_UNDERWORLD_POWER_HANDS_T90",
+        "itemId": 55472,
+        "requires": {
+          "defence": 90,
+          "necromancy": 90
+        }
+      },
+      "feet": {
+        "name": "Deathdealer boots",
+        "config": "NECRO_UNDERWORLD_POWER_FEET_T90",
+        "itemId": 55474,
+        "requires": {
+          "defence": 90,
+          "necromancy": 90
+        }
+      }
+    },
+    "Visage of the First Necromancer": {
+      "head": {
+        "name": "Visage of the First Necromancer",
+        "config": "NECRO_RASIAL_HEAD_T95_UPGRADED",
+        "itemId": 59934,
+        "requires": {
+          "defence": 95,
+          "necromancy": 95
+        }
+      }
+    },
+    "Cinderbane Gloves": {
+      "hands": {
+        "name": "Cinderbane gloves",
+        "config": "NATURE_BEINGS_GLOVES",
+        "itemId": 41106,
+        "requires": {
+          "defence": 85
+        },
+        "dependsOn": {
+          "name": "Visage of the First Necromancer",
+          "reason": "It counts as 2 set pieces, so you keep the 5-piece set effect without the hand wrap."
+        }
+      }
+    },
+    "Deathtouch Bracelet": {
+      "hands": {
+        "name": "Deathtouch bracelet",
+        "config": "ENCHANTED_HYDRIX_BRACELET_NEW",
+        "itemId": 31878,
+        "dependsOn": {
+          "name": "Visage of the First Necromancer",
+          "reason": "It counts as 2 set pieces, so you keep the 5-piece set effect without the hand wrap."
+        }
+      }
+    }
+  },
+  "exampleSets": {
+    "Barrows Armour": "Dharok's"
+  }
+}

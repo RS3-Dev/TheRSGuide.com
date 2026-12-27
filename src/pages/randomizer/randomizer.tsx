@@ -327,8 +327,8 @@ export default function RandomizerPage() {
       className="leagues-picker leagues-randomizer"
       data-randomizing={isRolling ? 'true' : 'false'}
     >
-      <div className="mx-auto flex max-w-[78rem] flex-col gap-16 py-4 sm:py-6">
-        <p className="-mb-10 text-sm text-muted-foreground">
+      <div className="mx-auto flex max-w-[78rem] flex-col gap-12 py-4 sm:py-6">
+        <p className="m-0 -mb-4 text-ui text-muted-foreground">
           Right-click any relic, blessing, or optional region to block it from
           randomizer spins. Right-click it again to allow it.
         </p>

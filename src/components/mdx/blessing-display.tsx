@@ -1,11 +1,12 @@
 'use client'
 
-import React, { useState } from 'react'
+import { useState } from 'react'
+import { Card } from '@/components/ui/card'
+import { Rows } from '@/components/mdx/kit'
 import { LeaguesPassiveList, type LeaguesPassive } from '@/components/mdx/leagues-passive-list'
 import { PickerBlessingDetailsDrawer } from '@/pages/picks/components/PickerBlessingDetailsDrawer'
 
 import blessingData from '@/data/leagues-ii/blessings.json'
-import '@/styles/blessings.css'
 
 type BlessingItem = {
   name: string
@@ -22,24 +23,35 @@ type BlessingDisplayProps = {
   tasks?: number
 }
 
-const BlessingCards: React.FC<{ blessings: BlessingItem[]; onViewBlessing: (r: BlessingItem) => void }> = ({ blessings, onViewBlessing }) => {
+/** One row per blessing. The whole row opens its details. */
+function BlessingList({ blessings, onView }: { blessings: BlessingItem[]; onView: (blessing: BlessingItem) => void }) {
   return (
-    <div className="blessings-container mx-auto my-0">
+    <Card>
+      <Rows>
         {blessings.map((blessing) => (
-            <div key={blessing.name} className={`blessing-card ${blessing.path.toLowerCase()} bg-card/50 flex flex-col items-center p-4 border grow shrink basis-[30%] justify-between`}>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '1rem' }}>
-                    {blessing.image && (
-                        <img src={blessing.image} alt={blessing.name} style={{ width: '128px' }} />
-                    )}
-                    <span className="font-display text-xl mt-4 mb-2 text-center">{blessing.name}</span>
-                    <p className="mb-2 text-center text-secondary-foreground">{blessing.tagline}</p>
-                </div>
-                <button type="button" onClick={() => onViewBlessing(blessing)} className="text-card-foreground text-sm border border-primary rounded-md px-4 py-2 hover:bg-accent">View Details</button>
-            </div>
+          <div key={blessing.name} role="listitem">
+            <button
+              type="button"
+              onClick={() => onView(blessing)}
+              className="group flex w-full cursor-pointer items-center gap-4 px-4 py-3 text-left transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            >
+              {blessing.image && <img src={blessing.image} alt="" className="m-0 size-16 shrink-0 object-contain" />}
+              <span className="min-w-0 flex-1">
+                <span className="block text-ui font-bold">{blessing.name}</span>
+                <span className="mt-0.5 flex items-center gap-1.5 text-meta text-muted-foreground">
+                  <span aria-hidden className="size-2.5 rounded-[2px]" style={{ backgroundColor: `var(--leagues-${blessing.path.toLowerCase()})` }} />
+                  {blessing.path}
+                </span>
+                <span className="mt-0.5 block text-ui leading-snug text-muted-foreground">{blessing.tagline}</span>
+              </span>
+              <span className="hidden shrink-0 text-meta text-primary group-hover:underline sm:inline">View Details</span>
+            </button>
+          </div>
         ))}
-    </div>
-  );
-};
+      </Rows>
+    </Card>
+  )
+}
 
 function BlessingDisplay({ tier, tasks }: BlessingDisplayProps) {
   const blessings = blessingData.Blessings.filter((blessing) => blessing.tier === tier) as BlessingItem[]
@@ -50,34 +62,34 @@ function BlessingDisplay({ tier, tasks }: BlessingDisplayProps) {
   if (tier === 0 && blessings.length === 0) return null
 
   return (
-        <section>
+        <section data-ui>
             {tier === 0 ? (
                 <>
                     <h2>Unsorted Blessings</h2>
                     <span>These blessings have not had their tiers announced yet.</span>
                 </>
             ) : (
-                <div className="flex items-baseline gap-8 mb-4">
-                    <h2 className="text-xl font-semibold mb-4">Tier {tier}</h2>
+                <div className="mb-4 flex items-baseline gap-3">
+                    <h2 className="font-display text-xl">Tier {tier}</h2>
                     { tasks !== undefined && tasks > 0 && (
-                        <span className="text-secondary-foreground">{tasks} tasks</span>
+                        <span className="text-muted-foreground">{tasks} {tasks === 1 ? 'task' : 'tasks'}</span>
                     )}
                 </div>
             )}
 
             { passives.length > 0 && (
-                <div className="mb-2">
-                    <span className="text-lg font-semibold mb-2">Passives</span>
+                <div className="mb-4">
+                    <div className="mb-2 text-ui font-bold">Passives</div>
                     <LeaguesPassiveList passives={passives} />
                 </div>
             )}
             
             { blessings.length === 0 && tier !== 0 ? (
                 <div>
-                    <div className="bg-card p-4">Blessings have not been confirmed for this tier yet. Check back soon!</div>
+                    <div className="rounded-lg border bg-card px-4 py-3 text-ui">Blessings have not been confirmed for this tier yet. Check back soon!</div>
                 </div>
             ) : (
-                <BlessingCards blessings={blessings} onViewBlessing={(b) => setSelectedBlessing(b)} />
+                <BlessingList blessings={blessings} onView={setSelectedBlessing} />
             )}
             
             <PickerBlessingDetailsDrawer

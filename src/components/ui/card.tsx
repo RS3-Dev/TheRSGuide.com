@@ -32,7 +32,7 @@ function CardHeader({ className, asChild, ...props }: SlotProps<"div">) {
     <Comp
       data-slot="card-header"
       className={cn(
-        "flex w-full items-center justify-between gap-3 border-b bg-muted/50 px-4 py-3 text-left",
+        "flex w-full items-center justify-between gap-3 border-b px-4 py-3 text-left",
         className
       )}
       {...props}
@@ -45,7 +45,7 @@ function CardTitle({ className, asChild, ...props }: SlotProps<"div">) {
   return (
     <Comp
       data-slot="card-title"
-      className={cn("text-[.9375rem] font-bold text-foreground", className)}
+      className={cn("text-ui font-bold text-foreground", className)}
       {...props}
     />
   )

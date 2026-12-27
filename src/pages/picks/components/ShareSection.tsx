@@ -1,6 +1,8 @@
 import { Share2 } from 'lucide-react'
 
-import { PickProgressBar } from './PickProgressBar'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 
 type ShareSectionProps = {
   buildName: string
@@ -20,54 +22,43 @@ export function ShareSection({
   requiredPicks,
 }: ShareSectionProps) {
   return (
-    <section className="mx-auto w-full max-w-xl">
+    <section className="flex flex-wrap items-end justify-between gap-4 border-t pt-6">
       {isReady ? (
-        <>
-          <div className="mb-3 flex items-end justify-between gap-4">
-            <label
-              className="text-sm font-semibold text-foreground"
-              htmlFor="build-name"
-            >
-              Name your build
-            </label>
-            <span className="text-xs text-muted-foreground">
-              Optional
-            </span>
-          </div>
-          <input
-            className="min-h-14 w-full rounded-md border border-input bg-background px-4 text-base text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-ring/20"
+        <div className="w-full sm:w-80">
+          <Label className="mb-2 justify-between text-ui font-bold" htmlFor="build-name">
+            Name your build
+            <span className="text-meta font-normal text-muted-foreground">Optional</span>
+          </Label>
+          <Input
+            className="h-9"
             id="build-name"
             maxLength={60}
             onChange={(event) => onBuildNameChange(event.target.value)}
             type="text"
             value={buildName}
           />
-        </>
+        </div>
       ) : (
-        <div className="flex min-h-[5.75rem] items-end pb-3">
-          <p
-            className="text-sm font-semibold text-muted-foreground"
-            id="share-picks-requirement"
-          >
+        <div>
+          <p className="m-0 text-ui font-bold" id="share-picks-requirement">
             Finish your picks before sharing
+          </p>
+          <p className="m-0 mt-0.5 text-meta text-muted-foreground" role="status">
+            {completedPicks} of {requiredPicks} required picks complete
           </p>
         </div>
       )}
-      <PickProgressBar
-        label={`${completedPicks} of ${requiredPicks} required picks complete`}
-        max={requiredPicks}
-        value={completedPicks}
-      />
-      <button
+      <Button
         aria-describedby={!isReady ? 'share-picks-requirement' : undefined}
-        className="group mt-3 flex min-h-14 w-full items-center justify-center gap-3 rounded-md bg-primary px-6 text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground sm:text-lg"
+        className="px-4 text-ui font-semibold"
         disabled={!isReady}
         onClick={onShare}
+        size="lg"
         type="button"
       >
-        <Share2 className="size-6 transition-transform group-hover:-translate-y-0.5 group-disabled:translate-y-0" />
+        <Share2 aria-hidden />
         Share your picks
-      </button>
+      </Button>
     </section>
   )
 }

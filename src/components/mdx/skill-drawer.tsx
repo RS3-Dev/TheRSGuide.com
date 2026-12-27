@@ -107,16 +107,14 @@ function SkillDrawer({
         </SheetHeader>
 
         <ScrollArea className="min-h-0 flex-1">
-          <div className="p-4">
-            <SkillContent
-              skill={skill}
-              requiredLevel={requiredLevel}
-              hideHeader
-            />
-          </div>
+          <SkillContent
+            skill={skill}
+            requiredLevel={requiredLevel}
+            hideHeader
+          />
         </ScrollArea>
 
-        <div className="border-t border-border bg-muted/30 p-3">
+        <div className="border-t p-3 pointer-coarse:hidden">
           <p className="text-center text-xs text-muted-foreground">
             Press <Kbd>Esc</Kbd> or click outside to close
           </p>

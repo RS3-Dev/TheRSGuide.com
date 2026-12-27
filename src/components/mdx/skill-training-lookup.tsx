@@ -3,6 +3,8 @@
 import React from "react";
 import { useSearchParams } from "react-router";
 import { usePlayerData } from "@/components/player/player-data-context";
+import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { canonicalSkillName, RUNESCAPE_SKILLS } from "@/lib/player-profile";
 import { SkillContent } from "./skill-content";
 
@@ -27,11 +29,10 @@ const SkillButton: React.FC<{
       aria-pressed={isSelected}
       onClick={onClick}
       title={`${capitalizedSkill}${playerLevel ? ` (${playerLevel})` : ""}`}
-      className={`size-9 flex items-center justify-center rounded border transition-all ${
-        isSelected
-          ? "border-primary bg-primary/20"
-          : "border-transparent hover:border-border hover:bg-muted/50"
-      }`}
+      className={cn(
+        "flex size-9 items-center justify-center rounded-sm border border-transparent outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
+        isSelected && "border-primary bg-muted"
+      )}
     >
       <img
         src={`/skills/${skill.toLowerCase()}.png`}
@@ -56,9 +57,8 @@ export const SkillTrainingLookup: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4">
-      {/* Skill Icon Grid */}
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] place-items-center gap-1 p-2 border border-border rounded-lg bg-card md:grid-cols-[repeat(15,minmax(0,1fr))] ">
+    <Card>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] place-items-center gap-1 border-b p-2 md:grid-cols-[repeat(15,minmax(0,1fr))]">
         {skillSlots.map((skill, index) => (
           skill
             ? (
@@ -73,10 +73,7 @@ export const SkillTrainingLookup: React.FC = () => {
         ))}
       </div>
 
-      {/* Selected Skill Content */}
-      <div className="p-4 border border-border rounded-lg bg-card">
-        <SkillContent skill={selectedSkill} linkRanges />
-      </div>
-    </div>
+      <SkillContent skill={selectedSkill} linkRanges />
+    </Card>
   );
 };

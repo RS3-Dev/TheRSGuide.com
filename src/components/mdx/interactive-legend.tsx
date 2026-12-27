@@ -42,14 +42,14 @@ export function InteractiveLegend({ baseImage, items }: InteractiveLegendProps) 
   const currentImage = displayedItem?.hoverImage || baseImage;
 
   return (
-    <div className="grid select-none grid-cols-1 items-start gap-4 md:grid-cols-[1fr_2fr]">
+    <div data-ui className="grid select-none grid-cols-1 items-start gap-4 md:grid-cols-[1fr_2fr]">
       <figure className="m-0">
         <img
           src={currentImage}
           alt={displayedItem ? `Preview highlighting ${displayedItem.name}` : 'Interactive preview'}
           className="block w-full rounded-lg border"
         />
-        <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+        <figcaption className="mt-2 text-center text-meta text-muted-foreground">
           <span className="md:hidden">Tap a row to update the image</span>
           <span className="hidden md:inline">Hover or focus a row to preview, click to lock</span>
         </figcaption>
@@ -74,15 +74,14 @@ export function InteractiveLegend({ baseImage, items }: InteractiveLegendProps) 
                   key={item.id}
                   className={cn(
                     'cursor-pointer',
-                    isActive && 'bg-muted',
-                    isLocked && 'bg-primary/15 hover:bg-primary/20'
+                    (isActive || isLocked) && 'bg-muted'
                   )}
                   onMouseEnter={() => handlePreview(item.id)}
                   onMouseLeave={() => handlePreview(null)}
                   onClick={() => handleToggle(item.id)}
                 >
                   {hasIcons && <td className="text-center text-xl">{item.icon || ''}</td>}
-                  <td className="font-semibold">
+                  <td className={cn('font-semibold', isLocked && 'text-primary')}>
                     <button
                       type="button"
                       aria-pressed={isLocked}

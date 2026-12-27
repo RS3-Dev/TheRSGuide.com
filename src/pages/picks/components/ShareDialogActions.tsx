@@ -1,6 +1,7 @@
 import { Download, Link2, LoaderCircle } from 'lucide-react'
 import { FaDiscord, FaTwitter } from 'react-icons/fa'
 
+import { Button } from '@/components/ui/button'
 import type { ShareStatus } from '../hooks/useShareBuild'
 
 type ShareDialogActionsProps = {
@@ -13,9 +14,6 @@ type ShareDialogActionsProps = {
   onTwitter: () => void
   shareStatus: ShareStatus
 }
-
-const socialActionClass =
-  'flex min-h-14 items-center justify-center gap-2 border-r border-border px-4 text-sm font-semibold text-card-foreground transition-colors hover:bg-accent disabled:cursor-wait disabled:text-muted-foreground disabled:hover:bg-transparent'
 
 export function ShareDialogActions({
   isMapReady,
@@ -32,26 +30,29 @@ export function ShareDialogActions({
   return (
     <footer
       aria-busy={isPreparing}
-      className="grid grid-cols-2 border-t border-border sm:grid-cols-4"
+      className="flex flex-wrap justify-end gap-2 border-t px-4 py-3"
     >
-      <button
-        className={socialActionClass}
+      <Button
+        size="lg"
+        variant="outline"
         disabled={!isShareReady}
         onClick={onDiscord}
         type="button"
       >
         <FaDiscord aria-hidden className="size-4" /> Discord
-      </button>
-      <button
-        className={socialActionClass}
+      </Button>
+      <Button
+        size="lg"
+        variant="outline"
         disabled={!isShareReady}
         onClick={onTwitter}
         type="button"
       >
         <FaTwitter aria-hidden className="size-4" /> Twitter
-      </button>
-      <button
-        className="flex min-h-14 items-center justify-center gap-2 border-r border-border px-4 text-sm font-semibold text-card-foreground transition-colors hover:bg-accent disabled:cursor-wait disabled:text-muted-foreground"
+      </Button>
+      <Button
+        size="lg"
+        variant="outline"
         disabled={!isMapReady || isPreparing}
         onClick={shareStatus === 'error' ? onRetry : onCopyLink}
         type="button"
@@ -68,15 +69,15 @@ export function ShareDialogActions({
             : shareStatus === 'error'
               ? 'Retry Share'
               : 'Copy Link'}
-      </button>
-      <button
-        className="flex min-h-14 items-center justify-center gap-2 bg-primary px-4 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground"
+      </Button>
+      <Button
+        size="lg"
         disabled={!isMapReady}
         onClick={onDownload}
         type="button"
       >
         <Download className="size-4" /> Download Image
-      </button>
+      </Button>
     </footer>
   )
 }
