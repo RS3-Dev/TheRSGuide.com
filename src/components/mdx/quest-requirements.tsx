@@ -72,7 +72,7 @@ const SkillRequirementItem: React.FC<SkillRequirementItemProps> = ({ skill, leve
       <img src={`/skills/${skill.toLowerCase()}.png`} alt="" className="size-5 shrink-0 object-contain" />
       <span className="flex-1">{level} {capitalizedSkill}</span>
       {showStatus && !met && (
-        <span className="text-meta text-destructive tabular-nums">You have {playerLevel ?? 1}</span>
+        <span className="text-meta text-destructive tabular-nums">You are {playerLevel ?? 1}</span>
       )}
       {showStatus && met && (
         <>
