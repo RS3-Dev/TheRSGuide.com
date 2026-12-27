@@ -13,6 +13,7 @@ import {
   LEAGUE_OPTIONS,
   normalizeLeagueRegionIds,
 } from '../../shared/league-options'
+import { functionalStorageAllowed } from '@/lib/privacy-preferences'
 
 export {
   OPTIONAL_REGION_PICK_COUNT,
@@ -126,6 +127,9 @@ export function normalizeRejuvenatedRelic(
     : ''
 }
 
+// Carries picks between pages when the visitor has not allowed saved progress.
+let sessionPicks: PicksState | null = null
+
 export function loadPicksState(): PicksState {
   const fallback: PicksState = {
     buildName: '',
@@ -136,6 +140,11 @@ export function loadPicksState(): PicksState {
   }
 
   try {
+    if (!functionalStorageAllowed()) {
+      // Earlier versions saved picks without checking this preference.
+      window.localStorage.removeItem(PICKS_STORAGE_KEY)
+      return sessionPicks ?? fallback
+    }
     const storedValue = window.localStorage.getItem(PICKS_STORAGE_KEY)
     if (!storedValue) return fallback
 
@@ -212,7 +221,9 @@ export function loadPicksState(): PicksState {
 }
 
 export function savePicksState(state: PicksState) {
+  sessionPicks = state
   try {
+    if (!functionalStorageAllowed()) return
     window.localStorage.setItem(PICKS_STORAGE_KEY, JSON.stringify(state))
   } catch {
     // The picker remains usable when storage is unavailable or full.

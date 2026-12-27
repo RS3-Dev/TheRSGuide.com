@@ -7,7 +7,11 @@ import {
   getRejuvenatedRelicTier,
   loadPicksState,
   normalizeRejuvenatedRelic,
+  savePicksState,
 } from './picks-state'
+import { functionalStorageAllowed } from './privacy-preferences'
+
+vi.mock('./privacy-preferences', () => ({ functionalStorageAllowed: vi.fn(() => true) }))
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -48,6 +52,38 @@ describe('confirmed relic migration', () => {
       5: '5b',
       7: '7b',
     })
+  })
+})
+
+describe('saving picks', () => {
+  const stubStorage = () => {
+    const saved = new Map<string, string>()
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (key: string) => saved.get(key) ?? null,
+        setItem: (key: string, value: string) => saved.set(key, value),
+        removeItem: (key: string) => saved.delete(key),
+      },
+    })
+    return saved
+  }
+  const picks = { ...loadPicksState(), buildName: 'My build' }
+
+  it('saves picks in the browser when saved progress is allowed', () => {
+    const saved = stubStorage()
+    savePicksState(picks)
+    expect(saved.has(PICKS_STORAGE_KEY)).toBe(true)
+    expect(loadPicksState().buildName).toBe('My build')
+  })
+
+  it('keeps picks in memory only, and removes saved ones, when it is not', () => {
+    vi.mocked(functionalStorageAllowed).mockReturnValue(false)
+    const saved = stubStorage()
+    saved.set(PICKS_STORAGE_KEY, JSON.stringify({ buildName: 'Saved earlier' }))
+    savePicksState(picks)
+    expect(loadPicksState().buildName).toBe('My build')
+    expect(saved.size).toBe(0)
+    vi.mocked(functionalStorageAllowed).mockReturnValue(true)
   })
 })
 

@@ -92,7 +92,7 @@ function PrivacyNotice() {
             player-data toggle, the recurring activities checklist, and the
             quest requirements missing-only toggle)
           </li>
-          <li>Leagues randomizer choices</li>
+          <li>Leagues build picker and randomizer choices</li>
           <li>
             your color theme, homepage background video choice, and guide
             sidebar state (kept in a 7-day <code>sidebar_state</code> cookie)
@@ -101,12 +101,6 @@ function PrivacyNotice() {
         <p>
           This information stays in your browser. Turning{" "}
           <strong>Remember my progress</strong> off clears these saved items.
-        </p>
-        <p>
-          The Leagues build picker also saves your current draft build in your
-          browser&apos;s <code>localStorage</code> so your picks stay intact
-          between visits. That draft stays on your device, and you can remove it
-          through your browser&apos;s site data settings.
         </p>
 
         <h2>Services your browser connects to</h2>

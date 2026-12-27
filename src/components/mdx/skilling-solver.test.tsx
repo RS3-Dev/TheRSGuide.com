@@ -11,6 +11,8 @@ import {
 } from '@/components/mdx/skilling-solver'
 import { TooltipProvider } from '@/components/ui/tooltip'
 
+vi.mock('@/lib/privacy-preferences', () => ({ functionalStorageAllowed: vi.fn(() => true) }))
+
 describe('SkillingSolver', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
