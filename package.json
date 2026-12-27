@@ -27,7 +27,7 @@
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
     "react-medium-image-zoom": "^5.4.9",
-    "react-router": "^8.5.0",
+    "react-router": "^8.5.5",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.0",
     "vaul": "^1.1.2",
@@ -61,7 +61,7 @@
     "typescript-eslint": "^8.72.0",
     "vfile": "^6.0.3",
     "vfile-matter": "^5.0.1",
-    "vite": "^8.3.5",
+    "vite": "^8.4.6",
     "vitest": "^5.0.5"
   }
 }
