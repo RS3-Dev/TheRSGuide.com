@@ -328,8 +328,9 @@ const proseComponents = {
 //   collapse into one wall of text.
 // - Running text is capped near 70 characters per line, even when the column
 //   is wider (collapsed sidebar, pages without a table of contents).
+// Elements marked data-ui lay out their own text and lists.
 const proseFlowClassName =
-  "text-[1.0625rem] leading-[1.75] [&>:not([data-prose-header])]:my-[1.15rem] [&_:is(p,ul,ol,blockquote)+:is(p,ul,ol,blockquote)]:mt-[1.15rem] [&_:is(p,ul,ol,blockquote)]:max-w-[70ch]"
+  "text-[1.0625rem] leading-[1.75] [&>:not([data-prose-header])]:my-[1.15rem] [&_:is(p,ul,ol,blockquote)+:is(p,ul,ol,blockquote):not(:where([data-ui]_*))]:mt-[1.15rem] [&_:is(p,ul,ol,blockquote):not(:where([data-ui]_*))]:max-w-[70ch]"
 
 export {
   Callout,

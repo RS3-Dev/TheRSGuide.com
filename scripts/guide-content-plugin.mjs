@@ -23,6 +23,7 @@ const PLAYER_DATA_COMPONENTS = [
   'QuestRequirements',
   'SkillTrainingLookup',
   'SkillRequirement',
+  'GearRecommendations',
 ]
 
 const normalizeSlashes = (value) => value.replaceAll('\\', '/')

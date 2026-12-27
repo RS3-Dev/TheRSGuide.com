@@ -2,7 +2,12 @@
   "melee": {
     "training": {
       "weapons": [
-        { "name": "Reeses' Swords", "tier": 1, "ironman": true },
+        {
+          "name": "Reeses' Swords",
+          "tier": 1,
+          "ironman": true,
+          "note": "From Blood Pact Quest"
+        },
         { "name": "Mithril Halberd", "tier": 30, "ironman": true },
         { "name": "Adamant Halberd", "tier": 40, "ironman": true },
         { "name": "Rune Halberd", "tier": 50, "ironman": true },
@@ -156,7 +161,12 @@
     },
     "pvm": {
       "weapons": [
-        { "name": "Kayle's Chargebow", "tier": 1, "ironman": true },
+        {
+          "name": "Kayle's Chargebow",
+          "tier": 1,
+          "ironman": true,
+          "note": "From Blood Pact Quest"
+        },
         { "name": "Maple Shortbow", "tier": 30, "ironman": true },
         {
           "name": "Grey Chinchompa + Offhand Adamant Crossbow",
@@ -343,7 +353,22 @@
         { "name": "Deathdealer Armour", "tier": 80, "ironman": false },
         { "name": "Deathwarden Armour", "tier": 90, "ironman": true },
         { "name": "Deathdealer Armour", "tier": 90, "ironman": false },
-        { "name": "First Necromancer Set", "tier": 95, "ironman": true }
+        { "name": "First Necromancer Set", "tier": 95, "ironman": true },
+        {
+          "name": "Visage of the First Necromancer",
+          "tier": 95,
+          "order": 1,
+          "ironman": true,
+          "note": "Crown + Misalionar's Death Mask"
+        },
+        { "name": "Cinderbane Gloves", "tier": 95, "order": 2, "ironman": true },
+        {
+          "name": "Deathtouch Bracelet",
+          "tier": 95,
+          "order": 2,
+          "ironman": true,
+          "note": "Optional"
+        }
       ]
     },
     "pvm": {
@@ -372,7 +397,22 @@
         { "name": "Deathdealer Armour", "tier": 80, "ironman": false },
         { "name": "Deathwarden Armour", "tier": 90, "ironman": true },
         { "name": "Deathdealer Armour", "tier": 90, "ironman": false },
-        { "name": "First Necromancer Set", "tier": 95, "ironman": true }
+        { "name": "First Necromancer Set", "tier": 95, "ironman": true },
+        {
+          "name": "Visage of the First Necromancer",
+          "tier": 95,
+          "order": 1,
+          "ironman": true,
+          "note": "Crown + Misalionar's Death Mask"
+        },
+        { "name": "Cinderbane Gloves", "tier": 95, "order": 2, "ironman": true },
+        {
+          "name": "Deathtouch Bracelet",
+          "tier": 95,
+          "order": 2,
+          "ironman": true,
+          "note": "Optional"
+        }
       ]
     }
   }

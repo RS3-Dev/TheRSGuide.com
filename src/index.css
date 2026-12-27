@@ -152,6 +152,11 @@
   --color-leagues-accent: var(--leagues-accent);
   --color-home-video-background: var(--home-video-background);
   --color-home-video-foreground: var(--home-video-foreground);
+  /* Text sizes inside components: text-ui for content, text-meta for details. */
+  --text-ui: .9375rem;
+  --text-ui--line-height: 1.5;
+  --text-meta: .8125rem;
+  --text-meta--line-height: 1.45;
   /* Tight corner scale: containers (rounded-lg) are 4px, nested controls 3px. */
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: calc(var(--radius) - 1px);
