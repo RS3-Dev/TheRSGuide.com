@@ -152,7 +152,10 @@
   --color-leagues-accent: var(--leagues-accent);
   --color-home-video-background: var(--home-video-background);
   --color-home-video-foreground: var(--home-video-foreground);
-  /* Text sizes inside components: text-ui for content, text-meta for details. */
+  /*
+   * Component type scale. Body copy is 17px (.guide-prose); everything inside a
+   * component is one of these two sizes. See docs/design-system.md.
+   */
   --text-ui: .9375rem;
   --text-ui--line-height: 1.5;
   --text-meta: .8125rem;
@@ -236,6 +239,10 @@
     overflow-wrap: break-word;
   }
 
+  /* Line the outer columns up with card padding. */
+  [data-slot="table-frame"] :is(th, td):first-child { padding-left: 1rem; }
+  [data-slot="table-frame"] :is(th, td):last-child { padding-right: 1rem; }
+
   [data-slot="table-frame"] th {
     vertical-align: bottom;
     font-family: var(--font-sans);
@@ -260,6 +267,59 @@
   [data-slot="table-frame"] img {
     max-width: none;
     object-fit: contain;
+  }
+}
+
+/*
+ * Reading rhythm for guide text. Everything between an article's blocks is
+ * decided here, so components never set their own outer spacing.
+ *
+ * Rules stop at a component's edge (cards, tables and anything marked with
+ * data-ui), so text inside a component follows the component instead. They sit
+ * in the components layer, so a utility on an element still wins.
+ */
+@layer components {
+  .guide-prose {
+    --block-gap: 1.15rem;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .guide-prose > :where(:not([data-prose-header])) {
+    margin-block: var(--block-gap);
+  }
+
+  .guide-prose :is(p, ul, ol, blockquote):not(:where([data-ui], [data-slot="card"], [data-slot="table-frame"], [data-slot="data-table"]) *) {
+    max-width: 70ch;
+  }
+
+  .guide-prose :is(p, ul, ol, blockquote) + :is(p, ul, ol, blockquote):not(:where([data-ui], [data-slot="card"], [data-slot="table-frame"], [data-slot="data-table"]) *) {
+    margin-top: var(--block-gap);
+  }
+
+  /* A heading sits close to what it introduces and well clear of what it follows. */
+  .guide-prose :is(h2, h3, h4):not(:where([data-ui], [data-slot="card"], [data-slot="table-frame"], [data-slot="data-table"]) *) {
+    margin-block: 2rem 0;
+  }
+
+  .guide-prose h2:not(:where([data-ui], [data-slot="card"], [data-slot="table-frame"], [data-slot="data-table"]) *) {
+    margin-top: 2.75rem;
+  }
+
+  .guide-prose :is(h2, h3, h4) + *:not(:where([data-ui], [data-slot="card"], [data-slot="table-frame"], [data-slot="data-table"]) *) {
+    margin-top: .65rem;
+  }
+
+  .guide-prose :is(h2, h3) + :is(h3, h4):not(:where([data-ui], [data-slot="card"], [data-slot="table-frame"], [data-slot="data-table"]) *) {
+    margin-top: 1.15rem;
+  }
+
+  .guide-prose > hr {
+    margin-block: 2.5rem;
+  }
+
+  .guide-prose > hr + :is(h2, h3) {
+    margin-top: 0;
   }
 }
 

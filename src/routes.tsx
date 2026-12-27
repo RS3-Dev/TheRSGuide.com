@@ -14,6 +14,15 @@ const PlayerPage = lazy(() =>
   })),
 )
 
+// Component gallery for contributors. Left out of production builds.
+const DesignSystemPage = import.meta.env.DEV
+  ? lazy(() =>
+      import('@/design-system/design-system-page').then((module) => ({
+        default: module.DesignSystemPage,
+      })),
+    )
+  : null
+
 const gettingStartedRedirects = [
   { from: '/getting-started/combat-basics', to: '/getting-started' },
   ...['necromancy', 'magic', 'melee', 'ranged'].map((style) => ({
@@ -86,6 +95,16 @@ function AppRoutes() {
           </Suspense>
         }
       />
+      {DesignSystemPage && (
+        <Route
+          path="/design-system"
+          element={
+            <Suspense fallback={<PageLoading label="Loading design system" />}>
+              <DesignSystemPage />
+            </Suspense>
+          }
+        />
+      )}
       <Route path="/leagues/map/*" element={<LegacyLeaguesMapRedirect />} />
       {gettingStartedRedirects.map((redirect) => (
         <Route

@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import { ExternalMark, Rows, Status } from "@/components/mdx/kit";
 import { usePlayerData } from "@/components/player/player-data-context";
+import { cn } from "@/lib/utils";
 import skillsData from "@/utils/skills.json";
 import { SkillRequirement } from "./skill-requirement";
 
@@ -40,43 +42,32 @@ export const SkillContent: React.FC<SkillContentProps> = ({
   }
 
   return (
-    <div className="space-y-4">
-      {/* Header - can be hidden when used in drawer */}
+    <div>
+      {/* The drawer shows its own header. */}
       {!hideHeader && (
-        <div className="flex items-center gap-3 pb-3 border-b border-border">
-          <img
-            src={`/skills/${skill.toLowerCase()}.png`}
-            alt={capitalizedSkill}
-            className="w-8 h-8"
-          />
+        <div className="flex items-center gap-3 border-b px-4 py-3">
+          <img src={`/skills/${skill.toLowerCase()}.png`} alt="" className="size-8 object-contain" />
           <div>
-            <h3 className="font-semibold text-lg">{capitalizedSkill}</h3>
+            <h3 className="m-0 font-display text-xl">{capitalizedSkill}</h3>
             {playerData && playerLevel !== null && (
-              <p className="text-sm text-muted-foreground">
+              <p className="m-0 text-meta text-muted-foreground">
                 Current Level: {playerLevel}
                 {requiredLevel && playerLevel < requiredLevel && (
-                  <span className="ml-2 text-destructive">
-                    (Need {requiredLevel})
-                  </span>
+                  <span className="ml-2 text-destructive">(Need {requiredLevel})</span>
                 )}
                 {requiredLevel && playerLevel >= requiredLevel && (
-                  <span className="ml-2 text-success">
-                    (Requirement met!)
-                  </span>
+                  <span className="ml-2 text-success">(Requirement met!)</span>
                 )}
               </p>
             )}
             {!playerData && requiredLevel && (
-              <p className="text-sm text-muted-foreground">
-                Required Level: {requiredLevel}
-              </p>
+              <p className="m-0 text-meta text-muted-foreground">Required Level: {requiredLevel}</p>
             )}
           </div>
         </div>
       )}
 
-      {/* Level Brackets */}
-      <div className="space-y-3">
+      <Rows>
         {skillInfo.map((range, idx) => {
           const paragraphs = range.desc.split(/\r?\n|\\n/);
           const isCompleted = playerLevel !== null && playerLevel > range.end;
@@ -88,62 +79,32 @@ export const SkillContent: React.FC<SkillContentProps> = ({
             ? `Level ${range.start}`
             : `Levels ${range.start} - ${range.end}`;
           const rangeId = `${skill.toLowerCase()}-levels-${range.start}-${range.end}-${idx}`;
+          const LevelTag = linkRanges ? "h3" : "span";
 
           return (
             <div
               key={idx}
-              className={`p-3 rounded-lg border ${
-                isCompleted
-                  ? "border-success/40 bg-success/10"
-                  : isCurrent
-                  ? "border-primary/50 bg-primary/10"
-                  : isTarget
-                  ? "border-primary/30 bg-primary/5"
-                  : "border-border bg-muted/20"
-              }`}
+              role="listitem"
+              className="grid gap-x-4 gap-y-1 px-4 py-3 text-ui sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]"
             >
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-2">
-                  {linkRanges ? (
-                    <h3 id={rangeId} className="m-0 font-display text-sm leading-5 font-semibold">
-                      {levelDisplay}
-                    </h3>
-                  ) : (
-                    <span className="font-semibold text-sm">{levelDisplay}</span>
-                  )}
-                  {isCompleted && (
-                    <span className="text-xs px-1.5 py-0.5 rounded bg-success/15 text-success">
-                      Completed
-                    </span>
-                  )}
-                  {isCurrent && (
-                    <span className="text-xs px-1.5 py-0.5 rounded bg-primary/20 text-primary">
-                      Current
-                    </span>
-                  )}
-                  {!isCompleted && !isCurrent && isTarget && (
-                    <span className="text-xs px-1.5 py-0.5 rounded bg-primary/10 text-primary">
-                      Target
-                    </span>
-                  )}
-                </div>
-                {range.link && (
-                  <a
-                    href={range.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-primary hover:underline flex items-center gap-1"
-                  >
-                    Wiki
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a>
-                )}
+              <div className="flex items-baseline gap-3 sm:block">
+                <LevelTag
+                  id={linkRanges ? rangeId : undefined}
+                  className="m-0 block scroll-mt-[5.5rem] font-sans text-ui font-bold tabular-nums"
+                >
+                  {levelDisplay}
+                </LevelTag>
+                {isCompleted ? (
+                  <Status tone="done">Completed</Status>
+                ) : isCurrent ? (
+                  <Status tone="current">Current</Status>
+                ) : isTarget ? (
+                  <Status>Target</Status>
+                ) : null}
               </div>
-              <div className="space-y-2">
+              <div className={cn("space-y-2", isCompleted && "text-muted-foreground")}>
                 {paragraphs.map((paragraph, paragraphIndex) => (
-                  <p key={paragraphIndex} className="text-sm text-muted-foreground">
+                  <p key={paragraphIndex} className="m-0">
                     {paragraph}
                     {paragraphIndex === paragraphs.length - 1 && !!range.requirements?.length && (
                       <>
@@ -160,10 +121,21 @@ export const SkillContent: React.FC<SkillContentProps> = ({
                   </p>
                 ))}
               </div>
+              {range.link && (
+                <a
+                  href={range.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 self-start justify-self-start text-primary hover:underline"
+                >
+                  Wiki
+                  <ExternalMark />
+                </a>
+              )}
             </div>
           );
         })}
-      </div>
+      </Rows>
     </div>
   );
 };

@@ -248,15 +248,15 @@ export function drawRegionPickerMap(options: {
     context.restore()
   }
 
-  const fontSize = Math.max(9, Math.min(13, cellWidth * 1.65))
-  context.font = `bold ${fontSize}px ui-monospace, monospace`
+  const fontSize = Math.max(11, Math.min(14, cellWidth * 1.8))
+  context.font = `600 ${fontSize}px "Nunito Variable", sans-serif`
   context.textAlign = 'center'
   context.textBaseline = 'middle'
   for (const region of mapData.regions) {
     if (!region.labelPosition) continue
     const labelX = bounds.x + (region.labelPosition.column + 0.5) * cellWidth
     const labelY = bounds.y + (region.labelPosition.row + 0.5) * cellHeight
-    const words = getLabelLines(region.name.toUpperCase())
+    const words = getLabelLines(region.name)
     const lineHeight = fontSize * 1.3
     const totalHeight = words.length * lineHeight
     const padding = 6

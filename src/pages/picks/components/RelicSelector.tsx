@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { RotateCcw } from 'lucide-react'
 import '@/styles/picker.css'
 
 import type { RelicItem } from '@/components/mdx/relic-display'
@@ -9,8 +8,8 @@ import {
   REJUVENATED_RELIC_NAME,
   getRejuvenatedRelicTier,
 } from '@/lib/picks-state'
-import { PickProgressBar } from './PickProgressBar'
-import { PickerSpinButton, type PickerSpinAction } from './PickerSpinButton'
+import { PickerHeader } from './PickerHeader'
+import type { PickerSpinAction } from './PickerSpinButton'
 import { PickerRelicDetailsDrawer } from './PickerRelicDetailsDrawer'
 import { TierOptionMatrix, type TierOptionMatrixRow } from './TierOptionMatrix'
 
@@ -144,37 +143,17 @@ export function RelicSelector({
 
   return (
     <section className="select-none">
-      <div className="mb-1">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <h2
-            className={`mr-auto font-display font-semibold text-foreground ${
-              spinAction ? 'text-xl sm:text-2xl' : 'text-2xl'
-            }`}
-          >
-            1. Choose your relics
-          </h2>
-          {spinAction && <PickerSpinButton {...spinAction} />}
-          <button
-            aria-label="Reset relic picks"
-            className="flex size-10 shrink-0 items-center justify-center rounded-md border border-primary/50 text-primary transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:border-border disabled:text-muted-foreground disabled:hover:bg-transparent"
-            disabled={selectedCount === 0}
-            onClick={() => {
-              onChange({})
-              onRejuvenatedRelicChange('')
-            }}
-            title="Reset relic picks"
-            type="button"
-          >
-            <RotateCcw className="size-3.5" />
-          </button>
-        </div>
-        <PickProgressBar
-          className="mt-3"
-          label={`${selectedCount} of ${displayedRelicTiers.length} tiers selected`}
-          max={displayedRelicTiers.length}
-          value={selectedCount}
-        />
-      </div>
+      <PickerHeader
+        canReset={selectedCount > 0}
+        onReset={() => {
+          onChange({})
+          onRejuvenatedRelicChange('')
+        }}
+        progress={`${selectedCount} of ${displayedRelicTiers.length} tiers selected`}
+        resetLabel="Reset relic picks"
+        spinAction={spinAction}
+        title="1. Choose your relics"
+      />
 
       <TierOptionMatrix
         ariaLabel="Relic options by tier"
@@ -184,13 +163,10 @@ export function RelicSelector({
         variant="relic"
       />
 
-      <div aria-live="polite" className="mt-3 min-h-10 sm:min-h-5">
-        {isChoosingRejuvenatedRelic && (
-          <p className="text-sm font-semibold text-[var(--rejuvenated)]">
-            Choose one glowing relic from Tier 1–5 to pair with Rejuvenated.
-          </p>
-        )}
-      </div>
+      <p aria-live="polite" className="m-0 mt-3 text-ui font-semibold text-[var(--rejuvenated-text)] empty:hidden">
+        {isChoosingRejuvenatedRelic &&
+          'Choose one highlighted relic from Tier 1–5 to pair with Rejuvenated.'}
+      </p>
 
       <PickerRelicDetailsDrawer
         relic={selectedRelicDetails?.relic ?? null}

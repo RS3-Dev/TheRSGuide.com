@@ -9,7 +9,7 @@ const pagerLinkClassName =
 
 function PagerLabel({ children }: { children: string }) {
   return (
-    <small className="block text-xs font-bold tracking-[.08em] text-muted-foreground uppercase">
+    <small className="block text-meta text-muted-foreground">
       {children}
     </small>
   )

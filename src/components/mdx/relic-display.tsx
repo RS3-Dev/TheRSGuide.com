@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import relicData from '@/data/leagues-ii/relics.json';
+import { Card } from '@/components/ui/card'
+import { Rows } from '@/components/mdx/kit'
 import { LeaguesPassiveList, type LeaguesPassive } from '@/components/mdx/leagues-passive-list'
 import { PickerRelicDetailsDrawer } from '@/pages/picks/components/PickerRelicDetailsDrawer'
 
-import '@/styles/relics.css';
 
 interface RelicItem {
   name: string;
@@ -28,22 +29,31 @@ interface SkillSolves {
     grade: string;
 }
 
-const RelicCards: React.FC<{ relics: RelicItem[]; onViewRelic: (r: RelicItem) => void }> = ({ relics, onViewRelic }) => {
+/** One row per relic. The whole row opens its details. */
+function RelicList({ relics, onView }: { relics: RelicItem[]; onView: (relic: RelicItem) => void }) {
   return (
-    <div className="relics-container mx-auto my-0">
-        {relics.map((relic, relicIndex) => (
-            <div key={relicIndex} className="bg-card/50 flex flex-col items-center p-4 border grow shrink basis-[30%] justify-between">
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '1rem' }}>
-                    <img src={relic.image} alt={relic.name} style={{ width: '128px' }} />
-                    <span className="font-display text-xl mt-4 mb-2 text-center">{relic.name}</span>
-                    <p className="mb-2 text-center text-secondary-foreground">{relic.tagline}</p>
-                </div>
-                <button type="button" onClick={() => onViewRelic(relic)} className="text-card-foreground text-sm border border-primary rounded-md px-4 py-2 hover:bg-accent">View Details</button>
-            </div>
+    <Card>
+      <Rows>
+        {relics.map((relic) => (
+          <div key={relic.name} role="listitem">
+            <button
+              type="button"
+              onClick={() => onView(relic)}
+              className="group flex w-full cursor-pointer items-center gap-4 px-4 py-3 text-left transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            >
+              <img src={relic.image} alt="" className="m-0 size-16 shrink-0 object-contain" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-ui font-bold">{relic.name}</span>
+                <span className="mt-0.5 block text-ui leading-snug text-muted-foreground">{relic.tagline}</span>
+              </span>
+              <span className="hidden shrink-0 text-meta text-primary group-hover:underline sm:inline">View Details</span>
+            </button>
+          </div>
         ))}
-    </div>
-  );
-};
+      </Rows>
+    </Card>
+  )
+}
 
 function RelicDisplay({ tier, points }: RelicDisplayProps) {
 
@@ -57,34 +67,34 @@ function RelicDisplay({ tier, points }: RelicDisplayProps) {
     if (relics.length === 0 && tier === 0) return null;
 
       return (
-        <section>
+        <section data-ui>
             {tier === 0 ? (
                 <>
                     <h2>Unsorted Relics</h2>
                     <span>These relics have not had their tiers announced yet.</span>
                 </>
             ) : (
-                <div className="flex items-baseline gap-8 mb-4">
-                    <h2 className="text-xl font-semibold mb-4">Tier {tier}</h2>
+                <div className="mb-4 flex items-baseline gap-3">
+                    <h2 className="font-display text-xl">Tier {tier}</h2>
                     { points !== undefined && points > 0 && (
-                        <span className="text-secondary-foreground">{points} points</span>
+                        <span className="text-muted-foreground">{points} points</span>
                     )}
                 </div>
             )}
 
             { passives.length > 0 && (
-                <div className="mb-2">
-                    <span className="text-lg font-semibold mb-2">Passives</span>
+                <div className="mb-4">
+                    <div className="mb-2 text-ui font-bold">Passives</div>
                     <LeaguesPassiveList passives={passives} />
                 </div>
             )}
 
             { relics.length === 0 && tier !== 0 ? (
                 <div>
-                    <div className="bg-card p-4">Relics have not been confirmed for this tier yet. Check back soon!</div>
+                    <div className="rounded-lg border bg-card px-4 py-3 text-ui">Relics have not been confirmed for this tier yet. Check back soon!</div>
                 </div>
             ) : (
-                <RelicCards relics={relics} onViewRelic={(r) => setSelectedRelic(r)} />
+                <RelicList relics={relics} onView={setSelectedRelic} />
             )}
 
             <PickerRelicDetailsDrawer

@@ -8,6 +8,7 @@ import {
   ContextMenuItem,
   ContextMenuTrigger,
 } from '@/components/ui/context-menu'
+import { Card } from '@/components/ui/card'
 import { regionMapData } from '@/data/leagues/region-map-data'
 import {
   type DisplayRegion,
@@ -15,10 +16,15 @@ import {
   type RegionMapData,
   getDisplayRegions,
 } from '@/pages/map/utils/map'
-import { GUARANTEED_REGION_IDS, type RegionSelection } from '@/lib/picks-state'
+import {
+  GUARANTEED_REGION_IDS,
+  OPTIONAL_REGION_PICK_COUNT,
+  type RegionSelection,
+} from '@/lib/picks-state'
+import { cn } from '@/lib/utils'
 import { LEAGUE_OPTIONS } from '../../../../shared/league-options'
-import { RegionPickerHeader } from './RegionPickerHeader'
-import { SelectedRegionList } from './SelectedRegionList'
+import { PickerHeader } from './PickerHeader'
+import { SelectedRegionRows } from './SelectedRegionList'
 import type { PickerSpinAction } from './PickerSpinButton'
 import {
   drawRegionPickerMap,
@@ -262,18 +268,20 @@ export function RegionOutlineMap({
   return (
     <section>
       {showHeader && (
-        <RegionPickerHeader
+        <PickerHeader
           canReset={selectedRegionIds.length !== GUARANTEED_REGION_IDS.length}
           onReset={() => onSelectedRegionIdsChange([...GUARANTEED_REGION_IDS])}
-          selectedCount={optionalRegionCount}
+          progress={`${optionalRegionCount} of ${OPTIONAL_REGION_PICK_COUNT} optional regions selected`}
+          resetLabel="Reset region picks"
           spinAction={spinAction}
+          title="3. Choose your regions"
         />
       )}
-      <div className="grid lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <SelectedRegionList regions={selectedRegions} />
+      <Card className={cn('grid lg:grid-cols-[16rem_minmax(0,1fr)]', showHeader && 'mt-4')}>
+        <SelectedRegionRows regions={selectedRegions} />
 
-        <div className="relative min-w-0 overflow-hidden border border-border bg-card/30">
-          <p className="pointer-events-none absolute left-3 top-3 z-10 rounded-sm border border-border bg-card/90 px-3 py-2 text-xs text-muted-foreground shadow-sm backdrop-blur-sm">
+        <div className="min-w-0 border-t bg-background lg:border-t-0 lg:border-l">
+          <p className="m-0 border-b bg-card px-4 py-2.5 text-meta text-muted-foreground">
             {onBlockedRegionToggle
               ? 'Click to select · Right-click to block'
               : 'Click the map to add or remove a region'}
@@ -315,7 +323,7 @@ export function RegionOutlineMap({
             mapCanvas
           )}
         </div>
-      </div>
+      </Card>
     </section>
   )
 }

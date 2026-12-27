@@ -9,7 +9,7 @@ import {
   type RefObject,
 } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { ArrowRight } from 'lucide-react'
+import { listRowClassName } from '@/components/mdx/kit'
 import { regionMapData } from '@/data/leagues/region-map-data'
 import {
   guidePrefetchAllowed,
@@ -117,8 +117,8 @@ export default function LeaguesRegionMap() {
       }
     }
 
-    const fontSize = Math.max(8, Math.min(13, cellWidth * 1.65))
-    context.font = `700 ${fontSize}px ui-monospace, monospace`
+    const fontSize = Math.max(11, Math.min(14, cellWidth * 1.8))
+    context.font = `600 ${fontSize}px "Nunito Variable", sans-serif`
     context.textAlign = 'center'
     context.textBaseline = 'middle'
 
@@ -126,7 +126,7 @@ export default function LeaguesRegionMap() {
       if (!region.labelPosition) continue
       const x = bounds.x + (region.labelPosition.column + 0.5) * cellWidth
       const y = bounds.y + (region.labelPosition.row + 0.5) * cellHeight
-      const lines = regionLabelLines(region.name.toUpperCase())
+      const lines = regionLabelLines(region.name)
       const lineHeight = fontSize * 1.2
       const padding = 5
       const width = Math.max(...lines.map((line) => context.measureText(line).width)) + padding * 2
@@ -184,7 +184,7 @@ export default function LeaguesRegionMap() {
   }
 
   return (
-    <figure className="m-0! text-foreground">
+    <figure data-ui className="m-0! text-foreground">
       <div className="relative h-[clamp(20rem,62vw,44rem)] overflow-hidden">
         <canvas
           aria-hidden="true"
@@ -196,10 +196,10 @@ export default function LeaguesRegionMap() {
           ref={canvasRef}
         />
       </div>
-      <figcaption className="grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] gap-2 bg-transparent pt-3 max-[521px]:grid-cols-1">
+      <figcaption className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-x-4">
         {regions.map((region) => (
           <Link
-            className="group/map-link grid min-h-[3.25rem] min-w-0 grid-cols-[.8rem_minmax(0,1fr)_.9rem] items-center gap-[.65rem] border bg-transparent px-3 py-[.65rem] text-foreground no-underline transition-colors duration-150 hover:bg-accent hover:text-primary focus-visible:bg-accent focus-visible:text-primary"
+            className={listRowClassName}
             key={region.id}
             to={regionGuidePath(region.id)}
             onFocus={() => setHoveredRegionId(region.id)}
@@ -208,17 +208,11 @@ export default function LeaguesRegionMap() {
             onMouseLeave={() => setHoveredRegionId(null)}
           >
             <span
-              className="size-[.72rem] border border-[color-mix(in_srgb,var(--foreground)_35%,transparent)]"
+              className="size-3.5 shrink-0 rounded-[2px]"
               aria-hidden="true"
               style={{ backgroundColor: region.color ?? '#2a3a30' }}
             />
-            <strong className="min-w-0 text-[.7rem] leading-[1.3] tracking-[.035em] uppercase">
-              {region.name}
-            </strong>
-            <ArrowRight
-              className="size-[.85rem] text-leagues-accent transition-transform duration-150 group-hover/map-link:translate-x-[.15rem]"
-              aria-hidden="true"
-            />
+            <span className="min-w-0 font-semibold">{region.name}</span>
           </Link>
         ))}
       </figcaption>

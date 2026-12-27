@@ -22,6 +22,7 @@ function StaticPickGrid({ ariaLabel, items }: StaticPickGridProps) {
   return (
     <div
       aria-label={ariaLabel}
+      data-ui
       className="mt-4 grid max-w-2xl grid-cols-2 border-t border-l border-border bg-[#0a0908] sm:grid-cols-4"
       role="list"
     >
@@ -49,7 +50,7 @@ function StaticPickGrid({ ariaLabel, items }: StaticPickGridProps) {
                 </span>
               )}
             </span>
-            <span className="flex min-h-7 items-center justify-center text-center text-[9px] font-black uppercase leading-[1.1] tracking-[0.08em] text-[#efe4d2]/80">
+            <span className="flex min-h-7 items-center justify-center text-center text-meta leading-tight font-semibold text-[#efe4d2]">
               <span className="line-clamp-2">{item.label}</span>
             </span>
           </>
@@ -57,7 +58,7 @@ function StaticPickGrid({ ariaLabel, items }: StaticPickGridProps) {
 
         return (
           <div
-            className="relative flex min-h-28 border-r border-b border-border outline-2 -outline-offset-2 outline-[var(--static-pick-color)]"
+            className="relative flex min-h-28 border-r border-b border-border"
             key={item.id}
             role="listitem"
             style={style}
